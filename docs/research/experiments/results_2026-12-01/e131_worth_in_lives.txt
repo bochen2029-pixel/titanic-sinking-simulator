@@ -1,0 +1,34 @@
+the nights: bow (founders 157 min; the boats ordered at 11.6 min; 965 leave in boats); fast (founders 74 min; the boats ordered at 9.1 min; 790 leave in boats); mid4 (floats; the boats ordered at 9.1 min; 864 leave in boats)
+
+one decision turned the other way, the same dice (161 reruns in 129 s): people for whom "left her in a boat" changes, and the net change in those who leave her
+  kind                                   n   moved: median   mean    max   moves nobody    net: mean   least   most
+  the bridge: call the passengers        3            77     85.0    128          0 %        -29.0     -82     31
+  the bridge: to the boats               3           200    219.0    332          0 %        -35.0    -126     19
+  a steward: report or rouse             5            34     63.4    190          0 %          7.0      -1     17
+  a passenger: leave without them       75             0      0.3      8         92 %          0.0      -1      2
+  a woman: board or stay with him       75             1      4.1     41         35 %         -2.5     -40     11
+  the bridge's, each: bow call at 4.7 min: moved 77, net 31; bow abandon at 11.6 min: moved 125, net 19; fast call at 4.1 min: moved 128, net -82; fast abandon at 9.1 min: moved 200, net -126; mid4 call at 4.3 min: moved 50, net -36; mid4 abandon at 9.1 min: moved 332, net 2
+
+one mechanism away or one number moved, the same dice: moved, and net
+                                                         bow moved    net  fast moved    net  mid4 moved    net
+  the telephones dead                                           85     27         790   -790         864   -864
+  stewards never report, always rouse                          196     12           0      0           0      0
+  stewards always report first                                  76     30           0      0           0      0
+  parties: everyone alone                                      267    -53         317   -133         298   -124
+  where: far water alarms as much as near                       45    -13          18      0           8      0
+  mood: only facts pass                                          0      0           0      0           0      0
+  queues: stairs and decks of any width                          8     -4           2      0          39    -37
+  dressing: no delay                                            68    -24          31      1         128     74
+  talk twice as slow                                            50     18          18      0          10      0
+  one messenger only carries the orders                        194     18         162    -72         147     21
+  at the boats: her slope persuades nobody                     467   -237         383    -79         342   -116
+  at the boats: having seen water persuades nobody              53    -27          42      0          32      0
+  at the boats: a boat gone persuades nobody                   245   -121         135   -123         103    -43
+  at the boats: twice as ready from the first                  108     78         164   -100         198    126
+  at the boats: no woman stays behind                           62     34          19      3          44     28
+  at the boats: no man tries the other side                    164   -108         135    -41         157      5
+
+the rule at the boats, both sides alike (the night's own: starboard "first", port "only"): those who leave her
+  "only"         bow 790    fast 731    mid4 699
+  "first"       bow 1071    fast 780    mid4 938
+  "fill"        bow 1178    fast 822   mid4 1178

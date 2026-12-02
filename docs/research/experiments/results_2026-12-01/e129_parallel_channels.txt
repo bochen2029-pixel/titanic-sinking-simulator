@@ -1,0 +1,21 @@
+
+port1: one hole to port amidships (boiler room 3), 0.6 m2
+  messengers   half the passengers hold the order (min)   one messenger fewer: fates changed, each   mean    x K
+       1                         120.0                                           466     466    466
+       2                          26.4                                       8, 1698     853   1706
+       4                          26.0                                    5, 8, 9, 5       7     27
+       7                          25.3                           5, 8, 5, 1, 4, 2, 0       4     25
+
+stern: three holes aft (electric room and both tunnels), 0.5 m2 each
+  messengers   half the passengers hold the order (min)   one messenger fewer: fates changed, each   mean    x K
+       1                         120.0                                           440     440    440
+       2                         120.0                                       390, 14     202    404
+       4                         120.0                                 393, 14, 1, 1     102    409
+       8                          21.7                 257, 13, 1, 1, 1, 239, 109, 0      78    621
+
+mid4: four holes amidships (boiler rooms 4 to 1), 0.5 m2 each
+  messengers   half the passengers hold the order (min)   one messenger fewer: fates changed, each   mean    x K
+       1                         120.0                                            75      75     75
+       2                         120.0                                         75, 1      38     76
+       4                         120.0                                   75, 1, 0, 0      19     76
+       8                         120.0                        1, 1, 0, 0, 0, 0, 0, 0       0      2

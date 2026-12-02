@@ -1,0 +1,15 @@
+one mechanism away, the same dice: people of 2,201 whose fate changes; and the passengers' median minute on the boat deck (base: stern 16.6, port1 29.2, bow 12.1)
+  taken away                                            stern fates  median  port1 fates  median    bow fates  median
+  parties: everyone alone                                       325    17.6           88    30.0           33    11.3
+  trust: every mouth believed alike                             178    15.7           22    29.4            4    12.0
+  where: far water alarms as much as near                       140    15.4          398    27.7           10    11.4
+  mood: only facts pass, no fright                                0    16.6            0    29.2            0    12.1
+  the crowd: nobody is moved by others going                     88    17.7           86    29.1           27    12.8
+  dressing: no delay before going up                            251    14.7          269    27.8          226    10.0
+  queues: stairs and decks of any width                           0    16.6            1    29.2            0    12.1
+  curiosity: hardly anyone goes to look                           2    16.5          158    29.0           67    11.3
+  stewards never report, always rouse                          1154    18.7            0    29.2            8    12.2
+  stewards always report first                                  210    16.1            0    29.2           14    12.1
+  talk twice as slow                                             55    16.9           87    29.1           11    12.5
+  talk twice as fast                                             35    16.4          104    28.5            5    12.0
+  the telephones dead: the machinery spaces cannot tell the bridge           46    17.1         1807    43.3           42    13.6

@@ -1,0 +1,24 @@
+
+stern: three holes aft (electric room and both tunnels), 0.5 m2 each (12 redraws a group, 39 s). Mean, then the spread (standard deviation) when only that group's chances are redrawn
+  measure                                      mean                   everyone  the 1,316 passengers only      the 494 stewards only    the 383 other crew only            the bridge only
+  the bridge calls (min)                        9.5                        4.3                        0.0                        0.5                        0.0                        2.8
+  half the passengers hold the order (min)     18.5                        5.2                        1.2                        0.6                        0.1                        3.0
+  half the passengers sure (min)               13.1                        3.7                        0.1                        0.6                        0.0                        2.4
+  passengers on the boat deck at 30 min      1283.8                       45.2                        8.3                        2.7                        0.4                       12.0
+  passengers on the boat deck at 60 min      1316.0                        0.0                        0.0                        0.0                        0.0                        0.0
+
+port1: one hole to port amidships (boiler room 3), 0.6 m2 (12 redraws a group, 29 s). Mean, then the spread (standard deviation) when only that group's chances are redrawn
+  measure                                      mean                   everyone  the 1,316 passengers only      the 494 stewards only    the 383 other crew only            the bridge only
+  the bridge calls (min)                       21.1                       25.1                        0.0                        0.0                        0.0                       12.0
+  half the passengers hold the order (min)     26.1                       25.7                        0.4                        0.6                        0.2                       12.2
+  half the passengers sure (min)               26.0                       25.7                        0.4                        0.8                        0.3                       12.1
+  passengers on the boat deck at 30 min       922.3                      544.8                       69.3                       32.8                       33.1                      492.0
+  passengers on the boat deck at 60 min      1139.8                      388.5                        0.3                        0.6                        0.0                        6.1
+
+bow: the 1912 damage along the starboard bow (12 redraws a group, 43 s). Mean, then the spread (standard deviation) when only that group's chances are redrawn
+  measure                                      mean                   everyone  the 1,316 passengers only      the 494 stewards only    the 383 other crew only            the bridge only
+  the bridge calls (min)                        4.0                        2.7                        0.0                        0.0                        0.0                        1.6
+  half the passengers hold the order (min)      8.1                        2.6                        0.1                        0.1                        0.2                        1.6
+  half the passengers sure (min)                7.5                        2.5                        0.0                        0.0                        0.1                        1.5
+  passengers on the boat deck at 30 min      1313.7                        2.7                        1.2                        0.3                        0.3                        1.0
+  passengers on the boat deck at 60 min      1316.0                        0.0                        0.0                        0.0                        0.0                        0.0

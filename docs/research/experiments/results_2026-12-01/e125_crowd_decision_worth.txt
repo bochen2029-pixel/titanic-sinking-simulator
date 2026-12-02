@@ -1,0 +1,30 @@
+stern  three holes aft (electric room and both tunnels), 0.5 m2 each: 47 pivotal decisions, 47 turned and run again in 49 s (1045 ms a night)
+bow    the 1912 damage along the starboard bow: 35 pivotal decisions, 35 turned and run again in 26 s (743 ms a night)
+fast   six large holes amidships, 1.5 m2 each: 149 pivotal decisions, 62 turned and run again in 23 s (365 ms a night)
+mid    two holes amidships (boiler rooms 3 and 2), 0.1 m2 each: 27 pivotal decisions, 27 turned and run again in 27 s (1018 ms a night)
+port1  one hole to port amidships (boiler room 3), 0.6 m2: 9 pivotal decisions, 9 turned and run again in 9 s (967 ms a night)
+
+what a decision is worth: people (of 2,201) whose fate changes when it alone is turned the other way
+  kind             n    median   mean    max    share worth nothing
+  bridge:call       5       18   243.8   1162         0 %
+  leave           159        0     0.2      5        93 %
+  duty             14       13    25.9    194         0 %
+  bridge:abandon    2        0     0.0      0       100 %
+
+180 decisions, 1605 changed fates in all. A selector that sends the top share of decisions to a costlier mind catches this share of what was at stake:
+  selector                              rank corr.   top 5 %   top 10 %   top 25 %
+  the scaffold's: margin x log(1 + reach)    0.31       18 %       96 %       96 %
+  log(1 + reach) alone                      0.33       78 %       96 %       97 %
+  by kind (bridge, steward, passenger)      0.76       78 %       97 %       99 %
+  at random                                -0.04        0 %        1 %       16 %
+  the answer itself (best possible)         1.00       93 %       98 %      100 %
+
+the eight decisions worth most:
+  port1  bridge:call     at   20.0 min   worth  1162   reach   541   score 1.89
+  stern  duty            at    0.1 min   worth   194   reach   222   score 5.41
+  stern  duty            at    0.1 min   worth    26   reach   212   score 5.36
+  bow    bridge:call     at    4.7 min   worth    21   reach     0   score 0.00
+  stern  duty            at    0.1 min   worth    20   reach   208   score 5.34
+  stern  bridge:call     at   10.0 min   worth    18   reach   306   score 1.72
+  stern  duty            at    0.1 min   worth    17   reach   236   score 5.47
+  stern  duty            at    0.3 min   worth    16   reach   227   score 5.43

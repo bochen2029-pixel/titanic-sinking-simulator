@@ -1,0 +1,35 @@
+
+stern: three holes aft (electric room and both tunnels), 0.5 m2 each; in truth she floats
+  the bridge                         the designer: sent for / on the bridge   to the boats   leave in boats   his word, each time the bridge knew more
+  the law                                                                        -                0   
+  the law, with the designer                   1.1 / 5.5                         -                0   8.2 min, 2 known: floats   [9 s]
+  sounds her                                                                  24.4             1005   
+  sounds her, with the designer                1.1 / 5.5                         -                0   8.2 min, 2 known: floats; 16.6 min, 3 known: floats   [10 s]
+
+mid4: four holes amidships (boiler rooms 4 to 1), 0.5 m2 each; in truth she floats
+  the bridge                         the designer: sent for / on the bridge   to the boats   leave in boats   his word, each time the bridge knew more
+  the law                                                                      9.1              864   
+  the law, with the designer                   1.1 / 5.3                         -                0   7.3 min, 4 known: floats   [10 s]
+  sounds her                                                                   9.1              864   
+  sounds her, with the designer                1.1 / 5.3                         -                0   7.3 min, 4 known: floats   [1 s]
+
+port1: one hole to port amidships (boiler room 3), 0.6 m2; in truth she floats
+  the bridge                         the designer: sent for / on the bridge   to the boats   leave in boats   his word, each time the bridge knew more
+  the law                                                                        -                0   
+  the law, with the designer                   1.1 / 4.4                         -                0   6.4 min, 1 known: floats   [9 s]
+  sounds her                                                                     -                0   
+  sounds her, with the designer                1.1 / 4.4                         -                0   6.4 min, 1 known: floats   [1 s]
+
+bow: the 1912 damage along the starboard bow; in truth she founders at 157.4 min
+  the bridge                         the designer: sent for / on the bridge   to the boats   leave in boats   his word, each time the bridge knew more
+  the law                                                                     11.6              965   
+  the law, with the designer                   1.2 / 4.5                       8.1             1005   6.5 min, 5 known: going, 37 min left by his sums (in truth 151); 79.6 min, 6 known: going, 5 min left by his sums (in truth 78); 131.6 min, 7 known: going, 5 min left by his sums (in truth 26)   [7 s]
+  sounds her                                                                  11.6              962   
+  sounds her, with the designer                1.2 / 4.5                       8.1              987   6.5 min, 5 known: going, 37 min left by his sums (in truth 151); 21.3 min, 6 known: going, 68 min left by his sums (in truth 136); 79.6 min, 7 known: going, 5 min left by his sums (in truth 78); 131.6 min, 8 known: going, 5 min left by his sums (in truth 26)   [6 s]
+
+fast: six large holes amidships, 1.5 m2 each; in truth she founders at 73.8 min
+  the bridge                         the designer: sent for / on the bridge   to the boats   leave in boats   his word, each time the bridge knew more
+  the law                                                                      9.1              790   
+  the law, with the designer                   1.1 / 4.6                       8.2              715   6.6 min, 6 known: going, 144 min left by his sums (in truth 67); 19.7 min, 7 known: going, 87 min left by his sums (in truth 54); 62.7 min, 8 known: going, 24 min left by his sums (in truth 11)   [9 s]
+  sounds her                                                                   9.1              790   
+  sounds her, with the designer                1.1 / 4.6                       8.2              715   6.6 min, 6 known: going, 144 min left by his sums (in truth 67); 19.7 min, 7 known: going, 87 min left by his sums (in truth 54); 62.7 min, 8 known: going, 24 min left by his sums (in truth 11)   [0 s]

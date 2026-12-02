@@ -1,0 +1,10 @@
+374 decisions turned and rerun on 6 damages x 3 sets of people, in 250 s; 5984 changed fates in all; by kind: the bridge's call 16 (mean 336.5), a steward's duty 38 (mean 13.9), leave or wait 320 (mean 0.2)
+
+scored only on damages each ranker never saw: rank correlation with the true worth, and the share of all changed fates caught by sending the top share of decisions to a costlier mind
+  ranker                               rank corr.   top 2 %   top 5 %   top 10 %   top 20 %
+  by kind (3 numbers)                     0.78      31 %      34 %      92 %      96 %
+  formula: kind x log(1 + reach)          0.41      36 %      39 %      91 %      97 %
+  linear (12 weights)                     0.41      35 %      39 %      92 %      97 %
+  network (105 weights), mean of 3        0.40      23 %      25 %      90 %      97 %
+  at random                               0.00       3 %       4 %      10 %      20 %
+  the answer itself                       1.00      41 %      43 %      96 %      98 %

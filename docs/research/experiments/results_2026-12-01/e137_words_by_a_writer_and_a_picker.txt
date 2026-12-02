@@ -1,0 +1,81 @@
+1. no ice, no damage: full astern ten minutes in, full ahead again ten minutes later. 0.1 min after the order, on F deck, near the turbine room. The engine's own event: "is told it is nothing".
+
+  1. a man, second class passenger -> a man, a steward: ASK (engines; held 0.90 sure at 0 removes)
+     written 14; refused by the guard 0
+         Is there some trouble? I was woken by the engines.
+         Has something gone wrong below?
+         Steward, is anything wrong? The engines have changed.
+         Do you know why the engines have changed, steward?
+         What's she changing her beat for, my man?
+         What is the matter with the engines, my man?
+         What's up, steward? She don't sound right.
+       > Why have the engines changed?
+         Ought we to be worried?
+         What's up, my man? She don't sound right.
+         What's she changing her beat for, steward?
+         Are we stopping here, my man?
+         Forgive me, but is this usual?
+         Do you know why the engines have changed?
+     SAID: "Why have the engines changed?"
+
+  2. a man, a steward -> a man, second class passenger: REASSURE
+     written 14; refused by the guard 2 (such as: "Some small thing with the machinery. It often happens.")
+         Engineers' business, I expect. Nothing for the passengers.
+         I know of nothing wrong. I should go back to bed.
+         Nobody is the least alarmed, sir, I assure you.
+       > Engineers' business, I expect, sir. Nothing for the passengers.
+         You may turn in again. If there were anything I would knock.
+         I have heard nothing, and I should have heard.
+         It's nothing. They'll have her right directly.
+         You may turn in again, sir. If there were anything I would knock.
+         Don't you fret. She's a fine ship.
+         Nobody is the least alarmed, I assure you.
+         Don't you fret, sir. She's a fine ship.
+         Nothing to worry about, sir.
+     SAID: "Engineers' business, I expect, sir. Nothing for the passengers."
+
+  3. a man, second class passenger -> a man, a steward: ACKNOWLEDGE
+     written 14; refused by the guard 0
+     SAID: "Very good, my man."
+
+     what a picking mind would be sent for turn 1 (nothing is sent): {"state":"a man, second class passenger. Awake on F deck, near the turbine room. 1 of their party of 2 are elsewhere.\nNow: 22 people are here, 18 of them asleep.\nThey have been told nothing.\nState of mind: has no reason to think anything is wrong. At the moment: nothing in particular.","choice":{"options":["Is there some trouble? I was woken by the engines.","Has something gone wrong below?","Steward, is anything  ...
+
+2. the 1912 damage along the starboard bow. 5.3 min after the holes, on A deck, near number 5 boiler room. The engine's own event: "gets the order".
+
+  1. a man, a steward -> a woman, first class passenger: ORDER (call; held 0.95 sure at 1 remove)
+     written 14; refused by the guard 0
+         You are wanted on deck, madam, with your lifebelt. Dress warmly.
+         Lifebelts on, ma'am, and up to the boat deck, if you please.
+         I am to rouse everyone, ma'am. Lifebelts, and up on deck. Quickly, now.
+         Captain's orders: lifebelts on, and up on deck.
+         I am to rouse everyone, ma'am. Lifebelts, and up on deck.
+         Lifebelts on, and up to the boat deck, if you please. Quickly, now.
+         I am to rouse everyone. Lifebelts, and up on deck.
+         Everybody up! Lifebelts on! Everybody up!
+         Lifebelts on, ma'am, and up to the boat deck, if you please. Quickly, now.
+         Come along now, up top with your belts on. Captain's orders.
+       > You are wanted on deck, madam, with your lifebelt. Dress warmly. There is no time to lose.
+         You are wanted on deck, with your lifebelt. Dress warmly. Quickly, now.
+         You are wanted on deck, with your lifebelt. Dress warmly.
+         Everybody up! Lifebelts on! Everybody up! There is no time to lose.
+     SAID: "You are wanted on deck, madam, with your lifebelt. Dress warmly. There is no time to lose."
+
+  2. a woman, first class passenger -> a man, a steward: ASK
+     written 14; refused by the guard 2 (such as: "Has she struck something?")
+     SAID: "What has happened?"
+
+  3. a man, a steward -> a woman, first class passenger: TELL (water, number 1 hold; held 0.90 sure at 1 remove)
+     written 14; refused by the guard 6 (such as: "Water in number 1 hold. I have seen it.")
+         There is talk of water in number 1 hold, madam.
+         I could not tell you, ma'am. There is some talk of water, no more.
+         I had it from one who saw it: water in number 1 hold. Quickly, now.
+         I had it from one who saw it: water in number 1 hold.
+         I could not tell you. There is some talk of water, no more.
+         I could not tell you, madam. There is some talk of water, no more. Quickly, now.
+         I could not tell you. There is some talk of water, no more. There is no time to lose.
+       > I had it from one who saw it, ma'am: water in number 1 hold.
+     SAID: "I had it from one who saw it, ma'am: water in number 1 hold."
+
+  4. a woman, first class passenger -> a man, a steward: ACKNOWLEDGE
+     written 14; refused by the guard 0
+     SAID: "I understand. Thank you for telling me plainly."

@@ -1,0 +1,22 @@
+one night each (seed 1912): choices made, distinct situations (fine key; coarse key), and choices per distinct situation
+  stern    7371 choices    1759 fine (4.2 each)    354 coarse (21 each)
+  bow      9487 choices    1976 fine (4.8 each)    332 coarse (29 each)
+  mid      9806 choices    1341 fine (7.3 each)    335 coarse (29 each)
+  port1   12981 choices    1450 fine (9.0 each)    372 coarse (35 each)
+  fast     4955 choices     493 fine (10.1 each)    157 coarse (32 each)
+  mid4     4767 choices     561 fine (8.5 each)    172 coarse (28 each)
+
+all 18 nights together: 146854 choices in 12981 distinct fine situations; the commonest 415 cover half of all choices, 2239 cover 80 %, 4443 cover 90 %, 11513 cover 99 %; 4731 situations were met once only
+
+the vocabulary as nights are added (night: fine so far (new this night) / coarse so far):
+  1: 1759 (+1759) / 354   2: 2781 (+1022) / 403   3: 3487 (+706) / 428   4: 5447 (+1960) / 552   5: 6369 (+922) / 593   6: 6995 (+626) / 610   7: 7881 (+886) / 639   8: 8376 (+495) / 658   9: 8699 (+323) / 673   10: 9965 (+1266) / 761   11: 11002 (+1037) / 789   12: 11394 (+392) / 801   13: 11814 (+420) / 833   14: 12093 (+279) / 838   15: 12399 (+306) / 839   16: 12651 (+252) / 846   17: 12792 (+141) / 848   18: 12981 (+189) / 853
+
+a damage never seen before: the share of its choices whose situation was already met on the other five damages (so a stored answer serves)
+  stern  fine   2.6 % of 7371 choices (1726 new situations to ask about)   coarse  97.3 %
+  bow    fine  37.4 % of 9487 choices (1510 new situations to ask about)   coarse  94.5 %
+  mid    fine  54.9 % of 9806 choices (818 new situations to ask about)   coarse  99.8 %
+  port1  fine  28.4 % of 12981 choices (1264 new situations to ask about)   coarse  91.4 %
+  fast   fine  74.5 % of 4955 choices (229 new situations to ask about)   coarse  99.3 %
+  mid4   fine  75.1 % of 4767 choices (252 new situations to ask about)   coarse  99.4 %
+
+the same damage with other dice: 77.4 % of choices fall in situations already met on that damage's first night
