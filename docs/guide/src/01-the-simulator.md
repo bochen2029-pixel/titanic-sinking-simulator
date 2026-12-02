@@ -13,12 +13,18 @@ progress: the simulator is playable in its core loop, and it will change.
 :::
 
 :::note This edition
-Since edition 1.14, the order line answers a newcomer's plain words, such as "turn left" or "help", with the order that
-would do it, and a bow crushed head on is closed by a face. 1.14 said more plainly what is the model's and what is the
+Edition @@edition@@ is for version 0.4.0. It adds the people aboard, as an experiment: her @@crowd.people@@ people
+followed one by one, invented, each acting only on what reaches them, and shown by the button {{People}} as points of
+light through her hull (chapter @@ch.after-the-ice@@). Four faults of version 0.3.0 are mended: a clock that could read
+"11:60 pm", as it did in this guide's table of reports; {{:Still aboard}}, which left out the people sitting in boats
+not yet lowered; a stale count of her columns in a comment of the code; and a row of the desktop app's own check that
+failed on a display scaled to 225 %. Edition @@edition@@ describes the
+model as it stood on @@date@@ (the repository at @@repo.commit@@). Before it, 1.15 had the order line answer a
+newcomer's plain words, such as "turn left" or "help", with the order that would do it, and closed a bow crushed head
+on by a face. 1.14 said more plainly what is the model's and what is the
 record's: the {{Evidence}} tab's tables give the record in its own words, and its last section says where the model
 misses; in the desktop app a man who went away in a boat leaves the bridge when the model lowers her; a phone's first
-screen says where to begin. Edition @@edition@@ describes the model as it
-stood on @@date@@ (the repository at @@repo.commit@@). Before that, 1.13 made the simulator public, in early access, as
+screen says where to begin. Before that, 1.13 made the simulator public, in early access, as
 version 0.3.0, at [https://bochen.xyz/titanic/](https://bochen.xyz/titanic/), with a plainer first minute; 1.12 let you
 speak to the bridge in the desktop app; 1.11 had her engineers raise the doors aft of boiler room 4 by hand and named
 the first-class passengers booked into her rooms; 1.10 added the bar back to any minute played; 1.9 ended a watch where
@@ -51,6 +57,9 @@ the same model runs without it, in Node, for the tests (chapter @@ch.reference@@
   bridge, late and in words; the twenty boats, uncovered, filled and lowered; the wireless, the rockets and the other
   ships; and a gauge of the bending of her hull, which marks the moment her own loads reach what her hull could bear.
   Chapter @@ch.after-the-ice@@ takes them in turn.
+- **The people aboard, as an experiment.** Beside the boats' count, her @@crowd.people@@ people one by one: invented
+  people, each acting only on what reaches them, shown as points of light by the button {{People}}. It is new and
+  unfinished, and nothing it does reaches the ship (chapter @@ch.after-the-ice@@).
 - **Her fall to the bed.** After she breaks (on a damage preset, after she founders), her bow and her stern as two
   bodies of their own, carried 3,790 m down to the sea bed by their weight, the water and the air in them, and the sea
   about them. The wreck as surveyed is laid on the bed beside them.
@@ -106,4 +115,6 @@ each of them as a bet. A night's outcome is a well-founded estimate, not a verdi
 - **The touch rolls her too far.** On the 1912 orders she rolls to about 21° to starboard and then about 10° to port,
   where the accounts speak of a jar and a grinding. Part of it is a known fault, the ice's side force counted twice in
   her roll, the first thing to be mended after this release.
-- **People are counted, not drawn.** The boats move places and minutes, and name nobody.
+- **The boats' model counts people and names nobody.** The boats move places and minutes. The people drawn by
+  {{People}} are another model, an experiment beside it: invented people, no named person among them, with boats of
+  their own that can differ from the boats' count on the same screen (chapter @@ch.after-the-ice@@).

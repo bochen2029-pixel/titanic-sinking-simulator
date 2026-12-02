@@ -1,5 +1,5 @@
 ---
-contents: running it yourself, the commands, a glossary, the sources, this guide
+contents: running it yourself, the commands, the page's address, a glossary, the sources, this guide
 ---
 
 # Reference
@@ -17,6 +17,20 @@ test does not depend on how busy the machine is. The repository lists its comman
 
 :::gen commands
 :::
+
+## The page's address
+
+The page reads what it opens with from its address. What stands after the `#` names the run; the one option before
+it is for the people.
+
+| In the address | What it does |
+|---|---|
+| `#night=1912` | Opens a watch on the night of that seed; 1912 is the night of 1912 (chapter @@ch.playing-a-watch@@). |
+| `&kn=18`, `&level=early` | After `#night=`: her speed in knots (22.5, 18, 15 or 10) and how hard a drawn night is, when they are not the defaults. |
+| `&log=…` | After `#night=`: the orders of a watch, as {{Copy a link to this watch}} writes them, replayed as the night opens. |
+| `&handover=flag` | After `#night=`: a what-if. The watch hands her to her fall where she founders, and not where she breaks (chapter @@ch.after-the-ice@@). |
+| `#scenario=titanic` | Opens a damage preset by its name: `titanic`, `four`, `five`, `hawke`, `britannic` or `blank` (chapter @@ch.scenarios-and-what-ifs@@). |
+| `?people=1` | Before the `#`: opens the page with {{People}} pressed, her people shown as points of light, as in `?people=1#night=1912` (chapter @@ch.after-the-ice@@). |
 
 ## Glossary
 
@@ -36,6 +50,7 @@ test does not depend on how busy the machine is. The repository lists its comman
 | Fingerprint | Eight characters made from her state at every step of a watch: equal fingerprints, equal watches. |
 | Bet | The code's word for a number that had to be guessed, with its reasoning beside it. |
 | Reader | A part of the model that follows a watch and keeps an account of its own (the boats, the reports, help, the hull gauge and its onset) without changing the night. |
+| Remove | Among the people aboard, one mouth a piece of news has passed through. At no remove a person saw it themselves; at one they had it from someone who saw; at two or more it is hearsay. |
 | Commutator | The bridge's instrument for her list: a pendulum against a scale. |
 | Davits, falls | The arms that swing a boat out over the side, and the ropes she is lowered by. |
 | CQD, SOS | The distress calls of the wireless: the old one, and the new one she sent beside it. |
@@ -60,7 +75,9 @@ of the KCS (Kim, Van and Kim, 2001), the Series 60 (Kim and Jenkins, 1981) and W
 (JOM, 1998); for her rooms, Bruce Beveridge's deck plans, drawn for *Titanic: The Ship Magnificent* (2008), as
 Encyclopedia Titanica publishes them free, checked against *The Shipbuilder*'s plates, and
 for who was booked into the first-class staterooms, the Cave list of 1912, read from the Nova Scotia Archives' scan
-of the original. Each number in the model is meant to name its source, or to say that it is a guess, in the
+of the original; and for the people aboard, the British Report's numbers of passengers by class, and the two
+inquiries' evidence on who was awake and on deck in the first hour, as the repository's research note reads it.
+Each number in the model is meant to name its source, or to say that it is a guess, in the
 repository's research notes; one that does neither is a fault worth reporting.
 The repository's SOURCES.md lists the sources, with what the simulator takes from each.
 
@@ -70,8 +87,8 @@ This is edition @@edition@@, built from the repository at commit @@repo.commit@@
 @@site.version@@ (app @@site.app@@). Its chapters are Markdown files in `docs/guide/src/`, built by
 `node tools/build_guide.js` and held to the simulator by `node tools/guide_check.js`; `node tools/guide_shots.js` takes
 its pictures through the page's own controls. Its tables of results, the cards, the {{Systems}} tab's links, the
-plant's numbers, the readers' rules, the commands, and the sentences and counts it quotes from the page are pulled from
-the repository at build time.
+plant's numbers, the readers' rules, the commands, the sentences and counts it quotes from the page, and what the
+people aboard do in this build are pulled from the repository at build time.
 
 The simulator is in early access, and this guide follows it edition by edition. The page's footer links to the guide
 (User Guide), and a fault, in the page or in this guide, can be reported in the repository's Issues on GitHub (Report a

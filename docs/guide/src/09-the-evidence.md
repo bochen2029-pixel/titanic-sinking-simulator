@@ -24,6 +24,11 @@ model's, and this tab sets them against the record. The sources are listed in th
 simulator is not affiliated with any other Titanic project. On the {{Run}} tab, {{:Start here}} links to this section:
 {{the Evidence tab}}.
 
+"Counted, not followed" is the boats' model. Since version 0.4.0 the tab's last section,
+{{:What it leaves out, and where it misses}}, ends with a paragraph on the experiment beside it: the people behind
+{{People}} are invented, and each acts only on what reaches them; their bridge and their boats are their own, and are
+not the boats line over the stage; and nothing they do feeds back into the ship (chapter @@ch.after-the-ice@@).
+
 On the 1912 damage as built and the 1912 watch on its recorded orders, each chart also carries a pale band behind its
 lines. It runs from the least to the most of the kept set's @@ensemble.members@@ members still afloat, every five
 minutes: the sets of the calibration's numbers kept because they pass the record's tests (chapter @@ch.playing-a-watch@@, the

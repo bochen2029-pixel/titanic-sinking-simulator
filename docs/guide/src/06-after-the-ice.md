@@ -1,5 +1,5 @@
 ---
-contents: the reports, the boats, help, the hull gauge, her end and her fall to the bed, the Carpathia question
+contents: the reports, the boats, help, the people aboard (an experiment), the hull gauge, her end and her fall, the Carpathia question
 ---
 
 # After the ice
@@ -13,6 +13,9 @@ changes the night: a watch has the same fingerprint with all of them as with non
 They appear on a watch only, as sections of the {{Run}} tab and as marks on the stage. Their orders go in the watch's
 log with the helm's, so {{Replay my watch}} and a link from the card replay them too. Each takes the watch over as the
 wheel does: on the 1912 orders it drops those still to come, and the watch is yours from then on.
+
+Beside the four readers stands an experiment, new in version 0.4.0: her people followed one by one, shown by the button
+{{People}}. It has a section of its own below, after the section on help.
 
 ## Reports to the bridge
 
@@ -55,7 +58,8 @@ own from the {{Systems}} tab. Chapter @@ch.her-systems@@ has them.
 Twenty boats with @@boats.places@@ places for the @@boats.aboard@@ people aboard. The model moves places and minutes, not
 persons: the boats are uncovered, swung out, loaded and lowered by two parties of officers and hands, one to a side, at
 the rates the record gives, and people come forward to them the more readily the more she is down by the head. It names
-nobody and draws no person.
+nobody and draws no person. The people drawn by {{People}} are another model, an experiment with boats of its own
+(below).
 
 From the touch on, a strip on the stage counts {{:Boats}} away, the people in them, the places that went empty and, at
 the end, the people in the water. The section {{:The boats}} on the {{Run}} tab gives the same counts ({{:Boats away}},
@@ -118,6 +122,199 @@ in three and a half hours, about 16.6 knots), hears the call at @@help.carpathia
 and is expected at @@help.carpathiaEtaClock@@, @@help.carpathiaEta@@ minutes after the touch. Californian, @@help.californianNm@@
 miles off, hears nothing: her operator had turned in. A call made sooner brings Carpathia sooner; so do miles made good
 towards her.
+
+## The people aboard (an experiment)
+
+New in version 0.4.0, and unfinished. The boats' model above counts places and names nobody. Beside it, as an
+experiment, the simulator now carries her @@crowd.people@@ people one by one. They are invented: no named person is
+among them. Each acts only on what reaches them, with no script and no clock, so other damage gives another night.
+The button {{People}} shows them as points of light through her hull. It needs no key, and no language model is
+involved. Read every figure in this section as an experiment's. What it gets wrong is listed at the section's end.
+
+![Her people five minutes after the touch](img/people-5min.jpg "The 1912 orders at @@crowd.at5.clock@@, five minutes after the touch, with People pressed: her forward half from her side, the Profile view drawn nearer. Each coloured point is a person; the larger pale dots in rows are her ports. Of her @@crowd.people@@ people, @@crowd.at5.asleep@@ are asleep, @@crowd.at5.uneasy@@ uneasy, @@crowd.at5.concerned@@ worried and @@crowd.at5.sure@@ sure of danger. The red and the straw stand thickest forward, over the water."){.stage}
+
+### Turning it on
+
+{{People}} stands with the display switches, between {{Lights}} and {{Walk}}. Press it and the points appear; press it
+again and they go. It works on every run, a watch or a damage preset. An address with `?people=1` before the `#` opens
+the page with the points shown, for example `?people=1#night=1912`.
+
+The people live the night whether they are shown or not. From the start of a run the page works them beside the
+model, one step for every five seconds of her time, and the button only draws them. Take the night back along the bar
+under {{:Time}} and the people are those of that minute. When she breaks, or on a damage preset founders, their night
+ends with hers: those still aboard go down with her, and the lights go out.
+
+At a fast clock the points may stand still for a few seconds, once, while the sums of the people's designer are worked
+(below). They then catch up, and the night is the same however long the sums took.
+
+### What a point is
+
+One point is one person, in their own space of her: their own deck, in their own watertight compartment, on their own
+side.
+
+| Colour | The person |
+|---|---|
+| Dim blue | Asleep |
+| Pale blue | Awake, with no reason to think anything is wrong |
+| Straw | Uneasy |
+| Amber | Worried |
+| Red | Sure she is in danger: by what they were told, or by the water they saw |
+| No light | Gone from her: in a boat, or lost |
+
+Which space a person is in, whether they are awake, how alarmed they are, and whether they are aboard or gone are the
+people's engine's. The rest is appearance: where in its space a point stands (scattered by a fixed draw, and kept
+inside her plating), its colour and size, and its glide when the person goes from one space to the next. The path a
+point glides along is not that person's path.
+
+:::tip Telling people from ports
+In the X-ray look her ports are drawn too, as pale dots in rows. The people are the smaller coloured points among
+them. They are easier to tell apart from near by: scroll or pinch to zoom in.
+:::
+
+### One of her people
+
+![The chosen person's card](img/people-card.png "The card of one of her people on the 1912 orders, at @@crowd.card.clock@@: @@crowd.card.who@@. At @@crowd.card.toldClock@@ she @@crowd.card.told@@; at @@crowd.card.givenClock@@ she @@crowd.card.given@@."){.side}
+
+With the points shown, the {{Run}} tab gains a section at its foot, {{:One of her people}}. Click a light on the stage
+to choose that person, and the tab opens on their card. Or press {{Choose someone}}, which draws one of those still
+aboard. A click chooses only while the {{Damage}} tab's tool is {{Look}}, so the hole tools keep their clicks, and a
+drag still turns the view. On the stage the chosen person wears a white ring, and up to seven of their own party
+smaller green ones. {{Someone else}} draws another person, and {{Clear}} lets them go.
+
+The card is headed by who the person is, never by a name: "@@crowd.card.who@@". Under it one line says whether they
+are awake, where they are, how they take it and what they are doing; and once they have left her, how: in a boat, and
+which; lost below; or gone down with her. Then come five lists, each showing its last seven entries, with times by the
+ship's clock.
+
+- **{{:Saw for themselves}}**: what woke them, and what they perceived themselves: a shock, the engines changing, her
+  slope, water, the lights going out, a boat being filled.
+- **{{:Asked, and was told}}**: each question they put, to whom, and the answer they had; and whose words made them
+  uneasy or sure.
+- **{{:Holds, and whose word it is}}**: each thing they believe (water in a compartment, the order to go up, the order
+  to the boats), from whom they had it, at how many removes from the one who first saw it or gave it, and how sure
+  they are, in a hundred.
+- **{{:Did}}**: what they did, in the engine's own short words: "goes to look", "turns in again", "goes for their
+  own", "goes up".
+- **{{:Their own people}}**: each of their party: with them, or on which deck and how many decks below, and what
+  they are doing; or what became of them.
+
+Everything on the card is the engine's account of that person's night. As the section's own note says, no line of it
+was said by anyone.
+
+In the picture she is @@crowd.card.who@@, at @@crowd.card.clock@@, @@crowd.card.min@@ minutes after the touch. At
+@@crowd.card.toldClock@@ she @@crowd.card.told@@. At @@crowd.card.givenClock@@ she @@crowd.card.given@@, and went for
+her own: @@crowd.card.own@@. At her end the same card reads "@@crowd.card.endSub@@".
+
+### What they act on
+
+- **Only what reaches them.** Water where they stand, the slope under their feet, a shock, the engines' beat changing,
+  the lights going out, what someone near them says, an order from the bridge. Nothing in the people reads a clock or
+  knows which night it is: the repository's suite holds that the same holes made fifteen minutes later give the same
+  events fifteen minutes later. They do not yet see the rockets or hear the steam blowing off.
+- **News passes from mouth to mouth,** and is less sure at each remove. The card gives the removes.
+- **The crew keep it from the passengers** until they hold the bridge's order. A passenger who asks a crewman before
+  that is told it is nothing. People who wake and find nothing wrong go below again, and many turn in again.
+- **A question is an act.** New in this build: a passenger given an order by another passenger asks where they had it.
+  If the other had it from the crew, it passes as the crew's own word. If they had it only on hearsay, it passes as
+  talk, and the asker asks the next crewman by: he gives the order if he holds it, and otherwise says he has none,
+  which takes the talk down. It is the pattern of Mrs Ryerson's evidence to the Senate inquiry: "Where did you get
+  those orders?" On the page's 1912 night @@crowd.asks@@ questions are put, @@crowd.nothing@@ times someone is told it
+  is nothing, and @@crowd.sourced@@ times an order passes between passengers on a named source.
+- **Their bridge decides on what has reached it.** It sends for the designer, whose judgement is the flooding model
+  itself, run on the compartments he has been told of and on nothing else. The boats are uncovered on his word, the
+  passengers are called once boats are cleared, and the boats are ordered once there are boats to go to.
+- **Her plan keeps the classes where they were.** New in this build: her passengers are the British Report's men,
+  women and children class by class, @@crowd.plan.first@@ in the first class, @@crowd.plan.second@@ in the second and
+  @@crowd.plan.third@@ in the third, with @@crowd.plan.crew@@ crew. Each passenger is berthed in cabin space of their
+  own class, as the deck plans' room tables give it. @@crowd.plan.stewards@@ room stewards each have a section of
+  cabins, and rouse it on the bridge's order, or when the water is in it. The barriers between the third class and the
+  rest are kept. A third-class passenger may not pass a gate until it is opened: to the women and children when a
+  crewman who holds the order to the boats stands at it; to everyone when the water reaches it, when enough people
+  who have seen the water wait at it, or when no boat is left. The men who kept the gates are not people of the
+  engine: the gate stands in for them.
+- **What persuades people into a boat is her slope,** between about @@crowd.fit.boardFrom@@ and
+  @@crowd.fit.boardFull@@ degrees. On the order alone hardly anyone steps forward.
+
+Two things are fitted to the record: how long the designer's inspection takes, and how readily people step forward to
+a boat. One number is a plain guess with a reason: a slope must last about @@crowd.fit.slopeLasts@@ minutes before it
+is felt as her sinking. Every other number in the engine is a named guess in its code until a research note replaces
+it. The engine's notes are `docs/DESIGN_minds_at_scale_v1` to the latest in the repository, and what the record gives
+for who was awake and on deck is `docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md`.
+
+### The 1912 orders, beside the record
+
+On the 1912 orders, in this build, the people's night stands beside the record like this:
+
+:::gen crowd
+hands | All hands called | 12 to 25
+uncover | The boats ordered uncovered | 20 to 25
+call | The passengers called | 35 to 50, the first class
+boats | The order to the boats | 45 to 50
+asleep20 | People asleep at 20 minutes | No count: sleepers were back in bed
+asleep40 | People asleep at 40 minutes | No count
+paxUp40 | Passengers on the boat deck at 40 minutes | "A few passengers, not many"
+turnedIn | Times a passenger turned in again | No count: nine named witnesses and more
+woken10 | Of 100 asleep at the touch, woken within ten minutes | A majority at most
+roused.3 | The order to go up reaches half the third class | 20 to 30
+roused.2 | The same, half the second class | 30 to 35
+roused.1 | The same, half the first class | 35 to 50
+gateFirst | The first gate opened to the women and children | 45 to 50
+firstLowered | The first boat lowered | 60 to 65
+lastLowered | The last boat lowered | About 145
+lowered | Boats lowered | 18, and two floated off
+six | People in the first six boats lowered | @@crowd.record.six@@, in @@crowd.record.sixPlaces@@ places
+inBoats | People who left in boats | 652 to 671
+:::
+
+Hold each row against its record before trusting it. Where the two part, the experiment is wrong there, and the rows
+will move as it is worked on.
+
+Those asleep at forty minutes are some asleep still and some asleep again. With the crew counted, @@crowd.at40.up@@
+of the page's people stand on the boat deck then.
+
+Class by class, on the page's seed, @@crowd.wc.1@@ in a hundred of the first class's women and children leave in
+boats, @@crowd.wc.2@@ of the second class's and @@crowd.wc.3@@ of the third's; on the three seeds, @@crowd.wc.1.seeds@@,
+@@crowd.wc.2.seeds@@ and @@crowd.wc.3.seeds@@. Of the men: @@crowd.men.1@@, @@crowd.men.2@@ and @@crowd.men.3@@ in a
+hundred. The record's shares of those saved were 97, 89 and 42 in a hundred of the women and children, and 33, 8 and
+16 of the men.
+
+### On other nights
+
+Nothing in the people is written for the 1912 night, so they can be watched on any run.
+
+- **A damage that leaves her afloat.** On {{Four forward compartments}} and on {{Olympic and HMS Hawke, 1911}} the
+  people's bridge calls all hands and the designer's sums are worked, and no boat is uncovered: nobody is called up
+  and nobody leaves her.
+- **{{Undamaged hull}}.** Nobody stirs: in half an hour not one thing happens among them, and the @@crowd.asleep0@@
+  asleep at the start are asleep at its end. Punch a hole, and those near the water wake and take alarm while most of
+  the ship sleeps on.
+- **{{Titanic, 14 April 1912}}, the damage preset.** She lies stopped and was never struck, so nobody feels a shock
+  or hears the engines stop, and the people's bridge uncovers and orders the boats later than on the watch.
+- **The engines put astern on a quiet night.** The repository's suite runs a watch with no ice at all (`node
+  tools/crowd_tests.js`). Left alone, nobody stirs. With the engines put full astern for ten minutes, the passengers
+  berthed aft are woken far more than those forward; nobody becomes sure of danger, no boat is uncovered, and nearly
+  all are asleep again at the end.
+
+### What it is not
+
+- **The people are invented.** No named person is among them. In this build their numbers by class, sex and age are
+  the British Report's; how they travelled together, which cabin of their class each has, and who was awake at the
+  touch are guesses.
+- **Hold the boats' figures loosely.** In this build the first of the people's boats is lowered
+  @@crowd.firstLowered.seeds@@ minutes after the touch, where the record has 60 to 65; @@crowd.lowered.seeds@@ boats
+  are lowered, where eighteen were; and @@crowd.inBoats.seeds@@ people leave in them, where 652 to 671 did.
+- **The first waking is wide.** Of every hundred people asleep at the touch, @@crowd.woken10.seeds@@ are woken at
+  least once in the first ten minutes. The record supports a majority at most, on a small tally of witnesses.
+- **Two models of the boats are on one screen.** The boats line over the stage, and the section {{:The boats}}, are
+  the older model, which counts places and is fitted to the launch record. The people have boats of their own. On
+  the 1912 orders the older model ends with @@boats.inBoats@@ people in @@boats.away@@ boats away, and the people's
+  own with @@crowd.inBoats@@ people in @@crowd.lowered@@ boats lowered.
+- **Nothing the people do feeds back into the ship** in the page. Their bridge gives no order to her wheel, her
+  engines, her doors or her pumps, and a watch has the same fingerprint with the people as without. Headless, the
+  repository can give their bridge the wheel and the engines (`tools/crowd_conn.js`); the page cannot.
+- **Every figure is from a few seeds** of one invented population. The page uses one seed of the people's dice, and
+  the table's three seeds differ among themselves as it shows.
+- **Space is coarse.** A person is in one of 250 deck spaces, not in a room or on a stair.
 
 ## Walking her decks
 

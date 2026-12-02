@@ -111,6 +111,28 @@ const shots = once(() => {
   if (!fs.existsSync(abs('docs/guide/shots.json'))) fail('docs/guide/shots.json', 'missing: run node tools/guide_shots.js first');
   return JSON.parse(read('docs/guide/shots.json'));
 });
+// the people aboard (the crowd lane, an experiment; site/parts/90_people.js): her plan and the fitted set as the page uses
+// them (crowd/plan.js, crowd/designer.js), and the 1912 orders as tools/guide_shots.js had them (shots.json's "crowd"):
+// the page's own people at the pictures' moments, and the same night headless on three seeds of the people's dice, the
+// first the page's own. The guide quotes no figure of the people from anywhere else, so a new dist/ brings them all
+const crowdPlan = once(() => req('crowd/plan.js'));
+const crowdFit = once(() => req('crowd/designer.js', ['core/core.js', 'core/scenarios.js', 'core/systems.js', 'core/readers/people.js']).FIT1912);
+const CROWD_MIN = new Set(['hands', 'uncover', 'call', 'boats', 'firstLowered', 'lastLowered', 'gateFirst', 'roused']);   // minutes after the touch, given whole
+const crowdNights = (where) => {
+  const c = sfact('crowd', where);
+  if (!Array.isArray(c.nights) || c.nights.length < 2) fail(where, 'shots.json\'s "crowd" holds no nights: run node tools/guide_shots.js');
+  return c;
+};
+// one figure of a night (key, and for a figure by class its place: 0 first, 1 second, 2 third), as the guide prints it; the
+// three seeds' least to most
+const crowdShow = (key, v) => (v === null || v === undefined ? '–' : CROWD_MIN.has(key) ? v.toFixed(0) : int(v));
+const crowdOf = (n, key, at) => (at === null ? n[key] : (n[key] || [])[at]);
+function crowdRange(c, key, at) {
+  const v = c.nights.map(n => crowdOf(n, key, at));
+  if (v.some(x => x === null || x === undefined)) return '–';
+  const lo = crowdShow(key, Math.min(...v)), hi = crowdShow(key, Math.max(...v));
+  return lo === hi ? lo : lo + ' to ' + hi;
+}
 // the watch's cards and the order of the scenario cards, as site/app.js declares them
 const appCards = once(() => {
   const src = appSrc(), m1 = /const SCEN_ORDER = (\[[^\]]*\]);/.exec(src), m2 = /const WATCH_CARDS = (\{[\s\S]*?\n {2}\});/.exec(src);
@@ -516,6 +538,50 @@ function fact(name, where) {
       const v = trials()[parts[1]]; if (v === undefined) break;
       return v;
     }
+    case 'crowd': {                                  // the people aboard, on the 1912 orders (see crowdNights above):
+      // crowd.<figure> the page's own seed, crowd.<figure>.seeds the three seeds' least to most, a figure by class with its
+      // place between (crowd.roused.3.seeds); crowd.at5.<count> and crowd.at40.<count>, the page's people at the two
+      // pictures; crowd.card.<...> the chosen person's card; crowd.plan.<...> her people by class (crowd/plan.js);
+      // crowd.fit.<...> the fitted set (crowd/designer.js); crowd.record.<...> the launch record's first six boats
+      const c = crowdNights(where), k = parts[1];
+      if (k === 'at5' || k === 'at40') {
+        const a = c[k], n = a && a.counts; if (!n) break;
+        const map = { clock: a.clock, min: String(a.min), asleep: int(n.asleep), awake: int(n.aboard - n.asleep), uneasy: int(n.uneasy), concerned: int(n.concerned), sure: int(n.sure), up: int(n.up), aboard: int(n.aboard),
+          calm: int(n.aboard - n.asleep - n.uneasy - n.concerned - n.sure) };
+        if (map[parts[2]] === undefined) break;
+        return map[parts[2]];
+      }
+      if (k === 'card') {
+        const d = c.card || {}, turn = (re) => (d.turns || []).find(t => re.test(t.what)), told = turn(/^was told it was nothing/), given = turn(/^was given the order/), o = (d.own || [])[0];
+        const own = !o ? 'travelling alone' : o.who + (o.status === 'aboard' ? (o.here ? ', with her' : ', on ' + o.where + (o.below ? ', ' + o.decks + (o.decks === 1 ? ' deck' : ' decks') + ' below' : '')) : ', ' + o.status);
+        const map = { who: d.who, where: d.where, clock: d.clock, min: d.min === undefined ? undefined : d.min.toFixed(0), sub: d.sub, endSub: d.endSub, state: d.state, doing: d.doing,
+          told: told && told.what, toldClock: told && told.clock, given: given && given.what, givenClock: given && given.clock, own, held: d.held && String(d.held.length), ringed: String(d.ringed) };
+        if (map[parts[2]] === undefined) fail(where, `@@${name}@@: the chosen person's card has no such line (shots.json's crowd.card): run node tools/guide_shots.js`);
+        return String(map[parts[2]]).replace(/\.$/, '');
+      }
+      if (k === 'plan') {
+        const P = crowdPlan(), sum = (a) => a.reduce((s, x) => s + x, 0), pax = sum(Object.values(P.PEOPLE).map(sum));
+        const map = { first: int(sum(P.PEOPLE.F)), second: int(sum(P.PEOPLE.S)), third: int(sum(P.PEOPLE.T)), passengers: int(pax), crew: int(c.nights[0].people - pax), stewards: String(sum(Object.values(P.STEWARDS))) };
+        if (map[parts[2]] === undefined) break;
+        return map[parts[2]];
+      }
+      if (k === 'fit') {
+        const F = crowdFit(), map = { boardFrom: F.boardFrom.toFixed(1), boardFull: F.boardFull.toFixed(1), slopeFelt: String(F.tiltSee), slopeLasts: String(Math.round(F.sustain / 60)) };
+        if (map[parts[2]] === undefined) break;
+        return map[parts[2]];
+      }
+      if (k === 'record') {
+        const R = people().BOATS.filter(x => x.rec && x.rec.T !== null && x.rec.T !== undefined && x.rec.n !== undefined).sort((p, q) => p.rec.T - q.rec.T).slice(0, 6);
+        const map = { six: int(R.reduce((s, x) => s + x.rec.n, 0)), sixPlaces: int(R.reduce((s, x) => s + x.cap, 0)) };
+        if (map[parts[2]] === undefined) break;
+        return map[parts[2]];
+      }
+      if (k === 'people') return int(c.nights[0].people);
+      if (k === 'seeds') return c.nights.map(n => n.seed).join(', ').replace(/, (\d+)$/, ' and $1');
+      const seeds = parts[parts.length - 1] === 'seeds', at = /^[123]$/.test(parts[2] || '') ? +parts[2] - 1 : null;
+      if (c.nights[0][k] === undefined || (Array.isArray(c.nights[0][k]) !== (at !== null))) break;
+      return seeds ? crowdRange(c, k, at) : crowdShow(k, crowdOf(c.nights[0], k, at));
+    }
     default: break;
   }
   fail(where, `unknown fact @@${name}@@ (the facts are listed in tools/build_guide.js, FACTS)`);
@@ -682,6 +748,18 @@ const GEN = {
     for (const d of [11, 13, 17]) rows.push(row(d + '° of trim' + (d === g.record.trim[0] || d === g.record.trim[1] ? ': the record\'s break' + (d === g.record.trim[0] ? ' begins' : ' at the latest') : ''), g.atTrim(d)));
     rows.push(row('The greatest moment', g.peak));
     return mdTable(['On the 1912 damage', 'Ship\'s time', 'Trim', 'GN m'], rows, ['', 'r', 'r', 'r']);
+  },
+  // the people aboard on the 1912 orders beside the record: the record typed in the guide (figure | what | the record;
+  // a figure by class as roused.3), the page's own seed and the three seeds' least to most from shots.json (crowdNights)
+  crowd(args, body, where) {
+    const c = crowdNights(where);
+    const rows = typedRows(body).map(([key, what, record]) => {
+      const [k, cls] = key.split('.'), at = cls ? +cls - 1 : null;
+      if (c.nights[0][k] === undefined || (Array.isArray(c.nights[0][k]) !== (at !== null))) fail(where, `shots.json's "crowd" has no figure "${key}" (tools/guide_shots.js, crowdHeadless)`);
+      return [what, record, crowdShow(k, crowdOf(c.nights[0], k, at)), crowdRange(c, k, at)];
+    });
+    return mdTable(['On the 1912 orders', 'The record', 'The page', 'Three seeds'], rows, ['', '', 'r', 'r']) +
+      `\nTable: Times are minutes after the touch. "The page" is its own people, on the one seed of their dice it uses (${c.seed}); "Three seeds" is the least and the most of seeds ${fact('crowd.seeds', where)}, the same night run without the page. Both are this build's. The record is the research note's, and for the boats the launch record the boats' model keeps.`;
   },
   // the card at the end of the 1912 watch on its orders, as the page wrote it
   endcard() {

@@ -54,6 +54,7 @@ right button or with Shift held to move sideways. From the Bridge, the crow's ne
 | {{Columns}} | The vertical columns the model adds up, one box each where it holds water, and a box of its own for each pocket. |
 | {{Follow}} | Keeps the camera on her as she moves and settles. |
 | {{Lights}} | Draws her lights. They are the model's: they fail when her dynamos do. |
+| {{People}} | An experiment: her people as points of light through her hull, each on their own deck, coloured by how sure they are of danger. Invented people, with a bridge and boats of their own; nothing they do reaches the ship. Off at the start (chapter @@ch.after-the-ice@@). |
 | {{Walk}} | Puts you on her decks, an eye 1.7 m above E deck amidships, to walk her while she sinks, on the model's own water. The button again, or Esc, brings you out (chapter @@ch.after-the-ice@@). |
 
 While she falls to the bed, four more views head a strip at the right of the stage; Quarter, Profile, Below, Plan and
@@ -76,7 +77,7 @@ tank (chapter @@ch.how-it-works@@), fill on their own, each in its own place.
 
 | Tab | What it holds | Chapter |
 |---|---|---|
-| {{Run}} | {{:Start here}}, while no watch is open; the clock under {{:Time}}, with its bar back to any minute played; the watch and its orders; on a watch, help, the reports to the bridge and the boats; the scenario cards, the forecast and the log | @@ch.quick-start@@, @@ch.playing-a-watch@@, @@ch.after-the-ice@@, @@ch.scenarios-and-what-ifs@@ |
+| {{Run}} | {{:Start here}}, while no watch is open; the clock under {{:Time}}, with its bar back to any minute played; the watch and its orders; on a watch, help, the reports to the bridge and the boats; the scenario cards, the forecast and the log; with {{People}} pressed, one of her people and their card | @@ch.quick-start@@, @@ch.playing-a-watch@@, @@ch.after-the-ice@@, @@ch.scenarios-and-what-ifs@@ |
 | {{Damage}} | The hole tool, the hole size, the list of openings, and her rooms: when the water came to each, and who was booked there | @@ch.scenarios-and-what-ifs@@ |
 | {{Bulkheads}} | The watertight doors and the height of the bulkheads | @@ch.scenarios-and-what-ifs@@ |
 | {{Systems}} | Her machinery: what depends on what, the pumps and the orders to them, the boiler rooms, the coal | @@ch.her-systems@@ |

@@ -1,8 +1,8 @@
 {
   "version": "0.4.0",
-  "built": "2026-12-02T05:55:13.455Z",
-  "builtFromCommit": "0720055",
-  "sourcesCommitted": false,
+  "built": "2026-12-02T06:06:12.134Z",
+  "builtFromCommit": "2688d52",
+  "sourcesCommitted": true,
   "app": "app.85fd29b34a.js",
   "worker": "forecast-worker.6b262eaf6d.js",
   "styles": "styles.6c73cfc119.css",

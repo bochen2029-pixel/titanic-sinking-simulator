@@ -1,331 +1,345 @@
 {
  "note": "Written by tools/guide_shots.js: the site build the pictures were taken from, each picture, and what the page said and showed. Do not edit by hand.",
  "site": {
-  "version": "0.3.0",
-  "app": "app.457038c699.js",
+  "version": "0.4.0",
+  "app": "app.c98f6fdf9a.js",
   "worker": "forecast-worker.6b262eaf6d.js",
-  "styles": "styles.eedbce016f.css"
+  "styles": "styles.6c73cfc119.css"
  },
- "browser": "Edg/157.0.4341.60",
+ "browser": "Edg/158.0.4370.45",
  "images": {
   "boats-night.jpg": {
-   "sha256": "7f21d5e26b5bff6139508e16702b82c997935bcc254c381f8c0a775dfc2fc045",
-   "bytes": 57528,
+   "sha256": "0ef9e7079b0441f24b67b5a4c48381a8ce56cfd17072a3665781378ca8dde736",
+   "bytes": 58057,
    "width": 1016,
    "height": 469,
    "scene": "the same moment from a boat off her port beam, at night (the stage above the Bridge)"
   },
   "boats.png": {
-   "sha256": "29012105c4bb977d3f33d727b2102791b7fc44248a43ed746cd1f5f48d6cebe9",
-   "bytes": 78599,
+   "sha256": "d5d8a44e8b31c5307e04e2fafe8375120bf7e5bea052f4acbab0472209608dff",
+   "bytes": 78886,
    "width": 736,
    "height": 850,
    "scene": "the Run tab 85 minutes after the touch: the boats and the orders to them"
   },
   "bridge-knew.jpg": {
-   "sha256": "be20de84c6f3f29658231b185e5c4afd3cd7348ea44d9ec570e4e50b329a4a15",
-   "bytes": 131422,
+   "sha256": "a5abc6ce28f9c12aa2581fe8e92980f90e3087e6fc093f01b7522f4fa84f92e5",
+   "bytes": 131743,
    "width": 1016,
    "height": 860,
    "scene": "the same moment as the bridge knew it: what nobody on the bridge could read is covered (the stage)"
   },
   "bridge-view.jpg": {
-   "sha256": "c50d487ee9236f2f9299c43c3c23297700cbf86d4cbf5286de411c74606297b3",
-   "bytes": 42938,
+   "sha256": "ed04f9fe7bdb6329a40db0e5cec6631a62120e99550bc42ae6d39a98008d9b26",
+   "bytes": 43584,
    "width": 1016,
    "height": 469,
    "scene": "the view from her bridge at night, 11 s after the bells (the stage above the Bridge)"
   },
   "bulkheads.png": {
-   "sha256": "a2ba37e6df7d46ebf4fc602f994a397e1578c4f73b64136e5370722ee536dfa0",
-   "bytes": 87559,
+   "sha256": "7bfee1d8234ceb5041b7c3f88dc8f16970526334a0c7dbf7946def9bce2a030e",
+   "bytes": 86517,
    "width": 766,
    "height": 1288,
    "scene": "the Bulkheads tab at 2:09 am: the fifteen bulkheads"
   },
   "damage-hole.jpg": {
-   "sha256": "7665d486099a3a6a3849982187a51afbca15b396e1793a8d25f125e917fdec91",
-   "bytes": 195267,
+   "sha256": "29f5577a430771f2b4c1375b9f0359a0cac2029d7a747fe2ce13140b8880bd68",
+   "bytes": 196021,
    "width": 1400,
    "height": 860,
    "scene": "one hole of about an A4 sheet in No. 2 hold, ten minutes on"
   },
   "deep-column.jpg": {
-   "sha256": "96e453c2d754eeb5a83d6c193defdf8b2f6157d1fb3eb29f6907fe4ab520d763",
-   "bytes": 108665,
+   "sha256": "301a43354d2769064ce78fd58f0abc1e2edb5450616b84cdddf50f8631613f03",
+   "bytes": 108218,
    "width": 1016,
    "height": 860,
    "scene": "the same moment in the Column view, in the X-ray look: the sea from the surface to the bed, her two pieces in it (the stage)"
   },
   "dome.jpg": {
-   "sha256": "8754738e9bfcbd817eaa49d99aa02c6821a947339f97a125cf62ab21401d4121",
-   "bytes": 129537,
+   "sha256": "75a8e2e6728428f4822bb95d5df781bf43c91183b96dc191a446b6f25ba30bd3",
+   "bytes": 130182,
    "width": 1016,
    "height": 860,
    "scene": "the 1912 damage on the step the first grand staircase's dome gives way, from her quarter, the page's notice naming it (the stage)"
   },
   "end-card.png": {
-   "sha256": "949b33fa534e097f8566ec5d75acc0f7f159eb2a6e18b49392379e2d28a5a054",
-   "bytes": 179382,
+   "sha256": "3473b1fe42ce2f66cff401e78cd334b5dbe7b12df97097f5138d09f5b6fbce15",
+   "bytes": 179687,
    "width": 920,
    "height": 656,
    "scene": "the card at the end of the 1912 watch, where she breaks"
   },
   "evidence.png": {
-   "sha256": "243e0a7870f6cf42edfbb5946e3ebd743db8603bc285608c83d4dd5a5840d746",
-   "bytes": 299814,
+   "sha256": "72cc379265b77aef43ce02fb75e6abff03c3463d55f8ebdae938d9235d0644e7",
+   "bytes": 280559,
    "width": 736,
    "height": 2546,
    "scene": "the Evidence tab at 2:09 am: its three charts"
   },
   "fall-night.jpg": {
-   "sha256": "155181cd9e8f014bd8bfa68b4ca992a57b5c7c8a29a918ab851023cc9c11f3bb",
-   "bytes": 109320,
+   "sha256": "daf6df63b4e49e7b8c681da635104acc55578b9103ff43248d2e775c3981488a",
+   "bytes": 109908,
    "width": 1016,
    "height": 860,
    "scene": "the same moment in the Night look: the lamp and the darkening water (the stage)"
   },
   "fall-xray.jpg": {
-   "sha256": "e4940416b9884ce7405b312cc1da81b0ad28ed083011cbcef4627e11f2d8ff4f",
-   "bytes": 111656,
+   "sha256": "4c1bc91e81d27949ea27188e420f531ea9be1c4c8de5048607f00b0b2e54a6d5",
+   "bytes": 113104,
    "width": 1016,
    "height": 860,
    "scene": "about a hundred seconds after her hand-over on the 1912 orders (where she broke), the Bow view in the X-ray look (the stage)"
   },
   "gallery.png": {
-   "sha256": "62696f1b542271c905a15c7d07f5a5269f2e0cbc428b91717c7f8e6d79dba14a",
-   "bytes": 261120,
+   "sha256": "0a0adf3ad870e6a3f142530c69fa3154b3e9e2008be4b7117c1e55a7c5b01820",
+   "bytes": 261159,
    "width": 736,
    "height": 1668,
    "scene": "the Evidence tab's gallery at 2:09 am: two of its cards, the night as recorded and the bulkheads to B deck"
   },
   "gauge.png": {
-   "sha256": "1b1f40d4f3057beedb288ff689a9f12029dda89ef64362a42e2370495e8e4ce3",
-   "bytes": 70562,
+   "sha256": "dd60cfa2fc8fe24e99047607b0c15d06c3c5453c47fbf049e482dfafcc870050",
+   "bytes": 70952,
    "width": 908,
    "height": 366,
    "scene": "the readouts at the same moment, the hull gauge in its line"
   },
   "help.png": {
-   "sha256": "b22e1dc09aa6d476fa32e4ce78b4b952f5f90ca34c3e9619baaade0f53b95c0c",
-   "bytes": 86841,
+   "sha256": "5c1565941a1452ff29767f26890fd73ae3d97196df361c7a48452668c971f5d8",
+   "bytes": 87037,
    "width": 736,
    "height": 656,
    "scene": "the Run tab as the first rocket goes up: the wireless, who has answered, the rockets"
   },
   "hull-gauge.jpg": {
-   "sha256": "78fa7ca259d400920cd9a77f81521ded09710e4a0c9a464c5be6a73d54d5aa88",
-   "bytes": 81118,
+   "sha256": "d29c34a20dd771b63055a3f95d649c0f904decfaf19916e6daf8bc00915ff20d",
+   "bytes": 81865,
    "width": 1016,
    "height": 469,
    "scene": "the 1912 watch when the hull gauge enters the studies' range, profile view, X-ray hull (the stage above the Bridge)"
   },
   "minds.png": {
-   "sha256": "09b5e501566a526761ae365ca77b9446dbf352c47983fdb47798ec9eefd4da98",
-   "bytes": 183262,
+   "sha256": "d08891d16c31d82e8cae397f21834c19fd5db13d1ff871652ebcdb831970597f",
+   "bytes": 182735,
    "width": 736,
    "height": 1384,
    "scene": "the crew's minds open on the Run tab, as the desktop app shows them on its first start (its first answer given to the page)"
   },
   "nerves.png": {
-   "sha256": "458dc5f72e78371ff98dd5a7ff5913bd64acead86061796e7b65b36dff7bcbdd",
-   "bytes": 145503,
+   "sha256": "bead921399d5eb391b55d4a56d7025e5cb46021b6cfac31506049557511985d4",
+   "bytes": 143897,
    "width": 736,
    "height": 1116,
    "scene": "the Systems tab as the bunker of the fire gives way on the 1912 watch: her nervous system, boiler room 5's fires pointed at"
   },
   "nest-night.jpg": {
-   "sha256": "e0a6ab0f9ca6ba62e236eb6c32e038961bcdb6f8ba5277052e966e933b6a6e42",
-   "bytes": 36131,
+   "sha256": "14162c8bbb01cdfee143f30990e8d8072ca52b39f1607babebe35d3f40457566",
+   "bytes": 36677,
    "width": 1016,
    "height": 469,
    "scene": "the same moment from the crow's nest, in the Night look (the stage above the Bridge)"
   },
   "night-boat.jpg": {
-   "sha256": "29774435d6beb63e19e362d9f21635b7c364a8746384f1c4fd9ac5f4411894c6",
-   "bytes": 59389,
+   "sha256": "d1a0ecd38b7fbc5fe79e444f45acea8fd2029a08a255ece86e1bcda424a54dfe",
+   "bytes": 59969,
    "width": 1016,
    "height": 469,
    "scene": "two hours and twenty-five minutes after the touch, from a boat off her port beam, at night"
   },
   "night-quarter.jpg": {
-   "sha256": "f1f6c9620e119927d71fc94c02b2c60cbf9340f28f0af30050321040d945729b",
-   "bytes": 102101,
+   "sha256": "a5ee35617133b4062c90c918a88d6f1c973cb387e4e48d1f851156b9fa5c075b",
+   "bytes": 102807,
    "width": 1016,
    "height": 860,
    "scene": "the 1912 orders 6 s after the touch, from her quarter in the Night look (the stage)"
   },
   "onset-xray.jpg": {
-   "sha256": "4e6e8eb22d27c3b9d2ea194f72eaa30ac171ed79819cc1786c87789d1283d75a",
-   "bytes": 76712,
+   "sha256": "9647488723ea7f257faf98e5d5fbafddb76249d6a3710c2e3ce5b39b0c07c8fd",
+   "bytes": 77423,
    "width": 1016,
    "height": 469,
    "scene": "the same moment in the profile view with the X-ray hull, the end card put away: the red ring where she would break (the stage above the Bridge)"
   },
   "onset.png": {
-   "sha256": "1014ca8548d5a9eb98764c672b41fd092c9ff1fb8405d4ddcd54eea3722468f6",
-   "bytes": 75026,
+   "sha256": "e516edcdc10527805d7eb976b24a3a77fdc2ffa0ba8aacee52618dad1ebe19fd",
+   "bytes": 75488,
    "width": 904,
    "height": 404,
    "scene": "the readouts at the onset of the break on the 1912 orders, where a default watch ends: the red line under the hull gauge"
   },
+  "people-5min.jpg": {
+   "sha256": "cb3159b5fe74c2e66cdbb59de855be800b267c2b77f4dd9279b2ce053252d810",
+   "bytes": 89814,
+   "width": 1016,
+   "height": 469,
+   "scene": "the 1912 orders 5 minutes after the touch, People shown: her forward half from her side, X-ray hull (the stage above the Bridge)"
+  },
+  "people-card.png": {
+   "sha256": "95a1856771e926ea3267d93aa5b1b67a9b004285ea9bb6fa5c5ff9949ec38964",
+   "bytes": 70856,
+   "width": 460,
+   "height": 1058,
+   "scene": "the Run tab on the 1912 orders two minutes after one of her people is given the order: One of her people, the chosen person's card"
+  },
   "phone-sheet.jpg": {
-   "sha256": "f0cec4cf135189ffc07c75b7fa690352240cc02795b57d425416a0af95bdb1cc",
-   "bytes": 136312,
+   "sha256": "dcb5ae9ee5bfb9c7210e82c84949822c2505e755767ad9daeb8d762f23c139c1",
+   "bytes": 136143,
    "width": 780,
    "height": 1560,
    "scene": "the same watch on the phone with the Run tab open as a bottom sheet"
   },
   "phone-watch.jpg": {
-   "sha256": "8f10a52862ee0ada3050825db91ee767d2e75bce070e243c928707bb75547303",
-   "bytes": 125464,
+   "sha256": "12fa87d0d51c6d7f537f0afde6e1ae17e932fe63636fd74f07502170dcea358b",
+   "bytes": 125257,
    "width": 780,
    "height": 1560,
    "scene": "the 1912 watch on a phone, 2.5 s after the bells"
   },
   "preset-0209.jpg": {
-   "sha256": "134d7f0495f5c4725c98a3428d925b27938f1047acf94849a054cf2720521666",
-   "bytes": 196863,
+   "sha256": "8e42f5d21bc12363c5ae5c761fcdc50cdec44774a1c6043106f17690ec061be8",
+   "bytes": 197419,
    "width": 1400,
    "height": 860,
    "scene": "the 1912 damage at 2:09 am, quarter view, X-ray hull"
   },
   "pumps.png": {
-   "sha256": "e43b14f080670cecf211b4cec82a9516513cae7b334fdaaea8836891eb207a9a",
-   "bytes": 89819,
+   "sha256": "3e354505bebb009bc7887f6691d765579d2794d7b0b089ae87649cc5484669f8",
+   "bytes": 88216,
    "width": 736,
    "height": 996,
    "scene": "the Systems tab's Pumps section just after the orders"
   },
   "reports.png": {
-   "sha256": "f559e4e8e1957b68b415748bba092fcdb7dd1b47cdb4d9a53950eeb07b3842fb",
-   "bytes": 106628,
+   "sha256": "f82b86acf269d16c8d289239ce1a96acb0e0f7edf7fdd19f51d343ce83d21879",
+   "bytes": 106306,
    "width": 736,
    "height": 1012,
    "scene": "the Run tab 40 minutes after the touch: the orders, and the reports to the bridge, newest first"
   },
   "rest-bow.jpg": {
-   "sha256": "bd20891ed37072b1ecf08d8460666d3ca1bf9bb25f72f220e24c110c755caacc",
-   "bytes": 173236,
+   "sha256": "a43901bd249bf02648d7603fc29b9297e8396a8c290cd4e088ed060e04804fec",
+   "bytes": 175393,
    "width": 1016,
    "height": 860,
    "scene": "both pieces at rest on the 1912 orders, the Bow view: the bow and the survey's outline of the bow (the stage)"
   },
   "rest-stern.jpg": {
-   "sha256": "e91b444944e0b15d1a24c2705243794beb4fbe804ef7ec3e4f35f54136b56b1b",
-   "bytes": 151543,
+   "sha256": "ed120cb64345efca3ee23503676a611838d7d100f3cc085950c1f96e42dad1ae",
+   "bytes": 152217,
    "width": 1016,
    "height": 860,
    "scene": "the same from the Stern view: the stern and the survey's outline of the stern (the stage)"
   },
   "rocket.jpg": {
-   "sha256": "9759afe3e3e86070e71064a8c9981fc22bb849454bf803406af757a4894d446f",
-   "bytes": 96016,
+   "sha256": "08724a45d8a55c7f849c4983c17c21dffec6fa43cd0de643388f3a273d473939",
+   "bytes": 96653,
    "width": 1016,
    "height": 860,
    "scene": "the first rocket bursting over her, seen from astern in the Night look (the stage)"
   },
   "rooms.png": {
-   "sha256": "e7c2d261923deed8b27933991b8f04be47f1b3725ceb3a541b870ac48f8d758e",
-   "bytes": 88888,
+   "sha256": "de344aded8a17829749dead5ad0463dd4c84815dd79fac103a78a03f8b6b9645",
+   "bytes": 88785,
    "width": 766,
    "height": 778,
    "scene": "the Damage tab at 1:20 am on the 1912 damage: Her rooms, the Turkish bath on F deck picked"
   },
   "run-cards.png": {
-   "sha256": "596231b566c7f7e268e41e6fe7961873f2843dac7ea79b76832c8dfa39a35c75",
-   "bytes": 119155,
+   "sha256": "883299cd2c6727beaa8b5b40a672235c7a4b8fabc08dd847790539dff0620a40",
+   "bytes": 119171,
    "width": 736,
    "height": 986,
    "scene": "the Run tab: the first four scenario cards"
   },
   "run-watch.png": {
-   "sha256": "4934bb36a01f5ae0270611e4d984f2020ca63b3c1afe2323f6592a99449e6df2",
-   "bytes": 131858,
+   "sha256": "1416a266a6d573faa49331834ef7ef1c7655ae066f128e21ff0d760e14636599",
+   "bytes": 131722,
    "width": 736,
    "height": 1244,
    "scene": "the Run tab after the encounter: the same berg, another watch"
   },
   "screen-marked.jpg": {
-   "sha256": "57f4fd1c8660e0620d2b15e8747331447c4fe0bd91fc4dad8589d1ee2e428816",
-   "bytes": 207364,
+   "sha256": "89020be3ca29396f3202fc81ec8a4d6b279a50084229a0fdf9079c3d7ffee9fd",
+   "bytes": 207981,
    "width": 1400,
    "height": 860,
    "scene": "the same moment, the parts of the screen numbered"
   },
   "screws.jpg": {
-   "sha256": "951ca9ddae53278251db5c1c26abce10e152b15b7f898a3a1602b0c42d2d94e5",
-   "bytes": 79466,
+   "sha256": "2d1a33a97a6f3fb3b01c7493ebc1bc9f52f2630611af266432cd361732a77ea0",
+   "bytes": 79894,
    "width": 1016,
    "height": 469,
    "scene": "the Screws view at 22.5 knots, 4 s into the watch (the stage above the Bridge)"
   },
   "stem-strike.jpg": {
-   "sha256": "975d162fa5855ffc88d2ba538378abbe2e96180a280771653c062b5ea26c58e0",
-   "bytes": 149784,
+   "sha256": "1ad39c5cd5542e9cd53802ac5627ed6b2b641c31b9cecb25b3a9edb53f4b99e8",
+   "bytes": 150123,
    "width": 1016,
    "height": 860,
    "scene": "night 16 with no order, 3 s after the stem met the ice, quarter view (the stage)"
   },
   "systems.png": {
-   "sha256": "3e409765c0bd75c6b7d123b7c4eb1ded53e84639d41d4dba4576d2a026899dc8",
-   "bytes": 251331,
+   "sha256": "aae737243e69a32f8d8091ac3515398443ddb2f403099ab0a8940b42787d86a9",
+   "bytes": 251251,
    "width": 736,
    "height": 2366,
    "scene": "the Systems tab 7.5 minutes after the touch on the 1912 watch: what depends on what"
   },
   "wake-lines.jpg": {
-   "sha256": "a87c073c1e4614d2cc6614864f1af0d52bb87d7f37cdc9fb255220e6bcb979ef",
-   "bytes": 143880,
+   "sha256": "e62c73d833816248b5a3b3c4cb564e144496e1de2398a8504a6fcd88204a7a9c",
+   "bytes": 144644,
    "width": 1016,
    "height": 860,
    "scene": "the same moment from astern in the X-ray look: lines of equal height across her wake (the stage)"
   },
   "wake-plan.jpg": {
-   "sha256": "34b63e5b41a0aecdf75f04870e06584b06452fa3e160d6209327b93fc64756ba",
-   "bytes": 128058,
+   "sha256": "b7f2fd1dfcfce084756a8fd0089ad5ed7250fe7631fda3500bf15f1f4007b305",
+   "bytes": 128590,
    "width": 1016,
    "height": 860,
    "scene": "her wake from above at 22.5 knots, 2.5 s after the bells and before any order: Solid look, Plan view (the stage)"
   },
   "wake-turn.jpg": {
-   "sha256": "71439be574bce67f7f531f65771ce8c8169c3991503bf0499c19b8ef72e18f12",
-   "bytes": 148679,
+   "sha256": "99c7781601b7b788ccfa4bd45b7d8ae25e0ee991a8d06497e7d732390a5040be",
+   "bytes": 149031,
    "width": 1016,
    "height": 860,
    "scene": "her wake at the end of the encounter on the 1912 orders, from above, the Plan view drawn back: Solid look (the stage)"
   },
   "walk.jpg": {
-   "sha256": "c41a6df017cfedc5441b8550f1884693e80ef41bd5b4b5f990782e0e964810b2",
-   "bytes": 102561,
+   "sha256": "9f1c56076531585249389b4c9190b6ddc91a8779aa919b12f57cd40e0274cab9",
+   "bytes": 103262,
    "width": 1016,
    "height": 860,
    "scene": "the same moment walked: her E deck from amidships, looking forward (the stage)"
   },
   "watch-bells.jpg": {
-   "sha256": "15e94eac9313f866fa87cf1fd004ab75bbef2ca16480180742658bf694e55ef1",
-   "bytes": 203837,
+   "sha256": "fa9adf25f72f9f1d9f956a0e58f91e48c3ebb02136720e1880043142f385b773",
+   "bytes": 204412,
    "width": 1400,
    "height": 860,
    "scene": "the 1912 watch 2.5 s after the bells, from astern"
   },
   "watch-flooding.jpg": {
-   "sha256": "7d2774b95e0d8d0aabc5ffaaab01da67213c1fd7a615c98ad3e2657ae909ea42",
-   "bytes": 143704,
+   "sha256": "0aded9eb95de7545b76652cf0a78f6a7eab88d55459115f6dd3471bda59d7cdc",
+   "bytes": 144126,
    "width": 1016,
    "height": 860,
    "scene": "the 1912 watch 40 minutes after the touch, quarter view, X-ray hull (the stage)"
   },
   "watch-touch.jpg": {
-   "sha256": "f332b1a6881184c068fdbe139745052b974bb094bd1a415b8196cd4b08a0cf7a",
-   "bytes": 129944,
+   "sha256": "a419b09f993c30907d5d9e00dd84f5c9a7f995fc75e852da456c3ed25297a990",
+   "bytes": 130593,
    "width": 1016,
    "height": 860,
    "scene": "the 1912 watch 3 s after the touch (the stage)"
   },
   "witnesses.png": {
-   "sha256": "ce40b01cb1bee1aad029c0befb206fb0a41583a1cb51a3b0f17fa4ef5915c494",
-   "bytes": 162978,
+   "sha256": "feeed43d51aaca25e7d23e368e3cbe8620cd2c93d2f5c06c402a6c9ce2ffe341",
+   "bytes": 162509,
    "width": 736,
    "height": 1802,
    "scene": "the Evidence tab at her foundering on the 1912 damage: the witnesses, row by row (the first three)"
@@ -365,7 +379,7 @@
    "away": "7 of 20",
    "in": "165",
    "empty": "265",
-   "aboard": "1,916",
+   "aboard": "2,036",
    "water": "0"
   },
   "bridgeKnew": {
@@ -376,6 +390,346 @@
    "known": "4 water, 1 flooded",
    "status": "Sinking",
    "xray": false
+  },
+  "crowd": {
+   "seed": 1912,
+   "seeds": [
+    1912,
+    7,
+    42
+   ],
+   "tTouch": 60.175,
+   "at5": {
+    "min": 5,
+    "clock": "11:45:00 pm",
+    "counts": {
+     "aboard": 2201,
+     "asleep": 683,
+     "uneasy": 792,
+     "concerned": 166,
+     "sure": 397,
+     "moving": 135,
+     "up": 83,
+     "lost": 0,
+     "down": 0,
+     "boats": 0
+    },
+    "fingerprint": "53247142",
+    "k": 73
+   },
+   "at40": {
+    "min": 40,
+    "clock": "12:20:00 am",
+    "counts": {
+     "aboard": 2201,
+     "asleep": 880,
+     "uneasy": 91,
+     "concerned": 46,
+     "sure": 694,
+     "moving": 392,
+     "up": 147,
+     "lost": 0,
+     "down": 0,
+     "boats": 0
+    },
+    "fingerprint": "6b8513e4",
+    "k": 493
+   },
+   "card": {
+    "id": 46,
+    "who": "a woman, first class passenger",
+    "where": "A deck, near number 4 boiler room",
+    "awake": true,
+    "state": "is worried",
+    "doing": "going up",
+    "sub": "Awake on A deck, near number 4 boiler room. Is worried; going up.",
+    "parts": [
+     "Saw for themselves",
+     "Asked, and was told",
+     "Holds, and whose word it is",
+     "Did",
+     "Their own people"
+    ],
+    "saw": [
+     {
+      "clock": "11:40 pm",
+      "what": "was woken by a shock"
+     },
+     {
+      "clock": "11:47 pm",
+      "what": "was woken by the noise of people about"
+     },
+     {
+      "clock": "12:23 am",
+      "what": "was woken by the noise of people about"
+     }
+    ],
+    "turns": [
+     {
+      "clock": "11:40 pm",
+      "what": "asked a steward what was the matter"
+     },
+     {
+      "clock": "11:40 pm",
+      "what": "was told it was nothing by a steward"
+     },
+     {
+      "clock": "12:23 am",
+      "what": "asked a woman, first class where he had the order"
+     },
+     {
+      "clock": "12:23 am",
+      "what": "was given the order by a woman, first class, who held it at 2 removes from the bridge"
+     },
+     {
+      "clock": "12:23 am",
+      "what": "was made uneasy by what a woman, first class said"
+     }
+    ],
+    "held": [
+     {
+      "subject": "water in number 1 hold",
+      "from": "a man, first class",
+      "removes": 4,
+      "first": "one of the engine crew",
+      "sure": 69
+     },
+     {
+      "subject": "water in number 2 hold",
+      "from": "a man, first class",
+      "removes": 3,
+      "first": "one of the engine crew",
+      "sure": 77
+     },
+     {
+      "subject": "water in number 3 hold",
+      "from": "a man, first class",
+      "removes": 4,
+      "first": "a woman, third class",
+      "sure": 54
+     },
+     {
+      "subject": "water in number 6 boiler room",
+      "from": "a man, first class",
+      "removes": 4,
+      "first": "one of the engine crew",
+      "sure": 69
+     },
+     {
+      "subject": "water in number 5 boiler room",
+      "from": "a man, first class",
+      "removes": 6,
+      "first": "one of the engine crew",
+      "sure": 56
+     },
+     {
+      "subject": "the order to go up",
+      "from": "a woman, first class",
+      "removes": 3,
+      "first": "the bridge",
+      "sure": 86
+     }
+    ],
+    "did": [
+     {
+      "clock": "11:47 pm",
+      "what": "turns in again"
+     },
+     {
+      "clock": "12:11 am",
+      "what": "turns in again"
+     },
+     {
+      "clock": "12:23 am",
+      "what": "held the order to go up, from a woman, first class"
+     },
+     {
+      "clock": "12:23 am",
+      "what": "goes for their own"
+     },
+     {
+      "clock": "12:24 am",
+      "what": "goes up (together)"
+     }
+    ],
+    "own": [
+     {
+      "who": "a man, first class",
+      "status": "aboard",
+      "where": "B deck, near number 4 boiler room",
+      "here": false,
+      "below": true,
+      "decks": 1,
+      "doing": "going up"
+     }
+    ],
+    "ring": true,
+    "ringed": 1,
+    "tab": "run",
+    "shown": true,
+    "min": 45.8,
+    "clock": "12:25:50 am",
+    "byClick": true,
+    "endSub": "In a boat (boat A)."
+   },
+   "end": {
+    "fingerprint": "2e2a1e8d",
+    "k": 1892,
+    "counts": {
+     "aboard": 0,
+     "asleep": 0,
+     "uneasy": 0,
+     "concerned": 0,
+     "sure": 0,
+     "moving": 0,
+     "up": 0,
+     "lost": 3,
+     "down": 1814,
+     "boats": 384
+    },
+    "lit": 0,
+    "cardSub": "In a boat (boat A)."
+   },
+   "nights": [
+    {
+     "seed": 1912,
+     "fingerprint": "2e2a1e8d",
+     "k": 1892,
+     "people": 2201,
+     "asleep0": 1659,
+     "hands": 13,
+     "uncover": 20.1,
+     "call": 38.3,
+     "boats": 41.7,
+     "firstLowered": 57,
+     "lastLowered": 137.7,
+     "lowered": 14,
+     "six": 126,
+     "inBoats": 384,
+     "lostBelow": 3,
+     "down": 1814,
+     "asleep20": 528,
+     "asleep40": 881,
+     "paxUp20": 6,
+     "paxUp40": 29,
+     "turnedIn": 398,
+     "belowAgain": 20,
+     "woken10": 69,
+     "roused": [
+      42,
+      43,
+      45
+     ],
+     "wc": [
+      77,
+      25,
+      41
+     ],
+     "men": [
+      6,
+      13,
+      4
+     ],
+     "gateFirst": 43,
+     "asks": 5710,
+     "nothing": 1556,
+     "sourced": 3373
+    },
+    {
+     "seed": 7,
+     "fingerprint": "3756a609",
+     "k": 1892,
+     "people": 2201,
+     "asleep0": 1671,
+     "hands": 1.3,
+     "uncover": 18.7,
+     "call": 36.3,
+     "boats": 41.9,
+     "firstLowered": 56.7,
+     "lastLowered": 140.5,
+     "lowered": 14,
+     "six": 141,
+     "inBoats": 409,
+     "lostBelow": 5,
+     "down": 1787,
+     "asleep20": 537,
+     "asleep40": 680,
+     "paxUp20": 0,
+     "paxUp40": 61,
+     "turnedIn": 407,
+     "belowAgain": 17,
+     "woken10": 70,
+     "roused": [
+      40,
+      42,
+      41
+     ],
+     "wc": [
+      79,
+      33,
+      41
+     ],
+     "men": [
+      9,
+      17,
+      4
+     ],
+     "gateFirst": 43.2,
+     "asks": 2305,
+     "nothing": 1416,
+     "sourced": 850
+    },
+    {
+     "seed": 42,
+     "fingerprint": "6817958f",
+     "k": 1892,
+     "people": 2201,
+     "asleep0": 1686,
+     "hands": 2.1,
+     "uncover": 17.2,
+     "call": 34.9,
+     "boats": 38.1,
+     "firstLowered": 53.4,
+     "lastLowered": 153.8,
+     "lowered": 19,
+     "six": 123,
+     "inBoats": 603,
+     "lostBelow": 0,
+     "down": 1598,
+     "asleep20": 529,
+     "asleep40": 512,
+     "paxUp20": 0,
+     "paxUp40": 111,
+     "turnedIn": 403,
+     "belowAgain": 9,
+     "woken10": 70,
+     "roused": [
+      38,
+      40,
+      40
+     ],
+     "wc": [
+      88,
+      89,
+      80
+     ],
+     "men": [
+      4,
+      28,
+      3
+     ],
+     "gateFirst": 39.4,
+     "asks": 2413,
+     "nothing": 1054,
+     "sourced": 1317
+    }
+   ],
+   "pick": {
+    "i": 46,
+    "lived": true,
+    "orderMin": 43.8,
+    "t": 2810
+   }
   },
   "damageForecast": "Forecast: Stays afloat: settles 0.3° by the head with 1,926 t aboard",
   "damageRow": [

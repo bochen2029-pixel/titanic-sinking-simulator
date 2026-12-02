@@ -1,7 +1,7 @@
 // guide_shots.js: the User Guide's pictures, taken from the built site (dist/) in headless Edge or Chrome, through the
 // page's own controls (real mouse clicks, the address bar's #night= and #scenario=), with nothing beyond Node 22+.
 //   node tools/guide_shots.js                 take every picture into docs/guide/img/ and write docs/guide/shots.json
-//   node tools/guide_shots.js --only a,b      only the scenes named: watch, pumps, stem, preset, damage, phone
+//   node tools/guide_shots.js --only a,b      only the scenes named: watch, pumps, people, stem, preset, damage, phone
 //   node tools/guide_shots.js --verify        take them again into a scratch folder and compare, byte for byte
 // Deterministic: before the page loads, its clock (performance.now, Date.now), its timers, requestAnimationFrame and
 // Math.random are replaced by a fake clock that only this script advances, frame by frame. The model steps by the
@@ -11,8 +11,9 @@
 // the page's clock stopped.
 // shots.json records the site build the pictures come from (dist/version.json), each picture's SHA-256, and what the
 // page said and showed while it was there: its sentences, the readers' counts at the end of the 1912 watch, the hull
-// gauge's curve on the 1912 damage (tools/build_guide.js quotes and tabulates them; tools/guide_check.js checks that the
-// pictures were taken from the dist/ that is there now).
+// gauge's curve on the 1912 damage, the people aboard on the 1912 orders with the same night run headless on three seeds
+// (tools/build_guide.js quotes and tabulates them; tools/guide_check.js checks that the pictures were taken from the dist/
+// that is there now).
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -189,8 +190,9 @@ function row(ok, what, value) { rows.push(ok); if (!ok) fails++; console.log((ok
     }
     // a piece of the side panel: from the top of the element `from` (the panel's own top, with its tabs, when null) down
     // to the bottom of the element `upTo`. The window is made taller for the moment (desktop), as tall as the piece
-    // needs, and the panel scrolled so that the piece starts at its top; then both are put back
-    async function panelShot(file, tab, from, upTo, scene) {
+    // needs, and the panel scrolled so that the piece starts at its top; then both are put back. scale: the picture's
+    // pixels to the page's, twice unless given
+    async function panelShot(file, tab, from, upTo, scene, scale) {
       await b.clickSel(`.tab[data-tab="${tab}"]`);
       // upTo: a selector, or a list of them, the first that is on the page taken
       const upJs = `(${JSON.stringify([].concat(upTo))}.map(s => document.querySelector(s)).find(Boolean))`;
@@ -205,7 +207,7 @@ function row(ok, what, value) { rows.push(ok); if (!ok) fails++; console.log((ok
         const top = ${from ? `document.querySelector(${JSON.stringify(from)}).getBoundingClientRect().top - 6` : 'p.top'};
         return [p.left, top, el.clientWidth, Math.min(p.bottom, e.bottom + 6) - top]; })()`);
       await settle(2);
-      await shot(file, { clip: { x: Math.round(r[0]), y: Math.round(r[1]), width: Math.round(r[2]), height: Math.round(r[3]) }, scale: 2, scene });
+      await shot(file, { clip: { x: Math.round(r[0]), y: Math.round(r[1]), width: Math.round(r[2]), height: Math.round(r[3]) }, scale: scale || 2, scene });
       await ev(`document.getElementById('panel').scrollTop = 0`);
       await page.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
       await tick(2);
@@ -589,6 +591,94 @@ function row(ok, what, value) { rows.push(ok); if (!ok) fails++; console.log((ok
       await panelShot('pumps.png', 'systems', '#pumpRooms .proom[data-proom="5"]', ['#pumpRooms .proom[data-proom="7"]', '#pumpSec .prooms'], 'the Systems tab\'s Pumps section just after the orders');
     }
 
+    // ================================================================ the people aboard, on the 1912 orders (an experiment)
+    // site/parts/90_people.js: a real click on People shows her 2,201 people as points of light. The engine has run them
+    // beside the model from the run's start; the button only draws them. Five minutes after the touch from her side, the
+    // Profile view drawn nearer and moved to her forward half, where the waking begins; their counts at forty; then one
+    // of them chosen by a real click on her light, and her card on the Run tab; then to her end, where the page's people
+    // are held to the same night run headless (crowdHeadless, below), whose figures the guide quotes. Two pictures only:
+    // the pictures' size budget (docs/guide/src/guide.json) has room for no more
+    if (want('people')) {
+      console.log('scene: the people aboard on the 1912 orders (#night=1912, then People)');
+      const HL = crowdHeadless([1912, 7, 42]);
+      row(HL.pick.lived, 'headless, a woman of the page\'s night lives Mrs Ryerson\'s sequence (tools/crowd_person.js\'s choice)', HL.pick.lived ? 'person ' + HL.pick.i + ', given the order ' + HL.pick.orderMin + ' min after the touch' : 'nobody: the card is person ' + HL.pick.i + '\'s');
+      await open('#night=1912', 'desktop');
+      await b.click('bAuto');
+      await tick(2);
+      await b.click('rpSlow');
+      await b.click('bPeople');                                          // a real click on the button
+      await tick(3);
+      const CROWD = `TitanicApp.crowd.state()`, SETTLED = `(() => { const s = ${CROWD}; return !!s && s.lag <= 0 && !s.waiting; })()`;
+      const pressed = await ev(`({ on: TitanicApp.crowd.shown, pressed: document.getElementById('bPeople').getAttribute('aria-pressed'), lit: ${CROWD}.lit, fitted: ${CROWD}.fitted })`);
+      row(pressed.on && pressed.pressed === 'true' && pressed.lit === 2201 && pressed.fitted, 'People (a real click) shows her people: every one a light, on the fitted night', pressed.lit + ' lights');
+      await ev(`${S}.warp = 4`);
+      await until(`${S}.sim.night.tClear >= 0`, 8000, FRAME, 'the end of the encounter');
+      await freeze();
+      await settleForecast(false);
+      await view('profile');
+      await tick(90);                                                    // the camera settles on her side
+      // her forward half from her side: the camera drawn nearer and moved forward along her, as PLAN_BACK draws it back
+      const NEAR = (x) => `TitanicApp.ctl.goal = null; TitanicApp.ctl.r = 150; TitanicApp.ctl.tx = ${x}; true`;
+      await ev(NEAR(60));
+      await tick(45);
+      // the people caught up with the model (the designer's sums are worked a little every frame, and the people wait for
+      // them), and the points come to rest where they stand (the glide, [appearance])
+      const peopleAt = async (min, what) => {
+        await holdAt(T(min), what);
+        await until(SETTLED, 6000, FRAME, 'the people caught up with the model');
+        await tick(240);
+        await hideToast();
+        await settle(4);
+        const s = await ev(CROWD);
+        return { min, clock: await ev(`document.getElementById('shipTime').textContent`), counts: s.counts, fingerprint: s.fingerprint, k: s.k };
+      };
+      await b.clickSel('#speedSeg button[data-speed="60"]');
+      const at5 = await peopleAt(5, 'five minutes after the touch');
+      await shot('people-5min.jpg', { clip: await stage('#bridge'), scene: 'the 1912 orders 5 minutes after the touch, People shown: her forward half from her side, X-ray hull (the stage above the Bridge)' });
+      await b.clickSel('#speedSeg button[data-speed="900"]');
+      await resume();
+      const at40 = await peopleAt(40, 'forty minutes after the touch');   // no picture (the pictures' size budget): the counts, for the text
+      // one of them chosen: held two minutes after she is given the order (the headless night's time for it), the camera
+      // moved along her to where she stands, then a real click on her light
+      const who = HL.pick.i;
+      await resume();
+      await holdAt(`sim.t >= ${HL.pick.t}`, 'two minutes after the chosen person is given the order');
+      await until(SETTLED, 6000, FRAME, 'the people caught up with the model');
+      const stands = await ev(`TitanicApp.crowd.at(${who})`);
+      await ev(NEAR(Math.round(stands.x)));
+      await tick(240);
+      await hideToast();
+      await settle(4);
+      const light = await ev(`(() => { const p = TitanicApp.crowd.screenOf(${who}); if (!p) return null; const el = document.elementFromPoint(p.x, p.y); return { x: p.x, y: p.y, clear: !!el && el.id === 'gl' }; })()`);
+      if (!light || !light.clear) throw new Error('person ' + who + '\'s light is not in the clear on the stage');
+      for (const type of ['mousePressed', 'mouseReleased']) await page.send('Input.dispatchMouseEvent', { type, x: light.x, y: light.y, button: 'left', clickCount: 1 });
+      await tick(3);
+      const clicked = await ev(`TitanicApp.crowd.chosen`);
+      if (clicked !== who) await ev(`TitanicApp.crowd.choose(${who})`);  // another's light stood nearer the click: the page's own choose()
+      await settle(4);
+      const card = await ev(`(() => { const A = TitanicApp, s = A.crowd.story(), r = A.crowd.ring(), c = document.getElementById('ppCard'), clock = (t) => (A.clockOf && A.clockOf(t)) || '';
+        return { id: s.id, who: s.who, where: s.where, awake: s.awake, state: s.state, doing: s.doing, sub: c.querySelector('.pp-sub').textContent, parts: [...c.querySelectorAll('.pp-head')].map(h => h.textContent),
+          saw: s.saw.map(e => ({ clock: clock(e.t), what: e.what })), turns: s.turns.map(e => ({ clock: clock(e.t), what: e.what })), held: s.believed.map(h => ({ subject: h.subject, from: h.from, removes: h.removes, first: h.first, sure: Math.round(100 * h.sure) })),
+          did: s.did.map(e => ({ clock: clock(e.t), what: e.what })), own: s.own.map(o => ({ who: o.who, status: o.status, where: o.where, here: o.here, below: o.below, decks: o.decks, doing: o.doing })),
+          ring: !!r && r.visible, ringed: r ? r.own : 0, tab: (document.querySelector('.pane:not([hidden])') || {}).dataset.pane, shown: !document.getElementById('ppSec').hidden && !c.hidden }; })()`);
+      row(card.id === who && card.shown && card.ring && card.tab === 'run' && card.parts.length === 5, 'a real click on a light chooses that person: her ring on the stage, her card on the Run tab', (clicked === who ? 'the click chose person ' : 'the click chose person ' + clicked + ', then choose() person ') + who + ': ' + card.who + ', ' + card.turns.length + ' questions and answers, ' + card.ringed + ' of her own ringed');
+      Object.assign(card, { min: await ev(`+((${S}.sim.t - ${S}.sim.night.tTouch) / 60).toFixed(1)`), clock: await ev(`document.getElementById('shipTime').textContent`), byClick: clicked === who });
+      // her card alone, at 1.25 times the pixels where the other panels have twice (the pictures' size budget: a card is long)
+      await panelShot('people-card.png', 'run', '#ppCard', '#ppCard', 'the Run tab on the 1912 orders two minutes after one of her people is given the order: One of her people, the chosen person\'s card', 1.25);
+      // to her end: the page's people are the headless people of the same seed, to the fingerprint (tools/people_site_test.js
+      // holds it too), so that the headless figures the guide quotes are the page's own; and the chosen person's card then
+      await ev(`TitanicApp.ctl.tx = 0; true`);
+      await resume();
+      await until(`TitanicApp.gone(${S}.sim)`, 8000, FRAME, 'her end');
+      await ev(`${S}.playing = false`);
+      await until(SETTLED, 6000, FRAME, 'the people caught up with the model');
+      await settle(4);
+      const end = await ev(`(() => { const s = ${CROWD}, c = document.getElementById('ppCard'); return { fingerprint: s.fingerprint, k: s.k, counts: s.counts, lit: s.lit, cardSub: c.querySelector('.pp-sub').textContent }; })()`);
+      row(end.fingerprint === HL.nights[0].fingerprint && end.k === HL.nights[0].k && end.counts.boats === HL.nights[0].inBoats, 'at her end the page\'s people are the same night\'s people headless, to the fingerprint', end.fingerprint + ' at tick ' + end.k + ', ' + end.counts.boats + ' in boats (headless ' + HL.nights[0].fingerprint + ', ' + HL.nights[0].inBoats + ')');
+      card.endSub = end.cardSub;
+      facts.crowd = { seed: 1912, seeds: HL.nights.map(n => n.seed), tTouch: HL.tTouch, at5, at40, card, end, nights: HL.nights, pick: HL.pick };
+    }
+
     // ================================================================ a stem strike: night 16, no order given
     if (want('stem')) {
       console.log('scene: night 16, no order (#night=16)');
@@ -763,6 +853,48 @@ function row(ok, what, value) { rows.push(ok); if (!ok) fails++; console.log((ok
   console.log(fails ? `FAIL: ${fails} row(s)` : `PASS: ${Object.keys(images).length} pictures, ${(total / 1024 / 1024).toFixed(2)} MB`);
   process.exit(fails ? 1 : 0);
 })();
+
+// The people aboard on the model's own 1912 watch, headless (tools/crowd_scenarios.js: the fitted night, crowd/designer.js,
+// as tools/people_site_test.js and tools/crowd_timeline.js run it), on each seed of the people's dice: when their bridge
+// gave each order and their boats went, who was asleep and who on deck, who was woken, who left, class by class. Minutes
+// are after the touch. The page's own seed is the first; pick is the person whose card the guide shows, tools/
+// crowd_person.js's choice: the first woman travelling with others who is told it is nothing, is later given the order by
+// a passenger who had it from the crew, and goes for her own (Mrs Ryerson's sequence), held two minutes after that order
+function crowdHeadless(seeds) {
+  const S = require('./crowd_scenarios.js'), X = S.X, w = S.watch('night1912'), tT = w.tHole, min = (t) => (t >= 0 ? +((t - tT) / 60).toFixed(1) : null);
+  // the record's boats in the order they were lowered (the boats reader's table), for the first six
+  const REC = S.PB.BOATS.map((x, i) => ({ i, T: x.rec.T, n: x.rec.n })).filter(r => r.T !== null && r.n !== undefined).sort((p, q) => p.T - q.T);
+  let pick = null;
+  const nights = seeds.map((seed, j) => {
+    const pop = X.population(w.G, seed, S.POP1912), st = X.create(w.G, w.W, pop, S.fitted({ boats: S.PB })), isPax = (i) => i >= 0 && pop.role[i] <= 2, at = {};
+    const paxUp = () => { let n = 0; for (let i = 0; i < st.N; i++) if (!st.status[i] && isPax(i) && st.intent[i] === X.INT.DONE) n++; return n; };
+    const marks = [20, 40]; let mi = 0;
+    while (st.k * X.DT <= w.W.tEnd + X.DT) { X.step(st); if (mi < marks.length && st.t >= tT + marks[mi] * 60) { at[marks[mi]] = { asleep: X.counts(st).asleep, paxUp: paxUp() }; mi++; } }
+    const E = st.events, n = (kind, f) => E.filter(e => e.kind === kind && (!f || f(e))).length, c = X.counts(st), B = st.bridge;
+    const low = st.boats.boats.map(x => x.tLower).filter(t => t >= 0).sort((p, q) => p - q);
+    const early = new Set(); for (const e of E) if (e.kind === 'wakes' && e.t <= tT + 600) early.add(e.i);
+    let asleep0 = 0, woke10 = 0; for (let i = 0; i < st.N; i++) if (!pop.awake0[i]) { asleep0++; if (early.has(i)) woke10++; }
+    const wc = (i) => pop.sex[i] === 0 || pop.child[i] === 1, share = (r, f) => { let m = 0, k = 0; for (let i = 0; i < st.N; i++) if (pop.role[i] === r && f(i)) { m++; if (st.status[i] === 3) k++; } return Math.round(100 * k / m); };
+    const half = (r) => { const g = E.filter(e => e.kind === 'gets the order' && pop.role[e.i] === r).map(e => (e.t - tT) / 60).sort((p, q) => p - q); return g.length ? Math.round(g[Math.floor(g.length / 2)]) : null; };
+    const gate = E.find(e => e.kind === 'a gate is opened');
+    if (j === 0) {
+      let i = -1, order = null;
+      for (let p = 0; p < st.N && i < 0; p++) {
+        if (!isPax(p) || pop.sex[p] === 1 || pop.child[p] || pop.parties[pop.party[p]].mem.length < 2) continue;
+        const mine = E.filter(e => e.i === p), t0 = mine.find(e => e.kind === 'is told it is nothing'), a = t0 && mine.find(e => e.kind === 'is answered' && e.x.kind === 'order' && isPax(e.x.by) && e.t > t0.t);
+        if (a && mine.some(e => e.kind === 'goes for their own' && e.t >= a.t && e.t - a.t <= 600)) { i = p; order = a; }
+      }
+      pick = { i: Math.max(0, i), lived: i >= 0, orderMin: order ? min(order.t) : null, t: order ? order.t + 120 : tT + 45 * 60 };
+    }
+    return { seed, fingerprint: X.fingerprint(st), k: st.k, people: st.N, asleep0, hands: min(B.hands), uncover: min(st.boats.uncoverT), call: min(B.call), boats: min(B.abandon),
+      firstLowered: low.length ? min(low[0]) : null, lastLowered: low.length ? min(low[low.length - 1]) : null, lowered: low.length, six: REC.slice(0, 6).reduce((s, x) => s + st.boats.boats[x.i].n, 0),
+      inBoats: c.boats, lostBelow: c.lost, down: c.down, asleep20: at[20].asleep, asleep40: at[40].asleep, paxUp20: at[20].paxUp, paxUp40: at[40].paxUp,
+      turnedIn: n('turns in again', e => isPax(e.i)), belowAgain: n('goes below again', e => isPax(e.i)), woken10: Math.round(100 * woke10 / asleep0),
+      roused: [0, 1, 2].map(half), wc: [0, 1, 2].map(r => share(r, wc)), men: [0, 1, 2].map(r => share(r, (i) => !wc(i))),
+      gateFirst: gate ? min(gate.t) : null, asks: n('asks'), nothing: n('is told it is nothing'), sourced: n('is answered', e => e.x.kind === 'order' && isPax(e.x.by)) };
+  });
+  return { tTouch: +tT.toFixed(3), nights, pick };
+}
 
 // width and height of a JPEG, from its first start-of-frame marker
 function jpegSize(buf) {

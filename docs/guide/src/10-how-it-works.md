@@ -1,5 +1,5 @@
 ---
-contents: the flooding, the handling, the ice, speed, the wake, the pumps, the readers, her strength, her fall, her as numbers
+contents: the flooding, the handling, the ice, speed, the wake, the pumps, the readers, the people, her strength, her fall, her as numbers
 ---
 
 # How the model works, briefly
@@ -148,6 +148,23 @@ watch has the same fingerprint with every reader and with none, and the reposito
   Beside it the onset holds the gauge's bending and shear at every station against her strength there (below), and
   marks the first step at which, somewhere along her, the two together reach it. On a watch that step is her end: the
   night hands her to her fall there. The mark itself writes nothing into the model.
+
+## The people aboard
+
+The people behind {{People}} are an experiment, and not a reader of the watch. Their engine is a library outside the
+model (`crowd/crowd.js`). It never reads the model's state: it reads a record of what people could perceive, written
+every five seconds of her time. That record holds the water's depth in each of her 250 deck spaces, her trim and her
+list, her lights, each boat station's height above the sea, and on a watch the engines' beat and the shock of the
+ice. So nothing the people do can move a watch, and the repository's suite holds the watch's fingerprint with them
+running.
+
+Each person holds claims, such as water in a compartment or an order from the bridge, each with how sure they are and
+at how many removes they had it. Each thing a person might do has a rate, and a keyed draw of its own decides when it
+happens, so a people's night is its seed and plays again exactly. Their bridge's designer is the flooding model
+itself, run on the compartments the bridge has been told of, for three sizes of hole. In the page those sums are
+worked a little every frame, and the people wait for them. The people in the page are the people of the same night
+run without it, to their own fingerprint (`node tools/people_site_test.js`). Chapter @@ch.after-the-ice@@ says what
+is fitted, what is guessed and what is still wrong.
 
 ## Her strength along her length
 
