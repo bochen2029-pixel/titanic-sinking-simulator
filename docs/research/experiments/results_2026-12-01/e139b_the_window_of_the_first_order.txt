@@ -1,0 +1,21 @@
+e139b (2026-12-01, the home PC): the 1912 orders from the people's bridge (tools/crowd_personas.js, orders1912(delay)), the
+first of them (her head to port) `delay` seconds after the lookout's call, in steps of a quarter to half a second round the
+model's own 20.5 s. Each row lives the watch again with the conn (S.live('ice', { tEnd: 6 * 3600 })), seed 1912, the boats on,
+no designer. Run inline (node -e), as e139's part 3 with a finer step and six hours of recording:
+
+  for d of [18, 18.5, 19, 19.5, 20, 20.25, 20.5, 20.75, 21, 21.25, 21.5, 22]:
+    w = S.live('ice', { tEnd: 6 * 3600 }); st = X.create(w.G, w.W, pop, S.conn(w, { boats: S.PB, bridgeMind: orders1912(d) })); X.run(...)
+    print d, N.verdict(w.sim) cut at 100 characters, her end, X.counts(st)
+
+ 18.00 s | Holed: 0.88 m2 of seams open along the starboard side, boiler room 4 to reciprocating engine room     | afloat six hours on   | boats  1057 lost     0
+ 18.50 s | Holed: 0.50 m2 of seams open along the starboard side, boiler room 4 to reciprocating engine room     | afloat six hours on   | boats  1054 lost     0
+ 19.00 s | Holed: 0.70 m2 of seams open along the starboard side, boiler room 6 to reciprocating engine room     | afloat six hours on   | boats  1045 lost     0
+ 19.50 s | Holed: 0.87 m2 of seams open along the starboard side, No. 3 hold, boiler room 6, boiler room 5, boi  | breaks at 265.7 min   | boats  1043 lost  1158
+ 20.00 s | Holed: 0.99 m2 of seams open along the starboard side, No. 1 hold to boiler room 4                    | breaks at 164.2 min   | boats  1040 lost  1161
+ 20.25 s | Holed: 1.00 m2 of seams open along the starboard side, No. 1 hold to boiler room 4                    | breaks at 141.5 min   | boats  1032 lost  1169
+ 20.50 s | Holed: 0.98 m2 of seams open along the starboard side, the forepeak to boiler room 5                  | breaks at 156.5 min   | boats   988 lost  1213
+ 20.75 s | Holed: 1.17 m2 of seams open along both sides, the forepeak to boiler room 4                          | breaks at 112.7 min   | boats  1031 lost  1170
+ 21.00 s | Holed: 1.21 m2 of seams open along both sides, the forepeak to boiler room 4                          | breaks at 107.6 min   | boats  1029 lost  1172
+ 21.25 s | Holed: 1.21 m2 of seams open along both sides, the forepeak to boiler room 4                          | breaks at 106.9 min   | boats  1029 lost  1172
+ 21.50 s | Stem into the ice: bow crushed in 1 m, 1.20 m2 of seams open along both sides. Open to the sea: the   | breaks at 109.4 min   | boats  1032 lost  1169
+ 22.00 s | Stem into the ice: bow crushed in 4 m, 0.29 m2 of seams open along both sides. Open to the sea: the   | afloat six hours on   | boats     0 lost     0

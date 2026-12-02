@@ -1,0 +1,62 @@
+The night's Jacobian: every pivotal decision turned once, the same dice (seed 1912); an entry is the change in "left her in a boat".
+
+the 1912 damage, punched: 965 leave in boats; 118 pivotal decisions, 118 turned (155 s)
+  kind                                   n   moves nobody   moved: median    max    share of all that moved
+  the bridge: call the passengers        1           0 %              77     77        12.2 %
+  the bridge: to the boats               1           0 %             125    125        19.8 %
+  a steward: report or rouse             5           0 %              34    190        50.2 %
+  a passenger: leave without them       28          79 %               0      8         2.5 %
+  a woman: board or stay with him       83          25 %               1      2        15.3 %
+  fates moved, summed over all columns: 632; columns that move nobody: 43 of 118
+  columns holding 90 % of it: 29; 99 %: 69
+  independent directions holding 90 % of it: 10; 99 %: 53; participation ratio 3.9
+  the largest singular values: 17.3  9.1  7.1  6.3  5.3  5.1  3.8  3.2  3.0  2.9
+  the six largest columns: a steward: report or rouse at 11.6 min (moved 190, net +12); the bridge: to the boats at 21.6 min (moved 125, net +19); the bridge: call the passengers at 14.7 min (moved 77, net +31); a steward: report or rouse at 10.1 min (moved 63, net +17); a steward: report or rouse at 11.3 min (moved 34, net +4); a steward: report or rouse at 10.1 min (moved 17, net +3)
+  against the dice: six redraws of the passengers' chances move 237, 249, 243, 252, 259, 212 fates each, in 5 directions of 6 (participation 2.6);
+    decisions and dice together: 9 directions hold 90 % (the decisions alone 10)
+
+six large holes amidships: 790 leave in boats; 224 pivotal decisions, 224 turned (166 s)
+  kind                                   n   moves nobody   moved: median    max    share of all that moved
+  the bridge: call the passengers        1           0 %             128    128        23.3 %
+  the bridge: to the boats               1           0 %             200    200        36.4 %
+  a passenger: leave without them      147          97 %               0      6         2.9 %
+  a woman: board or stay with him       75          61 %               0     22        37.5 %
+  fates moved, summed over all columns: 550; columns that move nobody: 189 of 224
+  columns holding 90 % of it: 10; 99 %: 30
+  independent directions holding 90 % of it: 4; 99 %: 29; participation ratio 2.9
+  the largest singular values: 16.9  11.1  9.1  3.7  2.8  2.5  2.0  1.4  1.4  1.0
+  the six largest columns: the bridge: to the boats at 19.1 min (moved 200, net -126); the bridge: call the passengers at 14.1 min (moved 128, net -82); a woman: board or stay with him at 41.9 min (moved 22, net -20); a woman: board or stay with him at 32.6 min (moved 22, net -20); a woman: board or stay with him at 39.1 min (moved 22, net -20); a woman: board or stay with him at 36.1 min (moved 22, net -20)
+  against the dice: six redraws of the passengers' chances move 319, 293, 301, 295, 314, 301 fates each, in 5 directions of 6 (participation 2.5);
+    decisions and dice together: 7 directions hold 90 % (the decisions alone 4)
+
+the watch of 14 April 1912: 988 leave in boats; 101 pivotal decisions, 101 turned (203 s)
+  kind                                   n   moves nobody   moved: median    max    share of all that moved
+  the bridge: call the passengers        1           0 %              22     22         6.8 %
+  the bridge: to the boats               1           0 %             185    185        57.1 %
+  a steward: report or rouse             3           0 %              10     25        12.7 %
+  a passenger: leave without them       20          80 %               0     14         5.9 %
+  a woman: board or stay with him       76          63 %               0      7        17.6 %
+  fates moved, summed over all columns: 324; columns that move nobody: 64 of 101
+  columns holding 90 % of it: 16; 99 %: 34
+  independent directions holding 90 % of it: 8; 99 %: 34; participation ratio 2.8
+  the largest singular values: 13.7  6.8  4.0  3.7  3.4  3.2  2.2  2.1  1.7  1.0
+  the six largest columns: the bridge: to the boats at 86.4 min (moved 185, net -179); a steward: report or rouse at 1.2 min (moved 25, net +1); the bridge: call the passengers at 5.6 min (moved 22, net +2); a passenger: leave without them at 1.2 min (moved 14, net +0); a steward: report or rouse at 1.3 min (moved 10, net +0); a woman: board or stay with him at 106.1 min (moved 7, net +1)
+  against the dice: six redraws of the passengers' chances move 152, 144, 139, 144, 156, 153 fates each, in 5 directions of 6 (participation 2.9);
+    decisions and dice together: 8 directions hold 90 % (the decisions alone 8)
+
+The decision that is a time: the 1912 orders from the people's bridge, the first of them (her head to port) sooner or later after the lookout's call.
+Each row lives the watch again (the conn). 20.5 s is the model's own 1912 watch.
+
+the order after | what the ice did                                                                                              | the ship                      | in boats   lost   moved against 20.5 s
+0.0 s           | Clear of the ice: it passed 57 m off her starboard side                                                       | afloat four hours on          |        0      0     988
+5.0 s           | Clear of the ice: it passed 30 m off her starboard side                                                       | afloat four hours on          |        0      0     988
+10.0 s          | Holed: 0.05 m2 of seams open along both sides, the after peak                                                 | afloat four hours on          |        0      0     988
+14.0 s          | Holed: 0.19 m2 of seams open along the starboard side, electric engine room to shaft tunnel / refrigerated c  | afloat four hours on          |        0      0     988
+17.0 s          | Holed: 0.30 m2 of seams open along the starboard side, boiler room 2 to reciprocating engine room             | afloat four hours on          |        0      0     988
+19.0 s          | Holed: 0.70 m2 of seams open along the starboard side, boiler room 6 to reciprocating engine room             | afloat four hours on          |     1045      0     173
+20.5 s          | Holed: 0.98 m2 of seams open along the starboard side, the forepeak to boiler room 5                          | breaks at 156.5 min           |      988   1213       0
+22.0 s          | Stem into the ice: bow crushed in 4 m, 0.29 m2 of seams open along both sides. Open to the sea: the forepeak  | afloat four hours on          |        0      0     988
+24.0 s          | Stem into the ice: bow crushed in 10 m, 0.05 m2 of seams open along the starboard side. Open to the sea: the  | afloat four hours on          |        0      0     988
+27.0 s          | Stem into the ice: bow crushed in 16 m, 0.07 m2 of seams open along the starboard side. Open to the sea: the  | afloat four hours on          |        0      0     988
+31.0 s          | Stem into the ice: bow crushed in 21 m, 0.05 m2 of seams open along the starboard side. Open to the sea: the  | afloat four hours on          |        0      0     988
+36.0 s          | Stem into the ice: bow crushed in 22 m, 0.08 m2 of seams open along the port side. Open to the sea: the fore  | afloat four hours on          |        0      0     988

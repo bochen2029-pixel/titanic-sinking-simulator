@@ -37,6 +37,12 @@ const atIce = (first, delay) => (v) => {
 const wheel = (to) => (c, due) => Math.abs(c.wheel) > 1 ? [] : [ord('helm', to, due)];
 const engines = (to) => (c, due) => c.engines === 'ahead' ? [ord('telegraph', to, due)] : [];
 const both = (f, g) => (c, due) => f(c, due).concat(g(c, due));
+// the 1912 orders with the first of them delay seconds after the lookout's call (20.5 is the model's own watch)
+const orders1912 = (delay) => (v) => {
+  const c = v.conn; if (!c || !c.iceCalled || c.struck || c.icePassed || Math.abs(c.wheel) > 1) return null;
+  const at = (type, value, after) => ({ type, value, after, when: 'touch' });
+  return { ship: [ord('helm', -40, Math.max(0, delay - c.iceCalledAgo)), at('helm', 'reverse', 0), at('telegraph', 'stop', 60), at('helm', 0, 60)] };
+};
 const CONN = {
   // the master, come to the bridge on an order he was not told of, puts her back as she was
   'the master countermands': (v) => {
@@ -48,11 +54,7 @@ const CONN = {
   // the 1912 orders as the model's own watch has them: her head to port 20.5 s after the call; at the touch the wheel
   // put over the other way; a minute later the engines stopped and the wheel amidships. The last three are standing orders
   // for the moment she strikes, given with the first
-  'the 1912 orders': (v) => {
-    const c = v.conn; if (!c || !c.iceCalled || c.struck || c.icePassed || Math.abs(c.wheel) > 1) return null;
-    const at = (type, value, after) => ({ type, value, after, when: 'touch' });
-    return { ship: [ord('helm', -40, Math.max(0, DELAY_1912 - c.iceCalledAgo)), at('helm', 'reverse', 0), at('telegraph', 'stop', 60), at('helm', 0, 60)] };
-  },
+  'the 1912 orders': (v) => orders1912(DELAY_1912)(v),
   'her head to port, at once': atIce(wheel(-40), 0),
   'her head to port': atIce(wheel(-40)),
   'her head to port, the engines stopped': atIce(both(wheel(-40), engines('stop'))),
@@ -62,4 +64,4 @@ const CONN = {
 };
 // a mind that gives back recorded answers, in order (a night with a mind in the seat replays from them)
 const replay = (answers) => { let k = 0; return () => answers[k++].answer; };
-module.exports = { PERSONAS, CONN, replay };
+module.exports = { PERSONAS, CONN, orders1912, DELAY_1912, replay };
