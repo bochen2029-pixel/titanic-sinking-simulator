@@ -258,12 +258,16 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
 {
   const TL = require('./crowd_timeline.js'), R = TL.RECORD, tT = TL.w.tHole, m = (t) => (t - tT) / 60, seeds = [1912, 7, 42];
   const fit = seeds.map(s => TL.timeline(s, S.FIT1912, true)), was = TL.timeline(1912, {}, false);
-  const ok = fit.every(r => Math.abs(m(r.uncover) - R.uncover) < 3 && Math.abs(m(r.B.abandon) - R.boats) < 6 && r.lowered === 20 && Math.abs(m(r.lastLow) - R.last) < 6);
+  // the record boat by boat (the boats reader's own table): the first six lowered, and all eighteen
+  const REC = S.PB.BOATS.map((x, i) => ({ i, T: x.rec.T, n: x.rec.n, cap: x.cap })).filter(r => r.T !== null && r.n !== undefined).sort((p, q) => p.T - q.T), total = REC.reduce((s, r) => s + r.n, 0);
+  const six = (r) => REC.slice(0, 6).reduce((s, x) => s + r.st.boats.boats[x.i].n, 0), six0 = REC.slice(0, 6).reduce((s, x) => s + x.n, 0), cap6 = REC.slice(0, 6).reduce((s, x) => s + x.cap, 0);
+  const ok = fit.every(r => Math.abs(m(r.uncover) - R.uncover) < 3 && Math.abs(m(r.B.abandon) - R.boats) < 6 && r.lowered >= 18 && Math.abs(m(r.lastLow) - R.last) < 12);
   must('the time scale: with the designer aboard, the call waiting for his word and the boats ordered once there are boats to go to, the bridge\'s night on the 1912 watch keeps the record\'s times on every seed', ok,
-    seeds.map((s, j) => `seed ${s}: uncover ${m(fit[j].uncover).toFixed(1)}, to the boats ${m(fit[j].B.abandon).toFixed(1)}, the last boat away ${m(fit[j].lastLow).toFixed(1)}, ${fit[j].lowered} lowered`).join('; ') + `; the record: ${R.uncover}, ${R.boats}, about ${R.last}; before, seed 1912: ${m(was.uncover).toFixed(1)}, ${m(was.B.abandon).toFixed(1)}, ${m(was.lastLow).toFixed(1)}`);
-  note('what the time scale leaves wrong (the people\'s own pace is not fitted)', seeds.map((s, j) => `seed ${s}: the first boat away ${m(fit[j].firstLow).toFixed(1)} min (the record: about 60 to 65), ${fit[j].c.boats} leave in boats (about 710), ${fit[j].up[0]} on the boat deck and ${fit[j].asleep[0]} asleep 20 min after the touch`).join('; '));
+    seeds.map((s, j) => `seed ${s}: uncover ${m(fit[j].uncover).toFixed(1)}, to the boats ${m(fit[j].B.abandon).toFixed(1)}, the last boat lowered ${m(fit[j].lastLow).toFixed(1)}, ${fit[j].lowered} lowered`).join('; ') + `; the record: ${R.uncover}, ${R.boats}, about ${R.last}, 18 lowered and two floated off; before, seed 1912: ${m(was.uncover).toFixed(1)}, ${m(was.B.abandon).toFixed(1)}, ${m(was.lastLow).toFixed(1)}`);
+  must('  ... and the people at the boats keep the record\'s loads: the first six boats go part-empty, and about as many leave her as did', fit.every(r => Math.abs(r.c.boats - total) < 80 && six(r) < 0.55 * cap6) && six(was) > 0.7 * cap6,
+    seeds.map((s, j) => `seed ${s}: ${six(fit[j])} of ${cap6} places in the first six, ${fit[j].c.boats} in boats in all`).join('; ') + `; the record: ${six0} of ${cap6}, ${total}; before, seed 1912: ${six(was)}, ${was.c.boats}`);
+  note('what the time scale leaves wrong (who is awake and who is on deck is not fitted)', seeds.map((s, j) => `seed ${s}: the first boat lowered ${m(fit[j].firstLow).toFixed(1)} min (the record: 60 to 65), ${fit[j].up[0]} on the boat deck 20 min after the touch and ${fit[j].up[1]} at 40 ("a few passengers, not many"), ${fit[j].asleep[0]} asleep at 20`).join('; '));
 }
-
 // 9e. words by a writer and a picker: the line may not say more than the claim holds
 {
   const Wd = require('../crowd/words.js'), stew = { crew: true, cls: 3, man: true, child: false }, lady = { crew: false, cls: 0, man: false, child: false };

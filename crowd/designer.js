@@ -21,7 +21,8 @@
  * word (callOnWord); the order to the boats waits for boats to go to (boatsFirst: any number from 3 to 14 gives the same
  * night, since the fourteen lifeboats are worked side by side). One fitted number: his tour of inspection (reckon), set so
  * that on the 1912 watch the boats are uncovered 20 min after the touch, the record's time (core/readers/people.js).
- * waitDesigner only has to outlast it. It lives here and not in the engine: the people's code names no night.
+ * waitDesigner only has to outlast it. Then six numbers of the people at the boats, fitted boat by boat (v15, at FIT1912
+ * below). It lives here and not in the engine: the people's code names no night.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('../core/core.js'), require('../core/scenarios.js'), require('../core/systems.js'), require('../core/readers/people.js'));
@@ -78,6 +79,14 @@
   const need = (zones, obs) => wanted(zones, obs).map(([z, ar]) => keyOf(z, ar));
   const want = (zones, obs) => wanted(zones, obs).map(([z, ar]) => begin(z, ar));
   function pump(n) { for (const job of Array.from(jobs.values())) { if (n <= 0) break; n -= work(job, n); } return jobs.size; }
-  const FIT1912 = { callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000 };
+  const FIT1912 = {
+    callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000,
+    // the people at the boats (v15; node tools/calibrate_crowd.js, its table in the commit): the law for stepping forward to a
+    // boat, fitted to the record boat by boat (when each of the eighteen was lowered and how many were in her:
+    // core/readers/people.js, BOATS[i].rec). In words: on the order alone hardly anyone steps forward (two in a hundred
+    // in an hour); her slope persuades between 2.7 and 3.7 degrees, where the boats reader's own fit has it; having seen
+    // the water and a boat already gone count for little
+    boardBase: -12, boardSlope: 3.5, boardFrom: 2.7, boardFull: 3.73125, boardSeen: 0.3125, boardGone: 0.125,
+  };
   return { AREAS, designer, sumsFor, need, want, pump, pending: () => jobs.size, done: () => sums.size, FIT1912 };
 });

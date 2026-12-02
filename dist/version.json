@@ -1,9 +1,9 @@
 {
   "version": "0.3.0",
-  "built": "2026-12-02T02:35:28.147Z",
-  "builtFromCommit": "8eb3cc4",
-  "sourcesCommitted": false,
-  "app": "app.f01e159e86.js",
+  "built": "2026-12-02T03:23:02.399Z",
+  "builtFromCommit": "bacf297",
+  "sourcesCommitted": true,
+  "app": "app.bc2669edca.js",
   "worker": "forecast-worker.6b262eaf6d.js",
   "styles": "styles.eedbce016f.css",
   "rooms": "rooms.94984e0466.json",

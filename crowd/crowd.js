@@ -90,6 +90,7 @@
     patience: 1,             // scale on the "leave without them" rate
     partP: 0.75,             // a woman whose man may not come with her: goes, or stays with him
     boardBase: -9.0, boardSlope: 3.0, boardSeen: 1.5, boardGone: 1.0, boardDark: 1.0,   // ln of a rate per s: stepping forward to a boat (boardRate)
+    boardFrom: 2, boardFull: 4,   // deg: the slope from which it begins to persuade, and at which it has its full weight
     boardMen: 0.5,           // a man comes forward this much more slowly where women and children go first
     otherSide: 1 / 600,      // per s: a man turned back where only women and children go tries the other side
     beatSee: 0.3,            // a change in the engines' beat this strong, where a person is, is noticed (1: full ahead to stop, felt aft and low)
@@ -158,7 +159,7 @@
   // plainly felt (from 2 degrees, full weight by 4), having seen the water oneself, a boat already gone from where one
   // stands (full weight at two), and the dark each make it likelier. It stands where the boats reader has her trim.
   function boardRate(Pm, tilt, seen, gone, dark) {
-    const sl = tilt > 2 ? (tilt > 4 ? 1 : (tilt - 2) / 2) : 0;
+    const f = Pm.boardFrom, u = Pm.boardFull, sl = tilt > f ? (tilt > u ? 1 : (tilt - f) / (u - f)) : 0;
     return C.exp(Pm.boardBase + Pm.boardSlope * sl + Pm.boardSeen * seen + Pm.boardGone * (gone > 2 ? 1 : gone / 2) + Pm.boardDark * dark);
   }
   const sigmoid = (v) => 1 / (1 + C.exp(-v));
