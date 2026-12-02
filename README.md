@@ -8,9 +8,10 @@ her; the model decides how she sinks, where she breaks and how her pieces fall t
 a sinking computed alone has nobody in it. Here the witnesses check the model: it is calibrated against what they saw,
 and the Evidence tab sets the 1912 night beside them, row by row. The model checks the men: every order goes through
 the watch's own log and the ship then does only what she can (no one turns her tighter than she turns), and a man
-played by a language model knows only what has reached him. Today that is six men who answer the captain (Murdoch,
-Moody, Boxhall, Hichens, Andrews and Bell), in the desktop app with a key of your own. Where a man can be as the water
-rises is not built yet, and everyone else aboard is counted, not followed.
+played by a language model knows only what has reached him. Today five men can answer the captain (Murdoch, Moody,
+Boxhall, Hichens, and Andrews while he is on the bridge), in the desktop app with a key of your own; Bell, the chief
+engineer, cannot be spoken to yet. Where a man can be as the water rises is not built yet, and everyone else aboard is
+counted, not followed.
 
 **Early access, a work in progress.** The core loop is playable: stand the watch, meet the ice, follow her to her
 end, then go back and try another way. Expect rough edges, and expect things to change.
@@ -74,8 +75,9 @@ the app has the optional crew features below. The `README.txt` in its folder say
 ### No key is needed
 
 Everything in the simulator works with no key and no account. On a watch you are the captain: type an order as you
-would say it ("hard a-starboard", "stop", "close the watertight doors") and the officer of the watch answers and
-carries it out. Tick **Hear the bridge** and your own PC's voice speaks his lines aloud. Nothing is sent anywhere.
+would say it ("hard a-starboard", "stop", "close the watertight doors") and the man whose duty it is answers and
+carries it out: the quartermaster, the officer at the telegraph, the officer of the watch or the junior officer. Tick
+**Hear the bridge** and your own PC's voices speak their lines aloud. Nothing is sent anywhere.
 
 ### Optional, in the desktop app only, with keys of your own
 
@@ -106,8 +108,11 @@ lines, so that the point joins the list above.
 -->
 
 Deepgram's prices above were read on its price list on 2026-11-23, and prices change. No language model's price is
-given here: they differ by provider and model. The crew's minds have not yet run on a real key, only against the
-tests' stand-ins, so how long an answer takes and what a night costs are not yet known. With your own Deepgram key,
+given here: they differ by provider and model. Asked ten questions with a real Anthropic key (Claude Opus 5.5)
+through the app's own code, the men gave ten usable answers, in about two seconds and for about one US cent each; that
+was a script on 2026-11-24, not the app's window, and no other provider has been tried on a real key. It found one
+wrong fact, about the watertight doors, to be mended in the next build. What a whole night costs is not yet known. With
+your own Deepgram key,
 the desktop app can speak the officers' lines in seven of Deepgram's voices; the app's requests have been checked
 against Deepgram's service with a real key (every voice answered), but hearing them played in the app on a real key
 has not yet been tried.
@@ -117,8 +122,9 @@ has not yet been tried.
 The model works, a quarter of a second at a time:
 
 - **Flooding** through 64 spaces (16 watertight compartments, each split port and starboard, above and below E deck),
-  joined by 290 water paths: the holes in her shell, the watertight doors, the openings in her decks and the tops of
-  her bulkheads.
+  joined on the 1912 damage by 286 water paths (the holes in her shell, the watertight doors, the openings in her decks
+  and the tops of her bulkheads) and by 199 more that hold until the sea breaks them: her windows, sidelights, outer
+  doors and domes.
 - **How she floats:** her rise and fall, her trim and her list, as one rigid body, from her drafts on the night.
 - **How she handles:** her turning and her stopping, fitted to the trial record of the three sister ships.
 - **The iceberg:** a body of ice she can miss, graze, dent or run her stem into. The contact makes the damage; no
@@ -140,8 +146,8 @@ What it does not do, or does only roughly:
   pieces that bends and tears before it lets go, but it is a what-if, and no default run uses it.
 - **Where and when she breaks.** She breaks where her own loads first reach what her hull can bear: in the model
   that is at about 7 degrees of trim, over boiler room 2, at 2:16 am on the 1912 orders. The wreck parted over boiler
-  room 1, about 5 metres farther aft; the published analyses put her angle then at 10 to 17 degrees or more; and
-  nothing was tuned to close the gap.
+  room 1, which begins about 5 metres farther aft; the published analyses put her angle then at 10 to 17 degrees or
+  more; and nothing was tuned to close the gap.
 - **The fall is a first model.** Each piece carries its air as one pocket; the air in her space by space is still to
   come. On the 1912 orders both pieces land upright, as the wreck's do, but the bow lands farther from the break than
   the wreck's bow lies. Handed over at the founder flag instead (a damage preset, or a watch's what-if), she goes
@@ -154,14 +160,20 @@ What it does not do, or does only roughly:
   pumped.
 - **A flooded ship under power is too fast.** Her resistance stays the intact hull's while her mass grows, so with
   water aboard and her engines turning she makes more way than she would have.
-- **A crushed bow** changes neither her resistance nor her handling, and the page draws it open to the inside.
-- **Her list** to port late in the night falls short of what witnesses saw, and her list to starboard just after the
-  collision is smaller than the 5 degrees they saw.
-- **Her stern's last minutes.** After the break the page's stern is under within 44 seconds, nearly level; it never
-  stands on end, as the witnesses described it.
-- **People are counted, not drawn.** The boats move places and minutes, and name nobody. They follow the model's rule
-  for the night, not the record's minutes: it lowers boat No. 2 about 81 minutes after the collision, where the record
-  has about 1:45 am, some 125 minutes after it.
+- **A crushed bow** changes neither her resistance nor her handling.
+- **Her list** to port late in the night falls short of Halpern's reconstruction from the witnesses, and her list to
+  starboard just after the collision is smaller than the 5 degrees the captain read on the commutator, as Hichens
+  reported it.
+- **Her roll at the touch is too large.** On the 1912 orders the model rolls her to about 21 degrees to starboard eight
+  seconds after she touches the ice, and to about 10 degrees to port within the minute. The accounts speak of a jar and
+  a grinding of a few seconds, and nothing at all for some sleepers. Part of it is a fault found on 24 November: the
+  ice's side force is counted twice in her roll. Counted once, the peak is about 13 degrees, and the damage is the
+  same. The mend is to be the first change to the model after this release.
+- **Her stern's last minutes.** After the break the page's stern is under within 44 seconds, nearly level. Witnesses
+  described the stern rising on end; in the model it never does.
+- **People are counted, not drawn.** The boats move places and minutes, and name nobody. They are fitted to the launch
+  record as a whole: 11 of the 18 boats go within ten minutes of it, and the other seven go early, boat No. 4 by 47
+  minutes and No. 2 by 39 (`node tools/people_tests.js`).
 - **Every outcome is an estimate.** Several inputs are informed guesses with a physical meaning (the strength of her
   plating, the berg's mass, the force at which a bow crushes, how her engineers worked the pumps, how readily people
   came forward to the boats), and the code labels each one a bet.
@@ -187,8 +199,8 @@ chapter (chapter 11). The main kinds:
 - the survey of the wreck, for where her pieces lie;
 - her rooms: the deck plans drawn by Bruce Beveridge for *Titanic: The Ship Magnificent* (The History Press, 2008),
   as published by Encyclopedia Titanica, read on the page into tables of facts (which room, on which deck, in which
-  compartment, where and how big). 28 of the 572 rows were checked against a 1912 original; the others rest on the
-  plans alone. No drawing is reproduced;
+  compartment, where and how big). 28 of the 572 rows were checked against *The Shipbuilder*'s plate of 1911; the
+  others rest on the plans alone. No drawing is reproduced;
 - who was booked into the first-class staterooms: the Cave list of 1912, transcribed from the Nova Scotia Archives'
   scan of the original.
 
@@ -287,8 +299,9 @@ all. Nothing goes to `main` before `GATE: PASS`.
 
 - **The history match.** Her uncertain inputs were calibrated together against an observation ledger of the 1912
   record: the ice's opening, the flows over and through her decks and bulkheads, the bunker's burst head and the
-  others named in `tools/history_match.js`. A kept set of 30 members spans what the record allows
-  (`out/kept_1912.json`), and its member C is the model's defaults. CLAUDE.md says how the match was run. A few
+  others named in `tools/history_match.js`. Of 4,000 versions tried, 30 that pass the record's tests are kept
+  (`out/kept_1912.json`), and one of them, member C, is the model's defaults. They sample what the record does not rule
+  out, and are not the whole of it. CLAUDE.md says how the match was run. A few
   constants are fitted in their own files, each named there: the berg's place on the 1912 night and the encounter's
   area constant (so that the contact makes the record's damage), the boats' and the reports' own fits, and the hull's
   weight curve.
@@ -301,7 +314,7 @@ all. Nothing goes to `main` before `GATE: PASS`.
     2:25:42 am.
   - On the 1912 watch her own loads first reach her strength 147 to 164 minutes after the touch; member C at 2:16:28
     am. There the watch ends and her fall begins.
-  - From the times witnesses gave for other moments, the break the wreck shows came between about 2:15 and 2:20, and
+  - From the times witnesses gave for other moments, the break the wreck shows came between about 2:15 and 2:19, and
     she was gone at 2:20. Some survivors saw her break; her second and third officers, Lightoller and Pitman, said
     she went down whole.
 - **The Evidence tab** (the guide's chapter 9) plots a run's trim, list and water against Halpern's reconstruction,
@@ -332,8 +345,8 @@ Each is in [`BACKLOG.md`](BACKLOG.md) or a design note, with its test.
 
 - **Where and when she breaks, and how.** She breaks where her own loads first reach what her hull can bear: in the
   model that is at about 7 degrees of trim, over boiler room 2, at 2:16 am on the 1912 orders (x -10.93 m:
-  `out/strength_tests.txt`). The wreck parted over boiler room 1, about 5 metres farther aft; the published analyses
-  put her angle then at 10 to 17 degrees or more (`docs/research/RESEARCH_breakup_hull_girder_v1_2026-11-17.md`; no
+  `out/strength_tests.txt`). The wreck parted over boiler room 1, which begins about 5 metres farther aft; the published
+  analyses put her angle then at 10 to 17 degrees or more (`docs/research/RESEARCH_breakup_hull_girder_v1_2026-11-17.md`; no
   witness gave one); and nothing was tuned to close the gap. There the watch hands her to her fall, cut in two. How
   her hull tore is a what-if, a joint that bends and tears before it lets go (`K0.jointOnset`, off by default); with
   it all 30 kept members part at the surface, 1.25 to 4.69 s after the onset (`out/joint_kept_1912.json`).
@@ -343,8 +356,8 @@ Each is in [`BACKLOG.md`](BACKLOG.md) or a design note, with its test.
 - **The boats go early in places.** On the 1912 watch 11 of the 18 boats are lowered within ten minutes of Wormstedt,
   Fitch and Behe's times; the other seven go early, boat 4 by 47 minutes and boat 2 by 39
   (`node tools/people_tests.js`).
-- **Her late list to port** falls short of what was seen. At 130 and 145 minutes after the touch, Halpern's
-  reconstruction has 10 and 15 degrees to port, and the 1912 damage preset 2.0 and 7.8 (`out/ledger_1912.txt`). The
+- **Her late list to port** falls short of the record's. At 130 and 145 minutes after the touch, Halpern's
+  reconstruction from the witnesses has 10 and 15 degrees to port, and the 1912 damage preset 2.0 and 7.8 (`out/ledger_1912.txt`). The
   cause is not found.
 - **The stern's going down after the parting** is open (BACKLOG G34). Witnesses saw the stern settle back, rise
   until it stood on end, and stay afloat for twenty seconds (Etches) to about five minutes after she broke. On the
@@ -357,8 +370,11 @@ Each is in [`BACKLOG.md`](BACKLOG.md) or a design note, with its test.
   puts the wreck's bow about 0.8 km from it and its stern about 150 m.
 - **Keys and the microphone, in part.** With a real Deepgram key, the app's requests were checked against Deepgram's
   service: every one of the seven voices answered, and its listening service heard orders spoken in one of its own
-  voices, which the order line read as it reads typed ones. Not yet tried: the voices played in the app on a real key,
-  a real microphone in the app, and the crew's minds on a real language-model key.
+  voices, which the order line read as it reads typed ones. With a real Anthropic key, a script running the app's own
+  code asked the crew's minds ten questions on Claude Opus 5.5 and was given ten usable answers; it found one wrong
+  fact, about the watertight doors, to be mended in the next build. Not yet tried: the voices played in the app on a
+  real key, a real microphone in the app, the crew's minds in the app's own window, any other language-model provider,
+  and a whole night.
 
 ### The port, and the oracle
 

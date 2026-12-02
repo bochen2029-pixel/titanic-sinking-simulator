@@ -221,6 +221,40 @@ const NOT = [
   row('  a sentence half understood names the words not understood, and orders nothing', u.why, 'Beg pardon, sir: "fly to the moon"?', u.why === 'Beg pardon, sir: "fly to the moon"?');
 }
 {
+  // PLAIN WORDS (Z2's cold play of the first ten minutes, 2026-11-24): a newcomer's own words order nothing; the bridge
+  // answers with the order that would do it, in the convention in force, and an order it names, said back, is that order
+  const QMn = 'The quartermaster', OTn = 'The officer at the telegraph', OOWn = 'The officer of the watch';
+  const PLAINS = [   // [what he says, who answers, the orders its answer must name (model terms)]
+    ['turn left', QMn, [['helm', -40]]], ['Turn right!', QMn, [['helm', 40]]], ['hard left', QMn, [['helm', -40]]], ['steer left 10 degrees', QMn, [['helm', -10]]],
+    ['turn around', QMn, [['helm', -40], ['helm', 40]]], ['slow down', OTn, [['telegraph', 'slow ahead'], ['telegraph', 'stop']]], ['speed up', OTn, [['telegraph', 'full ahead']]],
+    ['reverse engines', OTn, [['telegraph', 'full astern']]], ['go back', OTn, [['telegraph', 'full astern']]],
+    ['launch the lifeboats', OOWn, [['boats:uncover', 'now'], ['boats:rule', 'first'], ['boats:fill', 0.5]]], ['abandon ship', OOWn, [['boats:uncover', 'now']]],
+    ['send an SOS', OOWn, [['help:call', 'cqd'], ['help:rocket', 'socket']]],
+  ];
+  const quotes = (s) => (String(s).match(/"[^"]+"/g) || []).map(q => q.slice(1, -1));
+  const bad = [];
+  for (const conv of ['1912', 'modern']) for (const [text, who, want] of PLAINS) {
+    const r = W.parse(text, { convention: conv, helm: 0 });
+    const named = quotes(r.why).map(q => W.parse(q, { convention: conv, helm: 0 })).filter(p => p.ok && p.orders.length === 1).map(p => [p.orders[0].type, p.orders[0].value]);
+    const missing = want.filter(w => !named.some(n => n[0] === w[0] && n[1] === w[1]));
+    if (r.ok || r.kind !== 'unclear' || r.who !== who || missing.length) bad.push(conv + ' "' + text + '": ' + (r.ok ? 'ORDERED' : r.kind + ', ' + r.who + ', missing ' + JSON.stringify(missing)));
+  }
+  row('plain words ("turn left", "slow down", "reverse engines", "launch the lifeboats", "send an SOS") order nothing; the bridge answers with the order that would do it, which said back is that order, in both conventions',
+    bad.length ? clip(list(bad, 2), 160) : PLAINS.length + ' phrases x 2 conventions', 'each named order reads back', bad.length === 0);
+  const helps = [];
+  for (const conv of ['1912', 'modern']) for (const text of ['help', 'What can I say?', 'commands']) {
+    const r = W.parse(text, { convention: conv, helm: 0 }), qs = quotes(r.why), read = qs.filter(q => { const p = W.parse(q, { convention: conv, helm: 0 }); return p.ok && p.orders.length === 1; });
+    if (r.ok || r.kind !== 'unclear' || r.who !== OOWn || qs.length < 10 || read.length !== qs.length) helps.push(conv + ' "' + text + '": ' + (r.ok ? 'ORDERED' : r.kind + ', ' + qs.length + ' named, ' + read.length + ' read'));
+  }
+  const hw = W.parse('help', { convention: '1912' }).why;
+  row('  "help" and "what can I say?" list what the bridge takes: ten or more orders, each one the grammar reads as one order, in both conventions', helps.length ? clip(list(helps, 2), 160) : clip(hw, 70), 'every one reads', helps.length === 0);
+  const stay = [['left the bridge', 'unknown'], ['the man on the left', 'unknown'], ['help me with the boats', 'unknown'], ['what is our speed?', 'question'], ['lower the lifeboats', 'unclear'], ['turn to port', 'unclear']];
+  const moved = stay.filter(([t, k]) => { const r = W.parse(t, { convention: '1912', helm: 0 }); return r.ok || r.kind !== k; });
+  const kept = W.parse('lower the lifeboats', {}).why === 'How full, sir? Full, three quarters, half, or as they are.' && /^To turn her head to port, sir, the helm order is /.test(W.parse('turn to port', {}).why);
+  row('  only a whole line is matched: a line that merely holds such a word is as before, and the answers the grammar gave before stand', moved.length ? moved.map(m => m[0]).join(', ') : stay.length + ' lines as before',
+    'unchanged', moved.length === 0 && kept);
+}
+{
   const odd = [null, undefined, 42, {}, [], 'x'.repeat(2000), 'and and and', '?', '...', 'full astern and '.repeat(40), String.fromCharCode(0x41f, 0x43e, 0x43b, 0x43d, 0x44b, 0x439)];
   let threw = 0, shape = 0;
   for (const t of odd) { try { const r = W.parse(t, { convention: 'modern' }); if (typeof r.ok !== 'boolean' || typeof r.heard !== 'string') shape++; } catch (e) { threw++; } }

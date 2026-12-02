@@ -146,7 +146,7 @@ when this was written. If the answer is no, the tables are taken out, and that p
 originals. The credit is given in the README, in SOURCES.md and under "Her rooms" on the
 page: "Her rooms' positions and names were read from the deck plans drawn by Bruce Beveridge for Titanic: The Ship
 Magnificent (The History Press, 2008), as published by Encyclopedia Titanica. No drawing is reproduced, and any error
-in the tables is ours." 28 of the 572 rows were checked against a 1912 original; the others rest on the plans alone.
+in the tables is ours." 28 of the 572 rows were checked against *The Shipbuilder*'s plate of 1911; the others rest on the plans alone.
 The pictures in `docs/evidence/rooms/` are the tables drawn over the model's own deck outline, not copies of a plan.
 
 ### The Cave list of 1912 (first class)

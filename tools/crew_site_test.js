@@ -198,6 +198,29 @@ const seen = (log) => JSON.stringify(log.map(o => [o.k, o.type, o.value, o.arg =
       'modern; helm +40; "The quartermaster: Hard to starboard, sir. Her head goes to starboard."', mod.conv === 'modern' && mod.kept === 'modern' && /starboard\.$/.test(mod.line) && om.type === 'helm' && om.value === 40
       && saidM[0] === 'The quartermaster: Hard to starboard, sir. Her head goes to starboard.' && back1912 === '1912');
 
+    // ---- 9. a newcomer's plain words and questions (Z2's cold play of the first ten minutes, 2026-11-24), typed for real:
+    // "turn left" and "help" order nothing and are answered with the orders that would do them; a question with the crew's
+    // minds off gets the bare answer and, once in the page, a notice (nobody's) that says why and what the bridge takes
+    // (each waits for its own answer's words as the talk's last line: the talk keeps its last eight lines, so its length is
+    // no clock; the first run of these rows waited on the length and ran out)
+    const said = async (text, re) => { await type(text); await waitPage(`(() => { const L = TitanicApp.crew.lines(), l = L[L.length - 1]; return !!l && ${re}.test(l.words); })()`, 5000, 'the answer to "' + text + '"'); };
+    const tail = async (n) => (await talk()).slice(-n).map(l => ({ who: l.who, words: l.words, kind: l.kind }));
+    const log9 = await b.ev('TitanicApp.state.sim.night.log.length');
+    await said('turn left', /^To turn her head to port, sir/); const left9 = (await tail(1))[0];
+    await said('help', /^Orders the bridge takes, sir:/); const help9 = (await tail(1))[0];
+    await said('what is our speed?', /^The men answer questions only in the desktop app/);
+    const q9 = (await tail(3)).slice(1);
+    await said('how much water is she making?', /^I couldn't say, sir\.$/); const q9b = await tail(2);
+    const notes9 = await b.ev(`TitanicApp.crew.lines().filter(l => l.kind === 'notice' && /answer questions only in the desktop app/.test(l.words)).length`);
+    const logAfter9 = await b.ev('TitanicApp.state.sim.night.log.length');
+    row('9. plain words order nothing: "turn left" is answered with the helm order that would do it, "help" with the orders the bridge takes', `"${left9.who}: ${left9.words}" / "${help9.who}: ${help9.words.slice(0, 40)}..."; the log ${log9} -> ${logAfter9}`,
+      'the quartermaster: "Hard a-starboard"; the officer of the watch: the orders; nothing in the log',
+      left9.who === 'The quartermaster' && left9.words === 'To turn her head to port, sir, the helm order is "Starboard" with its degrees, or "Hard a-starboard".' && help9.who === 'The officer of the watch' && /^Orders the bridge takes, sir:/.test(help9.words) && logAfter9 === log9);
+    row('  a question with the crew\'s minds off: the bare answer, then once in the page a notice, nobody\'s, that says why and what the bridge takes; a second question gets the answer alone', `"${q9[0].words}" then ${q9[1].kind}: "${q9[1].words.slice(0, 50)}..."; after a second question: "${q9b[1].words}"; notices ${notes9}`,
+      'I couldn\'t say, sir. / notice: The men answer questions only in the desktop app ... / once',
+      q9[0].who === 'The officer of the watch' && q9[0].words === 'I couldn\'t say, sir.' && q9[1].kind === 'notice' && !q9[1].who && /^The men answer questions only in the desktop app, with "The crew's minds" switched on/.test(q9[1].words)
+      && q9b[1].words === 'I couldn\'t say, sir.' && q9b[0].kind === 'you' && notes9 === 1);
+
     // ---- 8. the page's clock rules still hold (the part reads no wall clock); no error in the console
     // (once something has been said, the line "Nothing has been said yet" is gone)
     const said9 = await b.ev(`({ talk: TitanicApp.crew.lines().length, empty: getComputedStyle(document.getElementById('crewEmpty')).display })`);

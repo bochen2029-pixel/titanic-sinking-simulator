@@ -15,8 +15,8 @@ the fit.
 
 The first section, {{:What this is, and what it is not}}, says it in two paragraphs. The simulator is in early access,
 a work in progress. It is a physics model of her flooding, her trim, list and sinking, her machinery and pumps, the
-encounter with the berg and her fall to the bed, each computed step by step and set against the 1912 record in the
-charts and tables under it. Where the record is silent the model makes a bet, and its code and notes name every one.
+encounter with the berg and her fall to the bed, each computed step by step. The charts and tables below set the
+flooding against the 1912 record; her fall is set against the wreck as surveyed, where the page shows it. Where the record is silent the model makes a bet, and its code and notes name every one.
 It is not a record of the night. The people aboard are counted, not followed. The words of the crew's minds, in the
 desktop app with a key of your own, are a language model's, not the men's. Her break is the moment her hull reaches
 its strength, where the model hands her to her fall, not the tearing itself. Every time and figure on the page is the
@@ -47,9 +47,10 @@ rows marked for the fit, the witnesses' own sightings among them (below).
 The model's list begins as the coal list of the evening, about 1.6° to port as calibrated (Halpern estimated 2°). The
 sea then comes first into the empty starboard
 half of boiler room 5's forward bunker, and on the calibrated run she lists @@list.5@@ five minutes after the
-collision, and little by 11:50 pm, where witnesses saw 5° to starboard. Once the bunker gives way, about an hour after
+collision, and little by 11:50 pm, where Hichens reported the commutator at 5° to starboard. Once the bunker gives way, about an hour after
 the collision, the coal list and the free surface of the water in her take her to port: @@list.130@@ at 1:50 am and
-@@list.145@@ at 2:05 am, where witnesses saw 10° to 15° to port. On a watch the commutator reads that list, a few
+@@list.145@@ at 2:05 am, where Halpern's reconstruction from the witnesses has 10° to 15° to port (Rowe, the one
+witness with a figure, judged about 6° at 1:40). On a watch the commutator reads that list, a few
 degrees short of what the officers reported. The candidates for the rest are worked out in the repository's design
 notes for her list: water running aft along Scotland Road, and the port gangway door ordered open.
 

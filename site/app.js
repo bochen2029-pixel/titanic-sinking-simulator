@@ -462,6 +462,54 @@
     const lines = new THREE.LineSegments(g, lineMat); lines.renderOrder = 7; shipGroup.add(lines);
     S.hullLines = lines;
   }
+  // ---- her crushed bow closed (RC2; Bo's own play, 2026-11-24: after a near head-on, in the Night look, "you see the
+  // inside of the ship, and it looks empty from the inside out, as if it was hollowed out"). On a stem strike the hull's
+  // shaders discard all of her forward of frontUniform, and nothing closed the cut: the solid and Night looks draw one side
+  // only, so the eye looked into an empty shell. A face now closes her there: her own section at the cut (capOf, as the fall
+  // closes its torn ends), drawn each frame with whatever material her hull has (the X-ray, solid or Night look's), lit as
+  // her side is, CRUSH_EPS aft of the cut so that the shaders' own discard never takes it, and its outline with the X-ray
+  // look's line work. Drawing only [appearance: a flat face where she is crumpled]: it reads frontUniform, feeds nothing back
+  const CRUSH_EPS = 0.02;
+  const crush = { x: 1e6, on: false, cap: new THREE.Mesh(new THREE.BufferGeometry(), hullXray), line: new THREE.LineLoop(new THREE.BufferGeometry(), lineMat) };
+  crush.cap.visible = false; crush.line.visible = false; crush.line.renderOrder = 7;
+  shipGroup.add(crush.cap, crush.line);
+  function syncCrush() {                          // each frame (updateScene): the face where frontUniform cuts her, if it does
+    const xf = frontUniform.value;
+    if (xf !== crush.x) {
+      crush.x = xf;
+      const hb = hullMesh.geometry.boundingBox || (hullMesh.geometry.computeBoundingBox(), hullMesh.geometry.boundingBox), xc = xf - CRUSH_EPS;
+      const geo = xf < 1e5 && xc > hb.min.x + 0.01 && xc < hb.max.x - 0.01 ? capOf(hullMesh.geometry, xc, 1) : null;
+      crush.cap.geometry.dispose(); crush.line.geometry.dispose();
+      crush.cap.geometry = geo || new THREE.BufferGeometry();
+      const lg = new THREE.BufferGeometry();        // the outline: the face's own ring (its first point is the middle)
+      if (geo) lg.setAttribute('position', new THREE.Float32BufferAttribute(Array.prototype.slice.call(geo.attributes.position.array, 3), 3));
+      crush.line.geometry = lg;
+      crush.on = !!geo;
+    }
+    crush.cap.visible = crush.on && hullMesh.visible;
+    if (crush.on) { if (crush.cap.material !== hullMesh.material) crush.cap.material = hullMesh.material; crush.cap.renderOrder = hullMesh.renderOrder; }
+    crush.line.visible = crush.on && !!S.xray;
+    // her topsides forward of the cut (the forecastle's fittings, her rails, the forestay's foot) stood in the air ahead of
+    // the face: they are cut at the same place, by a clipping plane in the world from her pose each frame, on the topsides'
+    // own materials while she is crushed. In the fall the pieces cut their own copies, and the plane keeps everything
+    crushClip(crush.on);
+    if (crush.on && !fall.list.length) {
+      crushN.set(1, 0, 0).transformDirection(shipGroup.matrixWorld).negate();
+      crushPlane.setFromNormalAndCoplanarPoint(crushN, crushP.set(crush.x, 0, 0).applyMatrix4(shipGroup.matrixWorld));
+    } else crushPlane.set(crushN.set(-1, 0, 0), 1e9);
+  }
+  const crushPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9), crushN = new THREE.Vector3(), crushP = new THREE.Vector3();
+  let crushClipOn = false;
+  function crushClip(on) {                        // the plane on every material of her topsides, or none
+    if (on === crushClipOn) return;
+    crushClipOn = on;
+    if (on) renderer.localClippingEnabled = true;
+    const seen = new Set();
+    superGroup.traverse((o) => { for (const m of (Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []))) {
+      if (seen.has(m)) continue; seen.add(m);
+      m.clippingPlanes = on ? [crushPlane] : null; m.needsUpdate = true;
+    } });
+  }
 
   // ---- bulkheads
   const bulkMeshes = [], bulkTopLines = [], bulkLabels = [];
@@ -3131,6 +3179,7 @@
     seaMat.uniforms.uTime.value = time; seaMat.uniforms.uCam.value.copy(camera.position);
     sea.position.set(camera.position.x, 0, camera.position.z);
     if (S.night) updateWatchScene(sim);
+    syncCrush();                                  // RC2: her crushed bow closed, in the look her hull has now
     // bulkheads: show the water on each face
     C.BULKHEADS.forEach((bh, b) => {
       const u = bulkMeshes[b].material.uniforms;
@@ -3552,8 +3601,9 @@
         c.visible = o.visible && !c.userData.out; c.renderOrder = o.renderOrder;
         c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale);
         if (!o.material) continue;
-        const m = o === hullMesh ? hm : o.material;
-        c.material = !c.userData.cut ? m : (Array.isArray(m) ? m.map(x => cutOf(P, x, false)) : cutOf(P, m, o === hullMesh));
+        const hullish = o === hullMesh || o === crush.cap;   // RC2: her crushed bow's face is drawn as her hull is
+        const m = hullish ? hm : o.material;
+        c.material = !c.userData.cut ? m : (Array.isArray(m) ? m.map(x => cutOf(P, x, false)) : cutOf(P, m, hullish));
       }
       for (const cap of P.caps) { cap.material = hm; cap.visible = hullMesh.visible; cap.renderOrder = hullMesh.renderOrder; }
       if (P.portOn) P.portOn.value = pieceOn(sim, i, P.portOn);
@@ -4057,6 +4107,35 @@
     // RC2 (the first ten minutes): which run this is of those the kept set's tables describe ('preset': the 1912 damage as
     // built; 'watch': the 1912 watch on its recorded orders; else null). A part sets the record beside a figure only there
     keptRun,
+    // RC2: her crushed bow's face, for the suites: where it stands against the cut, whether it is drawn and with the hull's
+    // own material, its area against her section's there (the drawn half-breadth, keel to deck), and what a ray from 20 m
+    // ahead through the section's middle meets first, and whether the face it meets faces it
+    crush: () => {
+      const g = crush.cap.geometry, p = g.attributes.position, ix = g.index;
+      const out = { on: crush.on, cut: frontUniform.value < 1e5 ? frontUniform.value : null, drawn: crush.cap.visible, line: crush.line.visible,
+        same: crush.cap.material === hullMesh.material, x: null, area: 0, section: 0, hit: null, tops: null };
+      if (!crush.on || !p || !ix) {                 // no crush: no face, and her topsides hold no plane
+        let held = 0; superGroup.traverse((q) => { for (const m of (Array.isArray(q.material) ? q.material : (q.material ? [q.material] : []))) if (m.clippingPlanes && m.clippingPlanes.indexOf(crushPlane) >= 0) held++; });
+        out.tops = { held };
+        return out;
+      }
+      out.x = p.getX(0);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      for (let t = 0; t + 2 < ix.count; t += 3) { a.fromBufferAttribute(p, ix.getX(t)); b.fromBufferAttribute(p, ix.getX(t + 1)); c.fromBufferAttribute(p, ix.getX(t + 2)); out.area += b.sub(a).cross(c.sub(a)).length() / 2; }
+      const zlo = profileBottom(out.x), zt = C.zTopAt(out.x);
+      if (zlo !== null) for (let z = zlo; z < zt; z += 0.02) out.section += 2 * hullHB(out.x, Math.min(zt - 1e-3, z + 0.01)) * 0.02;
+      const zm = zlo === null ? zt / 2 : (zlo + zt) / 2;
+      const o = shipGroup.localToWorld(new THREE.Vector3(out.x + 20, zm, 0)), d = shipGroup.localToWorld(new THREE.Vector3(out.x - 1, zm, 0)).sub(o).normalize();
+      const hits = new THREE.Raycaster(o, d).intersectObject(crush.cap, false);
+      if (hits.length) { const h = hits[0], n = h.face.normal.clone().transformDirection(crush.cap.matrixWorld); out.hit = { at: +h.distance.toFixed(3), facing: n.dot(d) < 0 }; }
+      // her topsides cut at the same place: how many of their materials hold the plane, of how many; a point 5 m ahead of
+      // the cut on her deck is on the plane's cut side, one 5 m aft on its kept side
+      const ms = new Set(); superGroup.traverse((q) => { for (const m of (Array.isArray(q.material) ? q.material : (q.material ? [q.material] : []))) ms.add(m); });
+      const held = [...ms].filter(m => m.clippingPlanes && m.clippingPlanes.indexOf(crushPlane) >= 0).length;
+      const at = (dx) => crushPlane.distanceToPoint(shipGroup.localToWorld(new THREE.Vector3(frontUniform.value + dx, zt, 0)));
+      out.tops = { held, of: ms.size, ahead: at(5) < 0, aft: at(-5) > 0, clipping: renderer.localClippingEnabled };
+      return out;
+    },
     // NH4, the scrubber: to a kept minute (the one at or before m), paused there; a part's own history kept with each
     // minute (keep(sim) gives it as plain data, scrub(sim, state) puts it back and decides nothing); the minutes kept;
     // and whether the page is scrubbing now (a part's 'reset' is then a scrub's)

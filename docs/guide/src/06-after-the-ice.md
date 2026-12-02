@@ -19,7 +19,8 @@ wheel does: on the 1912 orders it drops those still to come, and the watch is yo
 ![The reports to the bridge on the Run tab](img/reports.png "The Run tab forty minutes after the touch on the 1912 orders: the orders to send a man to look, and the reports, newest first."){.side}
 
 Nothing on her bridge measured water. A report in the simulator is a fact of the model, noticed by a man placed to
-notice it and brought to the bridge in the time that took, in his words: the carpenter after sounding, the mail clerks,
+notice it and brought to the bridge in the time that took, in plain words, as a man there might have put it: the
+carpenter after sounding, the mail clerks,
 the chief engineer by messenger, the officer of the watch by eye, the commutator read on the bridge. The section
 {{:Reports to the bridge}} lists them, newest first, and a notice shows each as it comes.
 
@@ -112,7 +113,8 @@ time each took to get under way:
 :::gen ships
 :::
 
-Carpathia, @@help.carpathiaNm@@ miles off at @@help.carpathiaKn@@ knots, hears the call at @@help.carpathiaHeardClock@@
+Carpathia, @@help.carpathiaNm@@ miles off at @@help.carpathiaKn@@ knots by later reckoning (Rostron gave 58 miles
+in three and a half hours, about 16.6 knots), hears the call at @@help.carpathiaHeardClock@@
 and is expected at @@help.carpathiaEtaClock@@, @@help.carpathiaEta@@ minutes after the touch. Californian, @@help.californianNm@@
 miles off, hears nothing: her operator had turned in. A call made sooner brings Carpathia sooner; so do miles made good
 towards her.
@@ -135,8 +137,8 @@ turn, go down and up a deck and leave. Water to the knees slows you.
 ![Walking E deck, looking forward](img/walk.jpg "Her E deck at @@at145.clock@@ on the 1912 orders, walked from amidships, looking forward. The pad at the lower right reads: @@walk.where@@."){.stage}
 
 This is a first stage. Each deck is open floor from side to side, without its rooms. Her rooms are read from the deck
-plans into sourced tables, all nine decks from the orlop to the Boat deck, each room checked against a 1912 original
-where one could be reached (chapter @@ch.how-it-works@@), but the walk does not draw them yet. A key takes you up or
+plans into sourced tables, all nine decks from the orlop to the Boat deck, 28 of their 572 rows checked against *The
+Shipbuilder*'s plate of 1911 and the others resting on the plans alone (chapter @@ch.how-it-works@@), but the walk does not draw them yet. A key takes you up or
 down a deck where you stand, without stairs. Where the model gives a bulkhead's doors no place, they stand on her
 centreline, or a third of her half-breadth out to either side. The lines, the colours, the water's look and the dark
 are appearance.
@@ -254,10 +256,10 @@ a lamp hangs 150 m off the piece you are with ("a lamp that was not there") and 
 either look specks stand in the water so that her speed shows. Her torn ends are drawn flat, and the water drawn in her
 is what the model held where she broke (on a damage preset, at the flag). No funnel rides down on either piece, as
 none stands on the wreck. Her first funnel falls at the surface if the model's own sea reaches its seat before her end,
-as survivors saw it fall under its own weight; the second also fell at the surface and the third at the break, so the
-page draws none from the fall's first frame (when the fourth went is a bet). The foremast is laid back across the bow
-when the bow strikes the bed, its crow's nest on it, as the wreck has it (Ballard, 1987), and the mainmast, which no
-part of the wreck has, leaves the stern when the stern strikes. Those moments are the drawing's bets; the record has
+as survivors saw it fall under its own weight; the page draws no other funnel from the fall's first frame, since which
+of the others fell, and when, is a bet. The foremast is laid back across the bow
+when the bow strikes the bed, its crow's nest on it, as the wreck has it (Ballard, 1987), and the mainmast leaves
+the stern when the stern strikes. Those moments are the drawing's bets; the record has
 the end state only.
 
 :::note Read the fall as a first model

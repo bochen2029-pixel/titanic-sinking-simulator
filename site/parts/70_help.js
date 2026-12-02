@@ -32,7 +32,7 @@
   row.append(bCall, bRocket, bLamp);
   const ol = el('ol', 'help-lines'); ol.id = 'helpLines';
   const hint = el('p', 'hint help-hint');
-  hint.textContent = 'With no order of yours the bridge does as it did in 1912: the call ordered 25 minutes after the touch and sent at 47, the rockets from 66. '
+  hint.textContent = 'With no order of yours the bridge does as it did in 1912: the call ordered 25 minutes after the touch and sent at 47 (12:27 am by Halpern\'s reckoning of her clock, the default here; the inquiries\' clock makes it 12:15), the rockets from 66. '
     + 'The rockets and the ships\' lights are drawn for the eye; their times, places and bearings are the model\'s.';
   sec.append(head, pSet, ul, pRk, row, ol, hint);
   const watchSec = document.getElementById('watchSec');

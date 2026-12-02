@@ -13,12 +13,12 @@ progress: the simulator is playable in its core loop, and it will change.
 :::
 
 :::note This edition
-Since edition 1.13, the page says more plainly what is the model's and what is the record's: the {{Evidence}} tab's
-tables give the record in its own words, each witness's row its source in plain words, and its last section says
-where the model misses. In the desktop app a man who went away in a boat leaves the bridge when the model lowers her.
-A phone's first screen says where to begin, a room picked under her rooms comes into view with the credit for the deck
-plans, and a restart of the 1912 damage keeps her pumps and her list. Edition @@edition@@ describes the model as it
-stood on @@date@@ (the repository at @@repo.commit@@). Before it, 1.13 made the simulator public, in early access, as
+Since edition 1.14, the order line answers a newcomer's plain words, such as "turn left" or "help", with the order that
+would do it, and a bow crushed head on is closed by a face. 1.14 said more plainly what is the model's and what is the
+record's: the {{Evidence}} tab's tables give the record in its own words, and its last section says where the model
+misses; in the desktop app a man who went away in a boat leaves the bridge when the model lowers her; a phone's first
+screen says where to begin. Edition @@edition@@ describes the model as it
+stood on @@date@@ (the repository at @@repo.commit@@). Before that, 1.13 made the simulator public, in early access, as
 version 0.3.0, at [https://bochen.xyz/titanic/](https://bochen.xyz/titanic/), with a plainer first minute; 1.12 let you
 speak to the bridge in the desktop app; 1.11 had her engineers raise the doors aft of boiler room 4 by hand and named
 the first-class passengers booked into her rooms; 1.10 added the bar back to any minute played; 1.9 ended a watch where
@@ -33,8 +33,9 @@ the same model runs without it, in Node, for the tests (chapter @@ch.reference@@
 ## What it models
 
 - **Flooding.** Sixteen watertight compartments, each split port and starboard and above and below E deck: 64 spaces,
-  joined by 290 water paths. The paths are the holes in her shell, the watertight doors, the openings in the decks and
-  the tops of the bulkheads.
+  joined on the 1912 damage by 286 water paths (the holes in her shell, the watertight doors, the openings in the decks
+  and the tops of the bulkheads), and by 199 more that hold until the sea breaks them: her windows, sidelights, outer
+  doors and domes.
 - **How she floats.** Her rise and fall, her trim and her list, as one rigid body, starting from her drafts on the night.
 - **How she handles.** Her turning and her stopping, fitted to the trial record of the three sister ships.
 - **The iceberg.** A body of ice she can miss, graze, dent or run her stem into. The contact makes the damage. No hole
@@ -102,4 +103,7 @@ each of them as a bet. A night's outcome is a well-founded estimate, not a verdi
 - **Only the 1912 damage and a watch are pumped.** The other presets lie unpumped.
 - **The list.** The model's list to port falls short of the one witnesses saw late in the night, and its list to
   starboard just after the collision is smaller and shorter-lived than the 5° they saw (chapter @@ch.the-evidence@@).
+- **The touch rolls her too far.** On the 1912 orders she rolls to about 21° to starboard and then about 10° to port,
+  where the accounts speak of a jar and a grinding. Part of it is a known fault, the ice's side force counted twice in
+  her roll, the first thing to be mended after this release.
 - **People are counted, not drawn.** The boats move places and minutes, and name nobody.

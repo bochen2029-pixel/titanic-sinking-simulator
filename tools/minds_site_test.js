@@ -80,9 +80,12 @@ const TABLE = [
     await b.ev(`TitanicApp.state.warp = ${WARP}`);
     await holdWhen('sim.night.tTouch >= 0 && sim.t >= sim.night.tTouch + 120', 'two minutes after the touch');
     await type('Mr Murdoch, what did you see?');
-    const s1 = await last(2);
-    row('  a question with no transport gets step 1\'s own answer, and nothing else', s1.map(l => l.who + ': ' + l.words + ' (' + l.kind + ')').join(' / '), 'You: Mr Murdoch, what did you see? / The officer of the watch: I couldn\'t say, sir.',
-      s1[0].who === 'You' && s1[1].who === 'The officer of the watch' && s1[1].words === 'I couldn\'t say, sir.' && s1[1].kind === 'no' && (await b.ev('TitanicApp.minds.tape().length')) === 0);
+    // (and, the first time in the page, the order line's notice that says why: nobody's line; Z2's cold play, d8b7019)
+    const s1 = await last(3);
+    row('  a question with no transport gets step 1\'s own answer, and the first time in the page the notice that says why (nobody\'s); nothing is asked of a model', s1.map(l => l.who + ': ' + l.words.slice(0, 40) + ' (' + l.kind + ')').join(' / '),
+      'You: Mr Murdoch, what did you see? / The officer of the watch: I couldn\'t say, sir. / : The men answer questions only ... (notice)',
+      s1[0].who === 'You' && s1[1].who === 'The officer of the watch' && s1[1].words === 'I couldn\'t say, sir.' && s1[1].kind === 'no' && s1[2].kind === 'notice' && !s1[2].who
+      && /^The men answer questions only in the desktop app/.test(s1[2].words) && (await b.ev('TitanicApp.minds.tape().length')) === 0);
     // a transport there but switched off (the fake's own default) changes nothing either
     await b.ev(`TitanicApp.minds.useTransport(TitanicApp.minds.fake({ on: false, delay: ${DELAY}, table: ${JSON.stringify(TABLE)}, needsKey: true })).then(() => true)`);
     // "They speak up unasked" is on by default (row 7b holds it): switched off here for the rows that count the questions

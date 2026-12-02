@@ -117,7 +117,17 @@ const TABLE = [
         /^Optional, and only in the desktop app/.test(byId('mindsNone').textContent) && /a key of your own that stays on your PC/.test(byId('mindsNone').textContent), byId('mindsNone').textContent.slice(0, 60));
     }
     A.crew.give('Mr Murdoch, what did you see?');
-    say('no transport: step 1 answers', /couldn't say/.test(last()[0]), last()[0]);
+    // (step 1's answer, then once in the page a notice that says why and what the bridge takes instead: Z2's cold play)
+    say('no transport: step 1 answers', /couldn't say/.test(last(2)[0]), last(2)[0]);
+    {
+      const notices = () => A.crew.lines().filter(l => l.kind === 'notice' && /answer questions only in the desktop app/.test(l.words)).length;
+      const first = notices(), firstLast = last()[0];
+      A.crew.give('Mr Murdoch, is she making water?');
+      const second = notices(), answered = /couldn't say/.test(last()[0]);
+      say('  the crew\'s minds not on, a question\'s bare answer is followed once in the page by a notice, nobody\'s: why, and what the bridge takes instead; a second question gets the answer alone',
+        first === 1 && /^The men answer questions only in the desktop app, with "The crew's minds" switched on/.test(A.crew.lines().filter(l => l.kind === 'notice').slice(-1)[0].words) && /\[notice\]$/.test(firstLast) && second === 1 && answered,
+        `notices ${first} then ${second}; the second question's line "${last()[0]}"`);
+    }
     const T = A.minds.fake({ on: false, delay: 0, table: TABLE, needsKey: true });
     await A.minds.useTransport(T); A.emit('frame', now);
     say('a transport switched off: the controls show, off', byId('mindsCtl').hidden === false && A.minds.on() === false);

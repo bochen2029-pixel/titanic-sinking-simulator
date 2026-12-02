@@ -1,6 +1,7 @@
 // RC1, a newcomer's first minute (site/index.template.html's "Start here" and the Run tab's order; the footer's early
 // access mark), in a real browser (headless Edge or Chrome), with nothing beyond Node, on the page's virtual clock.
-//   node tools/firstrun_site_test.js [dist]        (a browser suite: take a turn)
+//   node tools/firstrun_site_test.js [dist] [picture dir]        (a browser suite: take a turn; the folder: the head-on's
+//   three pictures, its bow in the X-ray, solid and Night looks; none without it)
 // On a desktop (1366 x 768) and on a phone upright (390 x 844, touch), it checks that
 //   - the first screen (no address) opens on "Start here", the Run tab's first section, with "Take the watch" and "Watch
 //     the 1912 orders", and Time next: its pace and the scrubber's bar within the panel's first screenful, unscrolled;
@@ -9,6 +10,8 @@
 //   - RC2: a newcomer's quick "Hard to port" misses the berg: on this stage the Bridge gives way to the card, which says how
 //     to have it again; the card, the line under the readouts and the Run tab say one verdict, kept from the ice's end while
 //     she circles past the berg again (the live one moves);
+//   - RC2: "This night again" and no order meets the berg head-on: her crushed bow is closed at the cut in the X-ray, solid
+//     and Night looks, by a face drawn with her hull's own material (TitanicApp.crush);
 //   - "Watch the 1912 orders" opens it on the 1912 orders; holed and still at her own pace, the notice at the ice's end
 //     says where the clock runs faster; "the Evidence tab" opens the Evidence tab;
 //   - the footer carries "Early access, a work in progress" with its three links: the User Guide, GitHub Issues, the source;
@@ -18,6 +21,7 @@
 const path = require('path');
 const B = require('./cdp');
 const dist = path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist'));
+const PICS = process.argv[3] ? path.resolve(process.argv[3]) : null;   // RC2: where the head-on's pictures go (none without it)
 const OPEN = { virtual: true };
 const rows = []; let fails = 0;
 function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + what.padEnd(96) + ' ' + String(value).padEnd(60) + ' ' + ref); }
@@ -27,6 +31,20 @@ const SOURCE = 'https://github.com/bochen2029-pixel/titanic-sinking-simulator';
 
 (async () => {
   const b = await B.launch({ dist, width: 1366, height: 768 });
+  // RC2: a picture of her bow from ahead and to starboard, the camera's goal set as a view's is (TitanicApp.ctl), into the
+  // picture folder when one is given (for the eye: the head-on's face in each look)
+  const bowShot = async (name) => {
+    if (!PICS) return;
+    await b.ev(`(() => { const A = TitanicApp; A.setView('quarter'); const c = A.crush(), M = A.shipGroup.matrix, d = new THREE.Vector3(1, 0, 0).transformDirection(M), s = new THREE.Vector3(0, 0, 1).transformDirection(M), v = d.add(s.multiplyScalar(0.8)).normalize();
+      A.ctl.tx = (c.x === null ? 100 : c.x) - 6; A.ctl.tz = 8; A.ctl.goal = { theta: Math.atan2(v.x, v.z), phi: 1.22, r: 48 }; return true; })()`);
+    // the page's last notice gone first, as deep_site's shot waits; the camera's goal reached over the passes; then one
+    // drawn pass (under the virtual clock only a pass asked to draws, so a picture without it is a black canvas)
+    for (let i = 0; i < 40 && await b.ev(`document.getElementById('toast').classList.contains('on')`); i++) await b.vrun(null, { maxMs: 200, held: false });
+    await b.vframes(90);
+    await b.vframes(2, { render: true });
+    await B.sleep(400);
+    await b.shot(path.join(PICS, name));
+  };
   // where the Run tab's pieces stand in the panel, unscrolled: each one's top and bottom against the panel's own view
   const PANEL = `(() => { const p = document.getElementById('panel'); p.scrollTop = 0; const pr = p.getBoundingClientRect();
     const r = (el) => { if (!el) return null; const x = el.getBoundingClientRect(); return { top: Math.round(x.top - pr.top), bottom: Math.round(x.bottom - pr.top), shown: x.width > 0 && x.height > 0 }; };
@@ -92,10 +110,41 @@ const SOURCE = 'https://github.com/bochen2029-pixel/titanic-sinking-simulator';
       `at the ice's end "${m0.line}" (the card's first line "${m0.first}"); the line and the tab at 5, 10, 20, 30 min: ${still ? 'the same' : 'MOVED: ' + kept.map(x => x.mins + ' "' + x.line + '"').join('; ')}; the live verdict moved at ${moved.length ? moved.join(', ') + ' min ("' + kept.find(x => x.live !== m0.line).live + '")' : 'NONE (not shown)'}`,
       'the same at every check; the live one moved at least once',
       m0.first === m0.line + '.' && m0.tab.indexOf(m0.line + '.') >= 0 && still && moved.length > 0);
+    // ---- 2c. RC2 (Bo's own play, 2026-11-24): a head-on, a newcomer's likely first outcome ("This night again" and no
+    // order: she meets the berg head-on, her stem crushed). The hull's shaders cut her away forward of the crush, and
+    // nothing closed the cut: the solid and Night looks (one-sided) showed her empty shell. A face now closes her there
+    // in every look, drawn with her hull's own material, CRUSH_EPS aft of the cut, its outline in the X-ray look's lines
+    await b.click('bSameNight');
+    await b.vframes(3);
+    await b.ev('TitanicApp.state.warp = 6');
+    await b.vrun('TitanicApp.state.sim.night.tClear >= 0', { maxMs: 600000, held: false, what: 'the ice astern (head-on)' });
+    await b.vframes(2);
+    const LOOKAT = `(() => { const A = TitanicApp, s = A.state.sim; return { xray: !!A.state.xray, night: !!(A.nightScene && A.nightScene.on), c: A.crush(), n: s.night.log.length, bow: s.enc.bow, kind: TitanicNight.summary(s).kind }; })()`;
+    const looks = {};
+    looks.xray = await b.ev(LOOKAT);
+    if (!looks.xray.xray) { await b.click('bXray'); await b.vframes(2); looks.xray = await b.ev(LOOKAT); }
+    await bowShot('rc2_headon_xray.png');
+    await b.click('bXray'); await b.vframes(2); looks.solid = await b.ev(LOOKAT);
+    await bowShot('rc2_headon_solid.png');
+    await b.click('bNight'); await b.vframes(3); looks.night = await b.ev(LOOKAT);
+    await bowShot('rc2_headon_night.png');
+    await b.click('bNight'); await b.vframes(2); await b.click('bXray'); await b.vframes(2);
+    await b.ev(`TitanicApp.setView('quarter')`);
+    const closed = (L) => !!L.c.on && L.c.drawn && L.c.same && Math.abs(L.c.x - (L.c.cut - 0.02)) < 0.005 && Math.abs(L.c.area / L.c.section - 1) < 0.03 &&
+      !!L.c.hit && Math.abs(L.c.hit.at - 20) < 0.05 && L.c.hit.facing && L.c.line === L.xray &&
+      !!L.c.tops && L.c.tops.held === L.c.tops.of && L.c.tops.of > 0 && L.c.tops.ahead && L.c.tops.aft && L.c.tops.clipping;
+    const say = (k, L) => `${k}: ${L.c.on ? `face at x ${L.c.x.toFixed(2)} (the cut ${L.c.cut.toFixed(2)}), ${L.c.drawn ? 'drawn' : 'NOT DRAWN'}${L.c.same ? ' with the hull\'s material' : ' WITH ANOTHER MATERIAL'}, ${Math.round(L.c.area)} of ${Math.round(L.c.section)} m2, the ray from ahead meets it at ${L.c.hit ? L.c.hit.at + ' m' + (L.c.hit.facing ? ', facing' : ', FROM BEHIND') : 'NOTHING'}; outline ${L.c.line ? 'shown' : 'not shown'}; her topsides cut there (${L.c.tops ? L.c.tops.held + ' of ' + L.c.tops.of + ' materials, ' + (L.c.tops.ahead ? 'ahead cut' : 'AHEAD KEPT') + ', ' + (L.c.tops.aft ? 'aft kept' : 'AFT CUT') : 'NONE'})` : 'NO FACE'}`;
+    row('RC2, a head-on (no order): her crushed bow is closed at the cut in the X-ray, solid and Night looks, by a face drawn with her hull\'s own material',
+      `${looks.xray.kind}, ${looks.xray.n} orders, the stem crushed ${looks.xray.bow.toFixed(1)} m; ${['xray', 'solid', 'night'].map(k => say(k, looks[k])).join('; ')}${looks.night.night ? '' : '; THE NIGHT LOOK NOT ON'}`,
+      'holed, 0 orders, crushed; in each look a face at the cut, with the hull\'s material, its area her section\'s, met from ahead; the outline in X-ray only',
+      looks.xray.n === 0 && looks.xray.bow > 1 && looks.night.night && !looks.solid.xray && closed(looks.xray) && closed(looks.solid) && closed(looks.night));
     // ---- 3. back to the preset: "Watch the 1912 orders", and "the Evidence tab"
     await b.ev(`TitanicApp.loadScenario('titanic')`);
     await b.vframes(2);
-    const back = await b.ev(PANEL);
+    const back = await b.ev(PANEL), gone = await b.ev('TitanicApp.crush()');
+    row('  RC2: the face and the topsides\' cut go with the crush: none on the preset after it',
+      `the face ${gone.on || gone.drawn ? 'STILL THERE' : 'gone'}; topsides' materials holding the plane: ${gone.tops ? gone.tops.held : '?'}`, 'gone; 0',
+      !gone.on && !gone.drawn && !!gone.tops && gone.tops.held === 0);
     await b.click('bStartAuto');
     await b.vframes(3);
     const a = await b.ev(NIGHT);

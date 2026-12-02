@@ -33,7 +33,7 @@ pwsh -NoProfile -File tools\unreal\u2.ps1 check
 - `u2_unreal.log`
 - `u2_check.txt`
 
-Put them on the laptop in `C:\temp\titanic-u2-back\`. The U0 lane scans them there with the deny-list, then reads them and reports.
+Put them on the laptop in `C:\temp\titanic-u2-back\`. The U0 lane scans them there with TJ's deny-list, then reads them and reports.
 
 **If a step fails**, its last lines say `FAILED` and name what to send back:
 - `C:\temp\titanic-u2\u2_<that step>.txt`;
@@ -61,14 +61,14 @@ It shows that her hull, posed by the recorded 1912 night, stands in Unreal where
 
 **The expectations** come from the record alone (`tools/u2_expect.js`). Its `--selftest` proves the check: the same numbers pass, and 0.2 m off fails. At the start it puts the bow's keel 9.37 m down and the stern's 10.28 m (Wilding's drafts).
 
-## The rules that come with Unreal (the plan's section 9)
+## The rules that come with Unreal (One Weld's, the plan's section 9)
 
 - One Unreal process at a time. `proof` refuses to start if one is running, and never stops one it did not start.
 - `proof` writes its line in `C:\Temp\ue_laptop_lock.txt` and clears it after. The lock applies on this machine too.
 - No harness and no sandbox: a plain PowerShell window. A sandboxed shell hangs Unreal at "Waiting for ZenServer to be ready".
 - The proof runs with `-nullrhi`, so it uses no GPU. Only pictures need the RTX.
 - `setup` turns the Android File Server plugin off. Before the first commit of `C:\code\titanic-unreal`, check that `Config\DefaultEngine.ini` holds no token section.
-- Nothing from that machine enters this repository unscanned: the results come back to the laptop first. The deny-list never leaves the laptop.
+- Nothing from that machine enters this repository unscanned: the results come back to the laptop first. TJ's deny-list never leaves the laptop.
 
 ## For the session that fixes a failure (on the laptop)
 

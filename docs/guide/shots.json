@@ -2,7 +2,7 @@
  "note": "Written by tools/guide_shots.js: the site build the pictures were taken from, each picture, and what the page said and showed. Do not edit by hand.",
  "site": {
   "version": "0.3.0",
-  "app": "app.489fb2128d.js",
+  "app": "app.457038c699.js",
   "worker": "forecast-worker.6b262eaf6d.js",
   "styles": "styles.eedbce016f.css"
  },
@@ -16,8 +16,8 @@
    "scene": "the same moment from a boat off her port beam, at night (the stage above the Bridge)"
   },
   "boats.png": {
-   "sha256": "4b85e3d501802acf32e210171ac0a7b7b701fecd3d3eb71acb8a0dba293b1ed2",
-   "bytes": 78611,
+   "sha256": "29012105c4bb977d3f33d727b2102791b7fc44248a43ed746cd1f5f48d6cebe9",
+   "bytes": 78599,
    "width": 736,
    "height": 850,
    "scene": "the Run tab 85 minutes after the touch: the boats and the orders to them"
@@ -128,8 +128,8 @@
    "scene": "the crew's minds open on the Run tab, as the desktop app shows them on its first start (its first answer given to the page)"
   },
   "nerves.png": {
-   "sha256": "d7ff30360088d35e3710e09492e02cabb79af008328ea4fea9b90ca9294be39d",
-   "bytes": 145506,
+   "sha256": "458dc5f72e78371ff98dd5a7ff5913bd64acead86061796e7b65b36dff7bcbdd",
+   "bytes": 145503,
    "width": 736,
    "height": 1116,
    "scene": "the Systems tab as the bunker of the fire gives way on the 1912 watch: her nervous system, boiler room 5's fires pointed at"
@@ -170,8 +170,8 @@
    "scene": "the readouts at the onset of the break on the 1912 orders, where a default watch ends: the red line under the hull gauge"
   },
   "phone-sheet.jpg": {
-   "sha256": "ed2e7259a7fbe9e22e991abd47556d74d539b38b6e82a8fa79afae21a4c3d6b5",
-   "bytes": 136266,
+   "sha256": "f0cec4cf135189ffc07c75b7fa690352240cc02795b57d425416a0af95bdb1cc",
+   "bytes": 136312,
    "width": 780,
    "height": 1560,
    "scene": "the same watch on the phone with the Run tab open as a bottom sheet"
@@ -198,8 +198,8 @@
    "scene": "the Systems tab's Pumps section just after the orders"
   },
   "reports.png": {
-   "sha256": "e186f638d4dad79a28dd6880310495e847f9f9b9b87f3f9ec8dd417b1fceb823",
-   "bytes": 106632,
+   "sha256": "f559e4e8e1957b68b415748bba092fcdb7dd1b47cdb4d9a53950eeb07b3842fb",
+   "bytes": 106628,
    "width": 736,
    "height": 1012,
    "scene": "the Run tab 40 minutes after the touch: the orders, and the reports to the bridge, newest first"
@@ -247,8 +247,8 @@
    "scene": "the Run tab after the encounter: the same berg, another watch"
   },
   "screen-marked.jpg": {
-   "sha256": "c99b09be5d8f8e5e3999781c1965086c185d9db992b66f2a8d4c84cdb04b377c",
-   "bytes": 208186,
+   "sha256": "57f4fd1c8660e0620d2b15e8747331447c4fe0bd91fc4dad8589d1ee2e428816",
+   "bytes": 207364,
    "width": 1400,
    "height": 860,
    "scene": "the same moment, the parts of the screen numbered"
@@ -261,8 +261,8 @@
    "scene": "the Screws view at 22.5 knots, 4 s into the watch (the stage above the Bridge)"
   },
   "stem-strike.jpg": {
-   "sha256": "14037aa76278c58bc91bfdcf595eff5e771fc4178318f64631fd913893c0b311",
-   "bytes": 150231,
+   "sha256": "975d162fa5855ffc88d2ba538378abbe2e96180a280771653c062b5ea26c58e0",
+   "bytes": 149784,
    "width": 1016,
    "height": 860,
    "scene": "night 16 with no order, 3 s after the stem met the ice, quarter view (the stage)"
@@ -303,8 +303,8 @@
    "scene": "the same moment walked: her E deck from amidships, looking forward (the stage)"
   },
   "watch-bells.jpg": {
-   "sha256": "12d79a6b99d191dd82ec4f74376939df43a112044550a339d2199b2dc96c43dd",
-   "bytes": 204672,
+   "sha256": "15e94eac9313f866fa87cf1fd004ab75bbef2ca16480180742658bf694e55ef1",
+   "bytes": 203837,
    "width": 1400,
    "height": 860,
    "scene": "the 1912 watch 2.5 s after the bells, from astern"

@@ -58,7 +58,7 @@ time: it runs down, its valve gear is reversed, and it comes up astern.
 ## Orders to the bridge, in words
 
 On a watch the {{Run}} tab has a section {{:Orders to the bridge}}, under the watch's own. It opens by saying what it
-is: you are the captain, the officer of the watch answers below and carries your order out, and the order line needs
+is: you are the captain, and the man whose duty an order is answers below and carries it out, and the order line needs
 no key and sends nothing anywhere. Type an order as you would say it in the line {{:Give an order}} and press Enter,
 or {{Give}}. The words become the same order the wheel, the telegraph or a button gives: it is logged at its step,
 and a link to the watch replays it.
@@ -71,7 +71,11 @@ has gone, with no one left on the bridge to take an order.
   the watertight doors", "uncover the boats", "women and children first", "send the call for assistance", "fire a
   rocket", "sound the ship", "go forward and look".
 - Several orders in one line are given in the order said: "hard a-starboard and full astern".
-- A line that is not understood whole gives no order at all, and the bridge says what it did not understand.
+- A line that is not understood whole gives no order at all, and the bridge says what it did not understand. A
+  newcomer's plain words, such as "turn left", "slow down", "reverse engines" or "help", give no order either: a man on
+  the bridge answers with the order that would do it, and "help" lists the orders the bridge takes.
+- A question asked with the crew's minds off is answered "I couldn't say, sir.", and once in the page a notice says
+  why: the men answer questions only in the desktop app, with the crew's minds on, and the bridge takes orders.
 - {{:The bridge's talk}}, under the line, keeps the last lines said: yours, the answer of the man who took the order,
   and the orders the night's own script gives. The newest line shows itself for a moment as it comes. Until anything
   has been said, the talk reads "Nothing has been said yet." and says that your orders and the officers' answers come
@@ -116,14 +120,14 @@ With {{Act on my word}} chosen in place of {{Ask before acting}}, it is given at
 any other: it stands in the watch's log, and a link to the night replays it with no key.
 
 With {{They speak up unasked}} ticked, as it is unless you clear it, the bridge is not silent until spoken to: when a
-report reaches it by a man, he gives it in his own words. Each such line is one more question to the provider. They
+report reaches it by a man, he gives it, in words a language model writes for him. Each such line is one more question to the provider. They
 are kept few: one in half a minute of her time at most, none while the watch runs faster than four times her pace,
 and twelve in all on the night of 1912. The watch never waits for them.
 
 Your key stays in the app, encrypted by Windows for your user account, and goes only to the provider you chose. The
 provider bills your key: {{:Limit}} bounds a run of the app (200 questions or 300,000 tokens unless you change it).
 F1 (About) says whether the crew's minds are on. On the public page the same fold says that they are optional and only
-in the desktop app, and the officer of the watch answers in the bridge's own set words.
+in the desktop app, and the men answer in the bridge's own set words.
 
 :::note What the crew's minds do not do yet
 Mr Bell, the chief engineer, is in the row of names but cannot be spoken to yet. Once the boats are called, Mr
@@ -140,7 +144,7 @@ measured on a real key.
 
 On a watch, tick {{Hear the bridge}} under the order line, and each line a man says on the bridge is spoken aloud as
 well as written: the answer of the man who took an order, the officer of the watch's orders on the night's own script,
-and, where the crew's minds are on, the men's own words. Your own lines as the captain are never spoken, and neither
+and, where the crew's minds are on, the lines a language model writes for them. Your own lines as the captain are never spoken, and neither
 are the page's notices. The voices are this PC's own (on Windows: Settings, Time and language, Speech), so nothing is
 sent anywhere and no key is needed. Each man keeps one voice through the night, a British one where this PC has one,
 and the note under the switch names the voices in use; with no English voice on this PC, nothing is spoken and the

@@ -7,12 +7,11 @@ loop, unfinished, and still changing. What someone meets:
 
 - **The watch of 14 April 1912.** You stand on her bridge from the lookout's bells, with the wheel, the telegraph, or
   an order typed in words. The ice is a body she can miss, graze or strike, and the contact makes the damage.
-- **A night that ends where she breaks.** The flooding model is calibrated against the record of 1912, with a kept
-  set of thirty versions that the record allows. It carries her to the moment her hull's loads reach its strength and
-  hands her to her fall there: on the recorded orders at about 2:16 am, at about 7 degrees of trim, over boiler room
-  2. That is the model's break, not the record's. Accounts of the night and later reconstructions have her break at a
-  steeper angle, and the wreck shows that she parted a few metres further aft. The page gives the record's times
-  beside the model's.
+- **A night that ends where she breaks.** The flooding model is calibrated against the record of 1912, with thirty
+  versions kept because they pass the record's tests. It carries her to the moment her hull's loads reach its strength
+  and hands her to her fall there: on the recorded orders at about 2:16 am, at about 7 degrees of trim, over boiler
+  room 2. That is the model's break, not the record's. Published reconstructions have her break at a steeper angle,
+  and the wreck shows that she parted a few metres further aft. The page gives the record's times beside the model's.
 - **Her fall to the bed, as a first model.** Her two pieces fall as free bodies, with nothing fitted to the wreck's
   places: the bow comes to rest about 1.6 km from the point under the break, where the wreck's lies 772 m from it.
   The stern does not yet behave as the witnesses saw it: on the page it settles back and is under within a minute of
@@ -28,14 +27,55 @@ loop, unfinished, and still changing. What someone meets:
   what has reached the bridge, and their orders go through the same log as yours, so the physics decides what
   happens. They can be heard, by your PC's own voices or by Deepgram's, and you can speak an order while you hold a
   key. Deepgram's service has been checked with a real key from a test script (every voice answered, and spoken
-  orders were heard and read). Inside the app, a real microphone and a real language-model key have not yet been
-  tried.
+  orders were heard and read). The crew's minds have been tried on a real key by a script that runs the app's own
+  code (its first run: ten questions, ten lines shown, about a cent each); it found one wrong fact, about the
+  watertight doors, to be mended in the next build. Not yet tried: the crew's minds or a real microphone in the app's
+  own window, other language-model providers, and a whole night.
 - **The Windows app and the User Guide.** A portable app that calls nobody unless you switch the crew's minds or
   voices on, and a guide of about 80 pages built from the page itself.
 - **What it is not.** It is not a record of the night, and it is not finished. The Evidence tab's first section says
   what is computed, what is left out, and where the model and the record differ.
 
 The entries below are the record of how it was built, join by join, newest first.
+
+### Join 25 (candidate 3 of 0.3.0: her crushed bow closed, plain words answered on the bridge), 2026-11-24
+
+Joined on one branch from main `a3b8c6e` and tested by one full gate, on Bo's standing word: 15:20 to
+16:43 CST, 81 of 81 good in 83 min, no table stale and nothing to mend. The page and its words only: nothing under
+`core/` changes, so no table was rerun.
+
+- **Her crushed bow is closed (Z2; Bo found the open cut, playing a near head-on).** After a stem strike the page
+  stopped drawing her forward of the crush and left the cut open, so the camera looked into an empty hull. A face now
+  closes her there: her own section at the cut, drawn with the hull's material in every look, and it rides the bow
+  piece in her fall. Her forecastle's fittings forward of the cut are cut away with it. It is a drawing fix only: the
+  model has no crumpled bow to show. One limit is left: if a crushed ship goes on to sink, the bow piece in the deep
+  shows those fittings again.
+- **Plain words on the order line (fork 2; found in Z2's cold play of the first ten minutes).** "Turn left", "slow
+  down", "reverse", "launch the lifeboats", "SOS" and "help" are answered by the bridge with the order that would do
+  it, in the helm convention in force. Nothing is ordered for the player, and the grammar is not widened. A question
+  asked with no key now gets, once, a notice that says why the men do not answer and what can be said instead.
+- **The link's picture and the last stale figures (the mainline).** The picture a shared link shows was still
+  October's, and is now the page's own 1912 damage at 2:09 am, with the words beside it. The README's counts are the
+  model's own: on the 1912 damage 286 water paths, and 199 more that hold until the sea breaks them, where it said 290
+  (the preset's connections, counted by kind: 485, of which 199 are openings to the weather); 30 versions kept of 4,000
+  tried; 28 of the 572 room rows checked against The Shipbuilder's plate of 1911. The help hint gives the call's clock.
+- **Corrected from join 24.** The README's public top said that six men could answer the captain, Bell among them.
+  Five can, and Bell cannot be spoken to; it was mended on main within half an hour (`a3b8c6e`), before anything was
+  public. "Accounts of the night and later reconstructions have her break steeper" said too much: published
+  reconstructions do, and no witness gave an angle.
+- **The crew's minds on a real key, by script (fork 2, Bo).** Asked ten questions with a real Anthropic key, through
+  the app's own code and not its window, five men gave ten usable answers, in about two seconds and for about a cent
+  each. The run found one wrong fact, about the watertight doors, to be mended in the next build.
+- **Found the same afternoon, and left for after the release (BACKLOG M9).** On the 1912 orders the model rolls her to
+  20.9 degrees to starboard 8 s after the touch, and 10.5 to port at 47 s, where the accounts speak of a jar and a
+  grinding. Part of it is a fault: the ice's side force is counted twice in her roll (once gives 12.9 degrees, and the
+  same opening). The physics is frozen for the release, so the README says it, and its mend comes first after it.
+- **User Guide 1.15 (NH13).** Built on the gated tree: 86 pages, 49 figures, 11 chapters; 46 pictures retaken, 7
+  changed, each looked at (the stem strike shows her bow closed by its face). It has the order line's plain words and
+  the notice after a question with no key, the man whose duty an order is, and her roll at the touch among its limits.
+- **Tests.** Rows for the closed bow and its clip, in the X-ray, solid and Night looks (firstrun_site, 12 rows); for the
+  plain words, that only a whole line is matched, and for the notice (crew_tests 45, minds_part 71, crew_site 21,
+  minds_site 28, voice_site 18). The app's self-test: 38 of 38.
 
 ### Join 24 (candidate 2 of 0.3.0: the public words checked, a newcomer's first ten minutes, the bridge's fixes), 2026-11-24
 

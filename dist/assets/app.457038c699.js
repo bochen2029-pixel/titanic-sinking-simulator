@@ -14639,6 +14639,54 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     const lines = new THREE.LineSegments(g, lineMat); lines.renderOrder = 7; shipGroup.add(lines);
     S.hullLines = lines;
   }
+  // ---- her crushed bow closed (RC2; Bo's own play, 2026-11-24: after a near head-on, in the Night look, "you see the
+  // inside of the ship, and it looks empty from the inside out, as if it was hollowed out"). On a stem strike the hull's
+  // shaders discard all of her forward of frontUniform, and nothing closed the cut: the solid and Night looks draw one side
+  // only, so the eye looked into an empty shell. A face now closes her there: her own section at the cut (capOf, as the fall
+  // closes its torn ends), drawn each frame with whatever material her hull has (the X-ray, solid or Night look's), lit as
+  // her side is, CRUSH_EPS aft of the cut so that the shaders' own discard never takes it, and its outline with the X-ray
+  // look's line work. Drawing only [appearance: a flat face where she is crumpled]: it reads frontUniform, feeds nothing back
+  const CRUSH_EPS = 0.02;
+  const crush = { x: 1e6, on: false, cap: new THREE.Mesh(new THREE.BufferGeometry(), hullXray), line: new THREE.LineLoop(new THREE.BufferGeometry(), lineMat) };
+  crush.cap.visible = false; crush.line.visible = false; crush.line.renderOrder = 7;
+  shipGroup.add(crush.cap, crush.line);
+  function syncCrush() {                          // each frame (updateScene): the face where frontUniform cuts her, if it does
+    const xf = frontUniform.value;
+    if (xf !== crush.x) {
+      crush.x = xf;
+      const hb = hullMesh.geometry.boundingBox || (hullMesh.geometry.computeBoundingBox(), hullMesh.geometry.boundingBox), xc = xf - CRUSH_EPS;
+      const geo = xf < 1e5 && xc > hb.min.x + 0.01 && xc < hb.max.x - 0.01 ? capOf(hullMesh.geometry, xc, 1) : null;
+      crush.cap.geometry.dispose(); crush.line.geometry.dispose();
+      crush.cap.geometry = geo || new THREE.BufferGeometry();
+      const lg = new THREE.BufferGeometry();        // the outline: the face's own ring (its first point is the middle)
+      if (geo) lg.setAttribute('position', new THREE.Float32BufferAttribute(Array.prototype.slice.call(geo.attributes.position.array, 3), 3));
+      crush.line.geometry = lg;
+      crush.on = !!geo;
+    }
+    crush.cap.visible = crush.on && hullMesh.visible;
+    if (crush.on) { if (crush.cap.material !== hullMesh.material) crush.cap.material = hullMesh.material; crush.cap.renderOrder = hullMesh.renderOrder; }
+    crush.line.visible = crush.on && !!S.xray;
+    // her topsides forward of the cut (the forecastle's fittings, her rails, the forestay's foot) stood in the air ahead of
+    // the face: they are cut at the same place, by a clipping plane in the world from her pose each frame, on the topsides'
+    // own materials while she is crushed. In the fall the pieces cut their own copies, and the plane keeps everything
+    crushClip(crush.on);
+    if (crush.on && !fall.list.length) {
+      crushN.set(1, 0, 0).transformDirection(shipGroup.matrixWorld).negate();
+      crushPlane.setFromNormalAndCoplanarPoint(crushN, crushP.set(crush.x, 0, 0).applyMatrix4(shipGroup.matrixWorld));
+    } else crushPlane.set(crushN.set(-1, 0, 0), 1e9);
+  }
+  const crushPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9), crushN = new THREE.Vector3(), crushP = new THREE.Vector3();
+  let crushClipOn = false;
+  function crushClip(on) {                        // the plane on every material of her topsides, or none
+    if (on === crushClipOn) return;
+    crushClipOn = on;
+    if (on) renderer.localClippingEnabled = true;
+    const seen = new Set();
+    superGroup.traverse((o) => { for (const m of (Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []))) {
+      if (seen.has(m)) continue; seen.add(m);
+      m.clippingPlanes = on ? [crushPlane] : null; m.needsUpdate = true;
+    } });
+  }
 
   // ---- bulkheads
   const bulkMeshes = [], bulkTopLines = [], bulkLabels = [];
@@ -17308,6 +17356,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     seaMat.uniforms.uTime.value = time; seaMat.uniforms.uCam.value.copy(camera.position);
     sea.position.set(camera.position.x, 0, camera.position.z);
     if (S.night) updateWatchScene(sim);
+    syncCrush();                                  // RC2: her crushed bow closed, in the look her hull has now
     // bulkheads: show the water on each face
     C.BULKHEADS.forEach((bh, b) => {
       const u = bulkMeshes[b].material.uniforms;
@@ -17729,8 +17778,9 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
         c.visible = o.visible && !c.userData.out; c.renderOrder = o.renderOrder;
         c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale);
         if (!o.material) continue;
-        const m = o === hullMesh ? hm : o.material;
-        c.material = !c.userData.cut ? m : (Array.isArray(m) ? m.map(x => cutOf(P, x, false)) : cutOf(P, m, o === hullMesh));
+        const hullish = o === hullMesh || o === crush.cap;   // RC2: her crushed bow's face is drawn as her hull is
+        const m = hullish ? hm : o.material;
+        c.material = !c.userData.cut ? m : (Array.isArray(m) ? m.map(x => cutOf(P, x, false)) : cutOf(P, m, hullish));
       }
       for (const cap of P.caps) { cap.material = hm; cap.visible = hullMesh.visible; cap.renderOrder = hullMesh.renderOrder; }
       if (P.portOn) P.portOn.value = pieceOn(sim, i, P.portOn);
@@ -18234,6 +18284,35 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     // RC2 (the first ten minutes): which run this is of those the kept set's tables describe ('preset': the 1912 damage as
     // built; 'watch': the 1912 watch on its recorded orders; else null). A part sets the record beside a figure only there
     keptRun,
+    // RC2: her crushed bow's face, for the suites: where it stands against the cut, whether it is drawn and with the hull's
+    // own material, its area against her section's there (the drawn half-breadth, keel to deck), and what a ray from 20 m
+    // ahead through the section's middle meets first, and whether the face it meets faces it
+    crush: () => {
+      const g = crush.cap.geometry, p = g.attributes.position, ix = g.index;
+      const out = { on: crush.on, cut: frontUniform.value < 1e5 ? frontUniform.value : null, drawn: crush.cap.visible, line: crush.line.visible,
+        same: crush.cap.material === hullMesh.material, x: null, area: 0, section: 0, hit: null, tops: null };
+      if (!crush.on || !p || !ix) {                 // no crush: no face, and her topsides hold no plane
+        let held = 0; superGroup.traverse((q) => { for (const m of (Array.isArray(q.material) ? q.material : (q.material ? [q.material] : []))) if (m.clippingPlanes && m.clippingPlanes.indexOf(crushPlane) >= 0) held++; });
+        out.tops = { held };
+        return out;
+      }
+      out.x = p.getX(0);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      for (let t = 0; t + 2 < ix.count; t += 3) { a.fromBufferAttribute(p, ix.getX(t)); b.fromBufferAttribute(p, ix.getX(t + 1)); c.fromBufferAttribute(p, ix.getX(t + 2)); out.area += b.sub(a).cross(c.sub(a)).length() / 2; }
+      const zlo = profileBottom(out.x), zt = C.zTopAt(out.x);
+      if (zlo !== null) for (let z = zlo; z < zt; z += 0.02) out.section += 2 * hullHB(out.x, Math.min(zt - 1e-3, z + 0.01)) * 0.02;
+      const zm = zlo === null ? zt / 2 : (zlo + zt) / 2;
+      const o = shipGroup.localToWorld(new THREE.Vector3(out.x + 20, zm, 0)), d = shipGroup.localToWorld(new THREE.Vector3(out.x - 1, zm, 0)).sub(o).normalize();
+      const hits = new THREE.Raycaster(o, d).intersectObject(crush.cap, false);
+      if (hits.length) { const h = hits[0], n = h.face.normal.clone().transformDirection(crush.cap.matrixWorld); out.hit = { at: +h.distance.toFixed(3), facing: n.dot(d) < 0 }; }
+      // her topsides cut at the same place: how many of their materials hold the plane, of how many; a point 5 m ahead of
+      // the cut on her deck is on the plane's cut side, one 5 m aft on its kept side
+      const ms = new Set(); superGroup.traverse((q) => { for (const m of (Array.isArray(q.material) ? q.material : (q.material ? [q.material] : []))) ms.add(m); });
+      const held = [...ms].filter(m => m.clippingPlanes && m.clippingPlanes.indexOf(crushPlane) >= 0).length;
+      const at = (dx) => crushPlane.distanceToPoint(shipGroup.localToWorld(new THREE.Vector3(frontUniform.value + dx, zt, 0)));
+      out.tops = { held, of: ms.size, ahead: at(5) < 0, aft: at(-5) > 0, clipping: renderer.localClippingEnabled };
+      return out;
+    },
     // NH4, the scrubber: to a kept minute (the one at or before m), paused there; a part's own history kept with each
     // minute (keep(sim) gives it as plain data, scrub(sim, state) puts it back and decides nothing); the minutes kept;
     // and whether the page is scrubbing now (a part's 'reset' is then a scrub's)
@@ -21240,7 +21319,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   row.append(bCall, bRocket, bLamp);
   const ol = el('ol', 'help-lines'); ol.id = 'helpLines';
   const hint = el('p', 'hint help-hint');
-  hint.textContent = 'With no order of yours the bridge does as it did in 1912: the call ordered 25 minutes after the touch and sent at 47, the rockets from 66. '
+  hint.textContent = 'With no order of yours the bridge does as it did in 1912: the call ordered 25 minutes after the touch and sent at 47 (12:27 am by Halpern\'s reckoning of her clock, the default here; the inquiries\' clock makes it 12:15), the rockets from 66. '
     + 'The rockets and the ships\' lights are drawn for the eye; their times, places and bearings are the model\'s.';
   sec.append(head, pSet, ul, pRk, row, ol, hint);
   const watchSec = document.getElementById('watchSec');
@@ -24172,6 +24251,53 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     }
     return ok[T.length] ? T.length : far;
   }
+  // ------------------------------------------------------------------ plain words (Z2's cold play of the first ten minutes, 2026-11-24)
+  // What a newcomer says in plain words: "turn left", "slow down", "reverse engines", "launch the lifeboats", "help". The
+  // grammar is not widened for them: a line is still understood whole or not at all, and nothing here is ever ordered.
+  // Only where the grammar reads neither an order nor a question in the line is it matched, whole, against this table,
+  // and the bridge answers with the order that would do it, in the convention in force [authored]. "help" (and "what can
+  // I say?") lists what the bridge takes, each an order the grammar reads (tools/crew_tests.js holds them both ways).
+  const PL = (re, answer) => ({ re, answer });
+  const sideOfHand = (lr) => (lr === 'left' ? 'port' : 'starboard');
+  const HELP_RE = /^(?:help(?: me)?|commands|orders|options|instructions|what can i (?:say|do|order|type)|what (?:orders|commands)(?: (?:can i give|are there|do you take))?|how do i (?:play|give orders|steer))$/;
+  const quoted = (o, ctx) => '"' + phrase(o, ctx) + '"';
+  const HELP_ORDERS = [['helm', -40], ['helm', -10], ['helm', 0], ['telegraph', 'full astern'], ['telegraph', 'stop'], ['telegraph', 'slow ahead'], ['doors', 'bridge'],
+    ['boats:uncover', 'now'], ['boats:rule', 'first', 'both'], ['help:call', 'cqd'], ['help:rocket', 'socket'], ['report:look', 'forward']].map(([type, value, arg]) => ({ type, value, arg }));
+  function helpLine(ctx) {
+    const q = HELP_ORDERS.map(o => quoted(o, ctx));
+    return 'Orders the bridge takes, sir: the helm, ' + q.slice(0, 3).join(', ') + '; the engines, ' + q.slice(3, 6).join(', ') + '; ' + q[6] + '; the boats, ' + q[7] + ', ' + q[8]
+      + '; ' + q[9] + '; ' + q[10] + '; and an officer sent to look, ' + q[11] + '.';
+  }
+  const PLAIN = [
+    // her head to the left or the right: the quartermaster, as for "turn to port"
+    PL(/^(?:(?:please|now|quickly) )?(?:(?:turn|go|steer|head|bear|veer|swing|come|move)(?: the ship| her)? )?(?:(hard|sharp) )?(?:to )?(?:the )?(left|right)(?: (\d+)(?: degrees?)?)?(?: (?:now|quickly|please))?$/,
+      (m, ctx) => err(QM, 'To turn her head to ' + sideOfHand(m[2]) + ', sir, the helm order is ' + toHead(sideOfHand(m[2]), m[3] ? +m[3] : null, !!m[1], ctx) + '.')),
+    // round, or back the way she came
+    PL(/^(?:turn (?:her |the ship |it )?(?:around|round|back)|u turn|make a u turn|turn about|come about)$/,
+      (m, ctx) => err(QM, 'Round to port or to starboard, sir? To port, ' + toHead('port', null, true, ctx) + '; to starboard, ' + toHead('starboard', null, true, ctx) + '.')),
+    // slower
+    PL(/^(?:slow (?:her |it |us |the ship |the engines )?down|slow down the (?:ship|engines?)|slower|go slower|reduce (?:the )?speed|less speed|decrease (?:the )?speed|brake|brakes|hit the brakes)$/,
+      (m, ctx) => err(OT, quoted({ type: 'telegraph', value: 'slow ahead' }, ctx) + ', sir, or ' + quoted({ type: 'telegraph', value: 'stop' }, ctx) + '?')),
+    // faster
+    PL(/^(?:speed up|go faster|faster|more speed|increase (?:the )?speed|full throttle|accelerate)$/,
+      (m, ctx) => err(OT, quoted({ type: 'telegraph', value: 'full ahead' }, ctx) + ', sir?')),
+    // astern
+    PL(/^(?:reverse|full reverse|reverse (?:the )?engines?|reverse (?:full|now)|engines? (?:in|to) reverse|go back(?:wards?)?|back up|backwards?|go (?:in|into) reverse|put (?:her|the engines?|it) (?:in|into) reverse)$/,
+      (m, ctx) => err(OT, quoted({ type: 'telegraph', value: 'full astern' }, ctx) + ', sir?')),
+    // the boats
+    PL(/^(?:(?:launch|lower|deploy|ready|prepare|get|man|load|fill) (?:the )?(?:life ?boats?|boats)(?: (?:ready|now|out))?|abandon (?:the )?ship|(?:everyone )?(?:to )?(?:the )?life ?boats?|everyone to the boats)$/,
+      (m, ctx) => err(OOW, 'The boats\' orders, sir: ' + quoted({ type: 'boats:uncover', value: 'now' }, ctx) + ' first; then ' + quoted({ type: 'boats:rule', value: 'first', arg: 'both' }, ctx)
+        + ', and how full to lower them, ' + quoted({ type: 'boats:fill', value: 0.5 }, ctx) + '.')),
+    // a distress call
+    PL(/^(?:send (?:an? )?(?:sos|s o s|mayday|distress(?: (?:signal|call|message))?|cqd)|sos|s o s|mayday|radio for help|signal for help|send (?:a )?(?:signal|message) for help|call (?:the )?(?:coast ?guard|rescue))$/,
+      (m, ctx) => err(OOW, 'The call for assistance, sir? The order is ' + quoted({ type: 'help:call', value: 'cqd' }, ctx) + '; and ' + quoted({ type: 'help:rocket', value: 'socket' }, ctx) + ' for the rockets.')),
+    // what can be said
+    PL(HELP_RE, (m, ctx) => err(OOW, helpLine(ctx))),
+  ];
+  function plain(heard, ctx) {
+    for (const p of PLAIN) { const m = p.re.exec(heard); if (m) return p.answer(m, ctx); }
+    return null;
+  }
   function parse(text, ctx) {
     ctx = ctx || {};
     const W = words(text), heardWords = [], T = [];
@@ -24214,8 +24340,15 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
         return { ok: true, heard, orders };
       }
     }
-    if (qmark || qword) return { ok: false, heard, kind: 'question', who: OOW, why: 'I couldn\'t say, sir.' };
+    if (qmark || qword) {
+      // what can be said, asked as a question ("what can I say?"): the bridge lists it (plain words, above)
+      if (HELP_RE.test(heard)) return { ok: false, heard, kind: 'unclear', who: OOW, why: helpLine(ctx) };
+      return { ok: false, heard, kind: 'question', who: OOW, why: 'I couldn\'t say, sir.' };
+    }
     if (best && best.errors > 0) { const e = best.items.find(it => it.error); return { ok: false, heard, kind: 'unclear', who: e.who, why: e.error }; }
+    // plain words: neither an order nor a question here, the line is matched whole against the table above
+    const pl = T.length ? plain(heard, ctx) : null;
+    if (pl) return { ok: false, heard, kind: 'unclear', who: pl.who, why: pl.error };
     if (best || !T.length) return { ok: false, heard, kind: T.length ? 'unclear' : 'unknown', who: OOW, why: 'Sir?' };
     const p = reach(T, ctx);
     let q = p; while (q < T.length && !PUNCT[T[q].w]) q++;
@@ -24647,6 +24780,13 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   const KEYISH = /(?:^|[\s"'`(\[{<=:,;])(sk-[A-Za-z0-9_-]{16,}|[A-Za-z0-9_-]{32,})(?=[\s"'`)\]}>.,;:!?]|$)/;
   const KEY_NOTE = 'That looks like a key, not words for the bridge: it was not said, kept or sent. A key goes in its own field, under "The crew\'s minds".';
   function keyLike(text) { const m = KEYISH.exec(text); return !!m && (/^sk-/.test(m[1]) || (/[0-9]/.test(m[1]) && /[A-Za-z]/.test(m[1]))); }
+  // A question answered by step 1's own "I couldn't say, sir." while the crew's minds are not on: once in the page, a
+  // notice (nobody's line) says why, and what the bridge takes instead (Z2's cold play of the first ten minutes,
+  // 2026-11-24: a stranger with no key took the bare answer for a broken bridge). True of the public page and the app alike
+  const ASK_NOTE = 'The men answer questions only in the desktop app, with "The crew\'s minds" switched on (a key of your own, or a model on this PC). '
+    + 'Without them the bridge takes orders: try one of the three above, or say "help".';
+  let askNoted = false;
+  const mindsOn = () => { try { return !!(A.minds && typeof A.minds.on === 'function' && A.minds.on()); } catch (e) { return false; } };
   // a line given: read whole by the grammar, then each order through TitanicApp.order, each answered on the bridge
   function give(text) {
     text = String(text === undefined || text === null ? '' : text).trim();
@@ -24664,7 +24804,9 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
         try { taken = hearer(text, r) === true; } catch (e) { console.error('the order line\'s listener failed:', e); }
         if (taken) { refresh(); return r; }
       }
-      say(r.who, r.why, 'no'); A.toast(r.who + ': ' + r.why); return r;
+      say(r.who, r.why, 'no');
+      if (r.kind === 'question' && !askNoted && !mindsOn()) { askNoted = true; note(ASK_NOTE, 'notice'); A.toast(r.who + ': ' + r.why + ' ' + ASK_NOTE); return r; }
+      A.toast(r.who + ': ' + r.why); return r;
     }
     const answers = [];
     took = false;

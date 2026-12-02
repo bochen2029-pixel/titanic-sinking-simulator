@@ -177,7 +177,7 @@ It is a part of the page (`site/parts/`), in three.js, in the X-ray look's manne
 
 ## 7. Blender and Unreal
 
-- **Not as a drawing board.** Driving Blender by hand over MCP to carve 2,000 rooms would be slow, could not be rerun, and would yield triangles with no knowledge of which room is behind which door. The Unreal brainstorm of today found the same of an earlier Unreal project: the work was generators and scripted proofs, and MCP was for looking [R: `docs/BRAINSTORM_titanic_in_unreal_v1_2026-11-20.md`].
+- **Not as a drawing board.** Driving Blender by hand over MCP to carve 2,000 rooms would be slow, could not be rerun, and would yield triangles with no knowledge of which room is behind which door. The Unreal brainstorm of today found the same of One Weld: the work was generators and scripted proofs, and MCP was for looking [R: `docs/BRAINSTORM_titanic_in_unreal_v1_2026-11-20.md`].
 - **As generators, later, from the table.** The lane U0 already writes "the ship as numbers" for Blender and Unreal. The rooms table would join that export, and the same interior would appear there.
 - **Not needed for this.** A wireframe walk is well inside what the page does now. Unreal earns its place when the ask is photographs, not when it is walls and water levels.
 

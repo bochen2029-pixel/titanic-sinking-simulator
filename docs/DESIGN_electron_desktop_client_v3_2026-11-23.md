@@ -139,8 +139,8 @@ New in v3:
      one. A script writes each commit's added lines into a scratch folder, and the deny-list script scans it. The
      result is 0 hits, or Bo decides how the history is rewritten before it goes public.
   2. **A privacy pass,** in the tree and in the history. It looks for:
-     - user paths: a user folder's name can carry a private name;
-     - the names on the deny-list;
+     - user paths: the laptop's user folder carries the company's domain in its name;
+     - the company's and its clients' names (the deny-list's);
      - e-mail addresses;
      - session ids and the notes folder's paths.
 

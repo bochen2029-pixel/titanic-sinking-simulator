@@ -177,7 +177,7 @@ Each of these is a bet from how Windows is known to behave [B]. The first two ar
 
 - **Run from inside the zip.** Double-clicking `Titanic.exe` in Explorer's view of the zip unpacks the exe alone to a temporary folder, and it fails for want of its files. The folder must be extracted first.
 - **The warning.** A zip that came through a browser or a mail is marked as from the internet, and Explorer passes the mark to what it extracts. An unsigned exe so marked gets SmartScreen's "Windows protected your PC" on its first run; "More info", then "Run anyway", passes it. A zip copied by a stick or a share is not marked.
-- **A managed PC.** A company's policy may refuse an unsigned exe outright. Unknown here.
+- **A managed PC.** A company's policy may refuse an unsigned exe outright. Unknown for TJ's laptops.
 - **The picture.** The page needs WebGL. Without a graphics card the runtime falls back to software (`vk_swiftshader.dll` is in the folder for that), and she will be slow.
 - **The version of Windows.** Electron 45 needs Windows 10 or later.
 

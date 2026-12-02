@@ -105,7 +105,9 @@ const QUIET = `(() => { const real = window.speechSynthesis, U = window.SpeechSy
     const n2 = await b.ev('(window.__spoke || []).length');
     await type(ASK);
     await settle(50);
-    const s2 = await b.ev(`({ spoke: (window.__spoke || []).slice(${n2}), talk: TitanicApp.crew.lines().slice(-2).map(l => ({ who: l.who, words: l.words })), log: TitanicApp.voice.spoken().slice(-1) })`);
+    // (the talk's last two lines but the order line's notice, which the first question in the page brings and nobody says:
+    // it is never spoken; Z2's cold play, d8b7019)
+    const s2 = await b.ev(`({ spoke: (window.__spoke || []).slice(${n2}), talk: TitanicApp.crew.lines().filter(l => l.kind !== 'notice').slice(-2).map(l => ({ who: l.who, words: l.words })), log: TitanicApp.voice.spoken().slice(-1) })`);
     const talk2 = s2.talk.length === 2 && s2.talk[0].who === 'You' && s2.talk[1].who === OOW && s2.talk[1].words === ANSWER;
     if (!q.speech || v2.disabled) {
       row('2. the floor: this browser cannot speak, and the section says so; nothing is spoken', `speech ${q.speech}; the switch ${v2.disabled ? 'disabled' : 'ENABLED'}; "${on2.note}"`, 'disabled; This browser cannot speak.', v2.disabled && /cannot speak/.test(on2.note) && s2.spoke.length === 0 && talk2);

@@ -261,6 +261,13 @@
   const KEYISH = /(?:^|[\s"'`(\[{<=:,;])(sk-[A-Za-z0-9_-]{16,}|[A-Za-z0-9_-]{32,})(?=[\s"'`)\]}>.,;:!?]|$)/;
   const KEY_NOTE = 'That looks like a key, not words for the bridge: it was not said, kept or sent. A key goes in its own field, under "The crew\'s minds".';
   function keyLike(text) { const m = KEYISH.exec(text); return !!m && (/^sk-/.test(m[1]) || (/[0-9]/.test(m[1]) && /[A-Za-z]/.test(m[1]))); }
+  // A question answered by step 1's own "I couldn't say, sir." while the crew's minds are not on: once in the page, a
+  // notice (nobody's line) says why, and what the bridge takes instead (Z2's cold play of the first ten minutes,
+  // 2026-11-24: a stranger with no key took the bare answer for a broken bridge). True of the public page and the app alike
+  const ASK_NOTE = 'The men answer questions only in the desktop app, with "The crew\'s minds" switched on (a key of your own, or a model on this PC). '
+    + 'Without them the bridge takes orders: try one of the three above, or say "help".';
+  let askNoted = false;
+  const mindsOn = () => { try { return !!(A.minds && typeof A.minds.on === 'function' && A.minds.on()); } catch (e) { return false; } };
   // a line given: read whole by the grammar, then each order through TitanicApp.order, each answered on the bridge
   function give(text) {
     text = String(text === undefined || text === null ? '' : text).trim();
@@ -278,7 +285,9 @@
         try { taken = hearer(text, r) === true; } catch (e) { console.error('the order line\'s listener failed:', e); }
         if (taken) { refresh(); return r; }
       }
-      say(r.who, r.why, 'no'); A.toast(r.who + ': ' + r.why); return r;
+      say(r.who, r.why, 'no');
+      if (r.kind === 'question' && !askNoted && !mindsOn()) { askNoted = true; note(ASK_NOTE, 'notice'); A.toast(r.who + ': ' + r.why + ' ' + ASK_NOTE); return r; }
+      A.toast(r.who + ': ' + r.why); return r;
     }
     const answers = [];
     took = false;

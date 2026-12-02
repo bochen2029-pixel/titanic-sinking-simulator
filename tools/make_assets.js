@@ -61,13 +61,15 @@ console.log('wrote site/icons/icon.svg, favicon.svg');
     await page.screenshot({ path: path.join(iconDir, name), omitBackground: true });
     console.log('wrote site/icons/' + name);
   }
-  // social image: the 149-minute viewer capture with a title band, 1200 x 630
-  const shot = fs.readFileSync(path.join(root, 'docs', 'viewer-149min.png')).toString('base64');
+  // social image (the link preview), 1200 x 630: the stage of the guide's own picture of the 1912 damage at 2:09 am, the
+  // X-ray hull, without its readouts and its diagram (x 52 to 1008, 502 high from y 186 of the 1400 x 860), with a title
+  // band. Since release candidate 3 of 0.3.0 the tracked site/og.png is that crop and band composed without a browser
+  const shot = fs.readFileSync(path.join(root, 'docs', 'guide', 'img', 'preset-0209.jpg')).toString('base64');
   await page.setViewportSize({ width: 1200, height: 630 });
-  await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;background:#05090f url(data:image/png;base64,${shot}) center/cover no-repeat;position:relative;font-family:Georgia,serif">
+  await page.setContent(`<!doctype html><html><body style="margin:0;width:1200px;height:630px;background:#05090f url(data:image/jpeg;base64,${shot}) ${(-52 * 1200 / 956).toFixed(1)}px ${(-186 * 1200 / 956).toFixed(1)}px/${(1400 * 1200 / 956).toFixed(1)}px auto no-repeat;position:relative;font-family:Georgia,serif">
     <div style="position:absolute;left:0;right:0;bottom:0;padding:26px 40px 30px;background:linear-gradient(transparent, rgba(5,9,15,0.92) 40%);color:#dbe6ef">
       <div style="font:italic 600 44px/1 'Cormorant Garamond',Georgia,serif">Titanic Sinking Simulator</div>
-      <div style="font:400 20px/1.3 system-ui,sans-serif;color:#a8bbcb;margin-top:10px">A flooding model that computes the sinking instead of animating it. 4,408 hull columns, 64 spaces, 290 flow paths, calibrated to the 1912 timeline.</div>
+      <div style="font:400 20px/1.3 system-ui,sans-serif;color:#a8bbcb;margin-top:10px">A physics model of the sinking, calibrated against the record of 1912.<br>Take the bridge and meet the ice. Early access, free and open source.</div>
     </div></body></html>`);
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(root, 'site', 'og.png') });

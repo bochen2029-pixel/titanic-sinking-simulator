@@ -25,7 +25,7 @@ for ten seconds), the {{Run}} tab and a notice give the outcome in one sentence:
 | Clear of the ice | She passed it. The sentence says how far off her side it went. |
 | Clear, but dented | She touched it. Plating dented, no seam opened, no water. |
 | Holed | Seams opened along her side, compartment by compartment: the 1912 kind of damage. The sentence gives the area open and the compartments. |
-| Stem into the ice | She struck it head on. Her bow crushes and the compartments in it open to the sea. Wilding told the inquiry she would have come in with her bow crushed 80 to 100 feet. |
+| Stem into the ice | She struck it head on. Her bow crushes and the compartments in it open to the sea. Wilding told the inquiry she would have come in with her bow crushed 80 to 100 feet. The page closes the crush with a flat face. |
 
 Once she is past the ice the verdict is kept: after a miss, the line under the readouts still gives it while she
 circles past the berg again, and on a laptop's screen the card says "Close this card to take the wheel and the

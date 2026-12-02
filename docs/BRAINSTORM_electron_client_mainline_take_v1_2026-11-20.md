@@ -163,8 +163,8 @@ project: an `npm install` there changes or removes it, and the app's packaging s
 
 - **E2's bet** that fdlibm's other routines are Node's: handled per function, since a function that isn't stays native.
 - **A path escape** in the scheme handler (section 5): one check, with a test row that asks for `../`.
-- **A managed laptop** may refuse an unsigned exe [B]. The app is a personal project; check the policy before
-  putting it on one.
+- **TJ's managed laptops** may refuse an unsigned exe [B]. The app is a personal project; check the policy before
+  putting it on a TJ machine.
 - **The runtime drifting** under another project's `npm install` (section 4).
 - **Graphics:** the page in Electron on integrated graphics is unmeasured (v2 section 10).
 

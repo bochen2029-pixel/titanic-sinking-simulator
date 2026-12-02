@@ -456,6 +456,53 @@
     }
     return ok[T.length] ? T.length : far;
   }
+  // ------------------------------------------------------------------ plain words (Z2's cold play of the first ten minutes, 2026-11-24)
+  // What a newcomer says in plain words: "turn left", "slow down", "reverse engines", "launch the lifeboats", "help". The
+  // grammar is not widened for them: a line is still understood whole or not at all, and nothing here is ever ordered.
+  // Only where the grammar reads neither an order nor a question in the line is it matched, whole, against this table,
+  // and the bridge answers with the order that would do it, in the convention in force [authored]. "help" (and "what can
+  // I say?") lists what the bridge takes, each an order the grammar reads (tools/crew_tests.js holds them both ways).
+  const PL = (re, answer) => ({ re, answer });
+  const sideOfHand = (lr) => (lr === 'left' ? 'port' : 'starboard');
+  const HELP_RE = /^(?:help(?: me)?|commands|orders|options|instructions|what can i (?:say|do|order|type)|what (?:orders|commands)(?: (?:can i give|are there|do you take))?|how do i (?:play|give orders|steer))$/;
+  const quoted = (o, ctx) => '"' + phrase(o, ctx) + '"';
+  const HELP_ORDERS = [['helm', -40], ['helm', -10], ['helm', 0], ['telegraph', 'full astern'], ['telegraph', 'stop'], ['telegraph', 'slow ahead'], ['doors', 'bridge'],
+    ['boats:uncover', 'now'], ['boats:rule', 'first', 'both'], ['help:call', 'cqd'], ['help:rocket', 'socket'], ['report:look', 'forward']].map(([type, value, arg]) => ({ type, value, arg }));
+  function helpLine(ctx) {
+    const q = HELP_ORDERS.map(o => quoted(o, ctx));
+    return 'Orders the bridge takes, sir: the helm, ' + q.slice(0, 3).join(', ') + '; the engines, ' + q.slice(3, 6).join(', ') + '; ' + q[6] + '; the boats, ' + q[7] + ', ' + q[8]
+      + '; ' + q[9] + '; ' + q[10] + '; and an officer sent to look, ' + q[11] + '.';
+  }
+  const PLAIN = [
+    // her head to the left or the right: the quartermaster, as for "turn to port"
+    PL(/^(?:(?:please|now|quickly) )?(?:(?:turn|go|steer|head|bear|veer|swing|come|move)(?: the ship| her)? )?(?:(hard|sharp) )?(?:to )?(?:the )?(left|right)(?: (\d+)(?: degrees?)?)?(?: (?:now|quickly|please))?$/,
+      (m, ctx) => err(QM, 'To turn her head to ' + sideOfHand(m[2]) + ', sir, the helm order is ' + toHead(sideOfHand(m[2]), m[3] ? +m[3] : null, !!m[1], ctx) + '.')),
+    // round, or back the way she came
+    PL(/^(?:turn (?:her |the ship |it )?(?:around|round|back)|u turn|make a u turn|turn about|come about)$/,
+      (m, ctx) => err(QM, 'Round to port or to starboard, sir? To port, ' + toHead('port', null, true, ctx) + '; to starboard, ' + toHead('starboard', null, true, ctx) + '.')),
+    // slower
+    PL(/^(?:slow (?:her |it |us |the ship |the engines )?down|slow down the (?:ship|engines?)|slower|go slower|reduce (?:the )?speed|less speed|decrease (?:the )?speed|brake|brakes|hit the brakes)$/,
+      (m, ctx) => err(OT, quoted({ type: 'telegraph', value: 'slow ahead' }, ctx) + ', sir, or ' + quoted({ type: 'telegraph', value: 'stop' }, ctx) + '?')),
+    // faster
+    PL(/^(?:speed up|go faster|faster|more speed|increase (?:the )?speed|full throttle|accelerate)$/,
+      (m, ctx) => err(OT, quoted({ type: 'telegraph', value: 'full ahead' }, ctx) + ', sir?')),
+    // astern
+    PL(/^(?:reverse|full reverse|reverse (?:the )?engines?|reverse (?:full|now)|engines? (?:in|to) reverse|go back(?:wards?)?|back up|backwards?|go (?:in|into) reverse|put (?:her|the engines?|it) (?:in|into) reverse)$/,
+      (m, ctx) => err(OT, quoted({ type: 'telegraph', value: 'full astern' }, ctx) + ', sir?')),
+    // the boats
+    PL(/^(?:(?:launch|lower|deploy|ready|prepare|get|man|load|fill) (?:the )?(?:life ?boats?|boats)(?: (?:ready|now|out))?|abandon (?:the )?ship|(?:everyone )?(?:to )?(?:the )?life ?boats?|everyone to the boats)$/,
+      (m, ctx) => err(OOW, 'The boats\' orders, sir: ' + quoted({ type: 'boats:uncover', value: 'now' }, ctx) + ' first; then ' + quoted({ type: 'boats:rule', value: 'first', arg: 'both' }, ctx)
+        + ', and how full to lower them, ' + quoted({ type: 'boats:fill', value: 0.5 }, ctx) + '.')),
+    // a distress call
+    PL(/^(?:send (?:an? )?(?:sos|s o s|mayday|distress(?: (?:signal|call|message))?|cqd)|sos|s o s|mayday|radio for help|signal for help|send (?:a )?(?:signal|message) for help|call (?:the )?(?:coast ?guard|rescue))$/,
+      (m, ctx) => err(OOW, 'The call for assistance, sir? The order is ' + quoted({ type: 'help:call', value: 'cqd' }, ctx) + '; and ' + quoted({ type: 'help:rocket', value: 'socket' }, ctx) + ' for the rockets.')),
+    // what can be said
+    PL(HELP_RE, (m, ctx) => err(OOW, helpLine(ctx))),
+  ];
+  function plain(heard, ctx) {
+    for (const p of PLAIN) { const m = p.re.exec(heard); if (m) return p.answer(m, ctx); }
+    return null;
+  }
   function parse(text, ctx) {
     ctx = ctx || {};
     const W = words(text), heardWords = [], T = [];
@@ -498,8 +545,15 @@
         return { ok: true, heard, orders };
       }
     }
-    if (qmark || qword) return { ok: false, heard, kind: 'question', who: OOW, why: 'I couldn\'t say, sir.' };
+    if (qmark || qword) {
+      // what can be said, asked as a question ("what can I say?"): the bridge lists it (plain words, above)
+      if (HELP_RE.test(heard)) return { ok: false, heard, kind: 'unclear', who: OOW, why: helpLine(ctx) };
+      return { ok: false, heard, kind: 'question', who: OOW, why: 'I couldn\'t say, sir.' };
+    }
     if (best && best.errors > 0) { const e = best.items.find(it => it.error); return { ok: false, heard, kind: 'unclear', who: e.who, why: e.error }; }
+    // plain words: neither an order nor a question here, the line is matched whole against the table above
+    const pl = T.length ? plain(heard, ctx) : null;
+    if (pl) return { ok: false, heard, kind: 'unclear', who: pl.who, why: pl.error };
     if (best || !T.length) return { ok: false, heard, kind: T.length ? 'unclear' : 'unknown', who: OOW, why: 'Sir?' };
     const p = reach(T, ctx);
     let q = p; while (q < T.length && !PUNCT[T[q].w]) q++;
