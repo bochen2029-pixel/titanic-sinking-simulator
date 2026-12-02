@@ -287,7 +287,9 @@ async function testApp(exe) {
     && s.page.root[0] === 0 && s.page.root[1] === 0 && near(s.page.root[2], s.page.inner[0]) && near(s.page.root[3], s.page.inner[1]);
   const W = F && F.window;
   check('the page fills the app\'s window at the window\'s own size: its viewport is the window\'s content, and the page\'s root spans it',
-    !!W && fills(W) && !!F.asked && near(W.bounds.width, F.asked[0], 2) && near(W.bounds.height, F.asked[1], 2),
+    // the window's bounds come back in whole pixels of the screen: on a display scaled to 225 % a size asked for comes back
+    // up to 3 units out (1538 x 824 for 1536 x 821), so 4 are allowed; that the page fills the window is held exactly
+    !!W && fills(W) && !!F.asked && near(W.bounds.width, F.asked[0], 4) && near(W.bounds.height, F.asked[1], 4),
     W && W.page ? `the window ${wxh([W.bounds.width, W.bounds.height])} (asked ${wxh(F.asked)}, the work area ${wxh(F.workArea)}); its content ${wxh(W.content)}; the page ${wxh(W.page.inner)}, its root ${W.page.root ? wxh(W.page.root.slice(2)) : 'not found'}` : (F && F.error ? F.error : 'no measure'));
   if (full) {
     const S = F && F.screen, U = F && F.full, B = F && F.back;

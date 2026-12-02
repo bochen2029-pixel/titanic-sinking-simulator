@@ -200,7 +200,9 @@
     const t = performance.now(); if (!force && t - lastUi < 200) return; lastUi = t;
     const c = P.count, w = sim.night;
     stat.away.textContent = c.boatsAway + ' of ' + NB; stat.in.textContent = fmtInt(c.inBoatsAway); stat.empty.textContent = fmtInt(c.emptyAway);
-    stat.aboard.textContent = fmtInt(c.aboard); stat.water.textContent = fmtInt(c.water);
+    // still aboard: those on her decks and those sitting in boats not yet lowered (the reader's own count.aboard leaves the
+    // second out, so the figures summed short of her people by them: 120 at 1:05 am on the 1912 orders)
+    stat.aboard.textContent = fmtInt(c.aboard + c.inBoats - c.inBoatsAway); stat.water.textContent = fmtInt(c.water);
     // the count in segments, which a desktop keeps whole: there the line breaks only between them (50_boats.css)
     const segs = [c.boatsAway + ' of ' + NB + ' away', '· ' + fmtInt(c.inBoatsAway) + ' in them', '· ' + fmtInt(c.emptyAway) + ' places empty'];
     if (c.water) segs.push('· ' + fmtInt(c.water) + ' in the water');

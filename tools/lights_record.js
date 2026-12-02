@@ -11,5 +11,5 @@ const WITNESS = 2 * 60 + 18;            // min after midnight: about 2:18 am
 const HALF = 10;                         // min either way: the match's founder band about the record
 const CLOCK0 = 23 * 60 + 40;             // the collision, 11:40 pm, in min after the previous midnight
 const read = (t) => { const clock = CLOCK0 + t / 60 - 24 * 60; return { clock, ok: clock >= WITNESS - HALF && clock <= WITNESS + HALF }; };
-const hm = (m) => Math.floor(m / 60) + ':' + String(Math.round(m % 60)).padStart(2, '0') + ' am';
+const hm = (m0) => { const m = Math.round(m0); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' am'; };   // whole minutes first, then the hour
 module.exports = { WITNESS, HALF, CLOCK0, read, window: [WITNESS - HALF, WITNESS + HALF], said: 'between ' + hm(WITNESS - HALF) + ' and ' + hm(WITNESS + HALF) + ' (witnesses about 2:18; the founder band\'s 10 min either way: tools/lights_record.js)' };

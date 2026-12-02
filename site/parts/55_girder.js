@@ -11,7 +11,7 @@
 //   - [appearance]: the bar's length (6 GN m), its marks' look, the band's width and the three colours; every figure is
 //     the model's.
 //   - It reads TitanicApp.state.sim each drawn frame, at most four times a second, and only when the model has moved (the
-//     computation over her 4,408 columns is not free: what it costs is measured here and shown by
+//     computation over her 4,852 columns is not free: what it costs is measured here and shown by
 //     tools/girder_site_test.js). It feeds nothing back, and keeps nothing in the sim. Nothing breaks in this step.
 //   - The onset (stage B2, core/readers/onset.js): the first step at which the gauge's moment and shear somewhere along
 //     her reach what her hull could bear there (core/readers/section.js). A line under the gauge appears then, "She would

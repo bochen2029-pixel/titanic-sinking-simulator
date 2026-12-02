@@ -131,7 +131,8 @@ const repo = once(() => {
 
 // ------------------------------------------------------------------ formatting, as the page does it (site/app.js)
 const hm = (sec) => { const m = Math.round(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`; };
-const clockAt = (min) => { let m = 23 * 60 + 40 + min; m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60); const mm = Math.round(m % 60); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; };
+// whole minutes first, then the hour: 19.6 minutes after 11:40 is 12:00 am (it printed 11:60 pm)
+const clockAt = (min) => { let m = Math.round(23 * 60 + 40 + min); m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60); const mm = m % 60; const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; };
 const outcome = (r) => (!r ? '–' : r.foundered ? `Founders in ${hm(r.founderMin * 60)}` : `Floats, ${Math.abs(r.trim).toFixed(1)}° by the ${r.trim >= 0 ? 'head' : 'stern'}`);
 const int = (n) => Math.round(n).toLocaleString('en-US');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

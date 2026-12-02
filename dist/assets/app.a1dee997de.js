@@ -18354,7 +18354,8 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     ];
     for (const r of vrows) { const tr = document.createElement('tr'); for (const c of r) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); } vb.appendChild(tr); }
   }
-  function clockAt(min) { const c = SC.PRESETS.titanic.clock; let m = c.h * 60 + c.m + min; m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60); const mm = Math.round(m % 60); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; }
+  function clockAt(min) { const c = SC.PRESETS.titanic.clock; let m = Math.round(c.h * 60 + c.m + min); m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60); const mm = m % 60;   // whole minutes first, then the hour (it could print 11:60 pm)
+    const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; }
 
   // ===================================================================== frame loop
   const tmpM = new THREE.Matrix4(), invM = new THREE.Matrix4();
@@ -21886,7 +21887,9 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     const t = performance.now(); if (!force && t - lastUi < 200) return; lastUi = t;
     const c = P.count, w = sim.night;
     stat.away.textContent = c.boatsAway + ' of ' + NB; stat.in.textContent = fmtInt(c.inBoatsAway); stat.empty.textContent = fmtInt(c.emptyAway);
-    stat.aboard.textContent = fmtInt(c.aboard); stat.water.textContent = fmtInt(c.water);
+    // still aboard: those on her decks and those sitting in boats not yet lowered (the reader's own count.aboard leaves the
+    // second out, so the figures summed short of her people by them: 120 at 1:05 am on the 1912 orders)
+    stat.aboard.textContent = fmtInt(c.aboard + c.inBoats - c.inBoatsAway); stat.water.textContent = fmtInt(c.water);
     // the count in segments, which a desktop keeps whole: there the line breaks only between them (50_boats.css)
     const segs = [c.boatsAway + ' of ' + NB + ' away', '· ' + fmtInt(c.inBoatsAway) + ' in them', '· ' + fmtInt(c.emptyAway) + ' places empty'];
     if (c.water) segs.push('· ' + fmtInt(c.water) + ' in the water');
@@ -21955,7 +21958,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
 //   - [appearance]: the bar's length (6 GN m), its marks' look, the band's width and the three colours; every figure is
 //     the model's.
 //   - It reads TitanicApp.state.sim each drawn frame, at most four times a second, and only when the model has moved (the
-//     computation over her 4,408 columns is not free: what it costs is measured here and shown by
+//     computation over her 4,852 columns is not free: what it costs is measured here and shown by
 //     tools/girder_site_test.js). It feeds nothing back, and keeps nothing in the sim. Nothing breaks in this step.
 //   - The onset (stage B2, core/readers/onset.js): the first step at which the gauge's moment and shear somewhere along
 //     her reach what her hull could bear there (core/readers/section.js). A line under the gauge appears then, "She would

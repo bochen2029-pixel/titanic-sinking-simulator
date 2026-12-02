@@ -3078,7 +3078,8 @@
     ];
     for (const r of vrows) { const tr = document.createElement('tr'); for (const c of r) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); } vb.appendChild(tr); }
   }
-  function clockAt(min) { const c = SC.PRESETS.titanic.clock; let m = c.h * 60 + c.m + min; m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60); const mm = Math.round(m % 60); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; }
+  function clockAt(min) { const c = SC.PRESETS.titanic.clock; let m = Math.round(c.h * 60 + c.m + min); m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60); const mm = m % 60;   // whole minutes first, then the hour (it could print 11:60 pm)
+    const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; }
 
   // ===================================================================== frame loop
   const tmpM = new THREE.Matrix4(), invM = new THREE.Matrix4();

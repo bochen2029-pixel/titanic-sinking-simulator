@@ -115,7 +115,7 @@ const oneLine = (h) => h.cells.length === 5 && h.cells.every(c => c.kl <= 1.2 &&
       said(five), 'each one line, none past its box or the edge', oneLine(five) && five.inflow >= 10000);
     await waitPage('TitanicApp.state.sim.foundered', 300000, 'the foundering');
     await settle(600);
-    const end = await b.ev(`(() => { const A = TitanicApp, s = A.state.sim, r = TitanicPeople.readouts(s); A.boats.sync(); return { k: s.night.k, fp: TitanicNight.fingerprint(s), r: { boatsAway: r.boatsAway, inBoatsAway: r.inBoatsAway, emptyAway: r.emptyAway, aboard: r.aboard, water: r.water }, stats: A.boats.stats(), chip: A.boats.chip(), states: r.list.map(x => x.id + ':' + x.state + ':' + x.n).join(' ') }; })()`);
+    const end = await b.ev(`(() => { const A = TitanicApp, s = A.state.sim, r = TitanicPeople.readouts(s); A.boats.sync(); return { k: s.night.k, fp: TitanicNight.fingerprint(s), r: { boatsAway: r.boatsAway, inBoatsAway: r.inBoatsAway, inBoats: r.inBoats, emptyAway: r.emptyAway, aboard: r.aboard, water: r.water }, stats: A.boats.stats(), chip: A.boats.chip(), states: r.list.map(x => x.id + ':' + x.state + ':' + x.n).join(' ') }; })()`);
     // the end card and the boats' count at the right of the stage, under the view buttons: the card stands below the count,
     // whatever lines it has (the people in the water once she has gone make it two), and nothing there meets anything else
     await settle(400);                                       // the card is placed again on the layout's next passes
@@ -124,7 +124,7 @@ const oneLine = (h) => h.cells.length === 5 && h.cells.every(c => c.kl <= 1.2 &&
     row('at the foundering (1400 x 860) the boats\' count and the end card do not overlap; the count is clear of the readouts and the view buttons',
       'count ' + JSON.stringify(fin.chip) + ' (' + fin.chipLines + ' lines); card ' + JSON.stringify(fin.card) + '; readouts ' + JSON.stringify(fin.readout) + '; view buttons ' + JSON.stringify(fin.views),
       'the card below the count; no two of them meet', !!fin.chip && !!fin.card && !meets(fin.chip, fin.card) && !meets(fin.chip, fin.readout) && !meets(fin.chip, fin.views) && !meets(fin.card, fin.views) && fin.card[1] >= fin.chip[3]);
-    const words = { away: end.r.boatsAway + ' of 20', in: fmt(end.r.inBoatsAway), empty: fmt(end.r.emptyAway), aboard: fmt(end.r.aboard), water: fmt(end.r.water) };
+    const words = { away: end.r.boatsAway + ' of 20', in: fmt(end.r.inBoatsAway), empty: fmt(end.r.emptyAway), aboard: fmt(end.r.aboard + end.r.inBoats - end.r.inBoatsAway), water: fmt(end.r.water) };   // still aboard: on her decks, and in boats not yet lowered
     const shown = Object.keys(words).every(k => end.stats[k] === words[k]) && end.chip.indexOf(end.r.boatsAway + ' of 20 away · ' + fmt(end.r.inBoatsAway) + ' in them · ' + fmt(end.r.emptyAway) + ' places empty') >= 0;
     // the same watch by the model alone inside the page (the watch and its reader, no viewer, no frames), to the same step
     const alone = await b.ev(`(() => { const N = TitanicNight, s = N.create(TitanicCore.buildShip(), N.spec(1912), { auto: true, handover: 'flag' }); while (s.night.k < ${end.k}) N.step(s); const r = TitanicPeople.readouts(s); return { r: { boatsAway: r.boatsAway, inBoatsAway: r.inBoatsAway, emptyAway: r.emptyAway, aboard: r.aboard, water: r.water }, states: r.list.map(x => x.id + ':' + x.state + ':' + x.n).join(' ') }; })()`);
