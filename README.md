@@ -10,8 +10,9 @@ and the Evidence tab sets the 1912 night beside them, row by row. The model chec
 the watch's own log and the ship then does only what she can (no one turns her tighter than she turns), and a man
 played by a language model knows only what has reached him. Today five men can answer the captain (Murdoch, Moody,
 Boxhall, Hichens, and Andrews while he is on the bridge), in the desktop app with a key of your own; Bell, the chief
-engineer, cannot be spoken to yet. Where a man can be as the water rises is not built yet, and everyone else aboard is
-counted, not followed.
+engineer, cannot be spoken to yet. Where a man can be as the water rises is not built yet. Everyone else aboard is
+counted by the boats' model, and, as an experiment new in 0.4.0, followed one by one: 2,201 invented people who act
+only on what reaches them ([the people aboard](#the-people-aboard-an-experiment)).
 
 **Early access, a work in progress.** The core loop is playable: stand the watch, meet the ice, follow her to her
 end, then go back and try another way. Expect rough edges, and expect things to change.
@@ -117,6 +118,54 @@ the desktop app can speak the officers' lines in seven of Deepgram's voices; the
 against Deepgram's service with a real key (every voice answered), but hearing them played in the app on a real key
 has not yet been tried.
 
+## The people aboard (an experiment)
+
+New in 0.4.0, and unfinished. Press **People** in the view bar and her 2,201 people show as points of light through
+her hull, each on their own deck in their own compartment: dim asleep, pale awake, straw uneasy, amber concerned, red
+sure of danger. No key is needed and no language model is involved.
+
+- **Each person acts only on what reaches them:** water where they stand, the slope under their feet, the engines'
+  beat changing, a shock, what someone near them says, an order from the bridge. News passes from mouth to mouth and
+  is less sure at each remove. Nothing is scripted and nothing in the people reads a clock: punch other holes, or
+  none, and another night follows. On a quiet night nobody stirs; put the engines full astern and the stern wakes,
+  finds nothing wrong and goes back to bed.
+- **Their bridge decides on what has reached it.** It sends for the designer, whose judgement is the flooding model
+  itself, run on the compartments he has been told of and nothing else. On two damages that leave her afloat, where a
+  bridge that only counted compartments sent about a thousand people to the boats, his word keeps them aboard.
+- **The crew keep it from the passengers** until they hold the bridge's order, and a passenger who asks is told it is
+  nothing. People who wake and find nothing wrong go below again, and many turn in again.
+- **On the 1912 night** (three seeds of the people's dice, the same ship): the boats are uncovered about 20 minutes
+  after the collision, the passengers called at about 37 and the boats ordered at about 42, where the record has 20
+  to 25, 35 to 50 and 45 to 50. The first six boats leave with 127 to 143 people in their 365 places (156 did), 655 to
+  690 people leave in boats (671 did), and eighteen boats are lowered, as eighteen were. Two things were fitted to
+  the record to get there: how long the designer's inspection takes, and how readily people step forward to a boat,
+  boat by boat. The rest are mechanisms the record gives, and one guess (how long a slope must last before it is
+  felt). What persuades people to board is the slope of the deck, between about 2.7 and 3.9 degrees.
+
+What it is not:
+
+- **The people are invented.** Their numbers by class, sex and age, their parties and their berths are guesses; no
+  named person is among them.
+- **There is no class geography yet:** no barred ways, no gates. The passengers are roused within about five minutes
+  of one another, where the record has it over a quarter of an hour and by class.
+- **The first boat leaves about ten minutes late** (72 to 76 minutes after the collision, against 60 to 65), and every
+  sleeper is woken once in the first ten minutes, where the record supports a majority at most.
+- **Two models of the boats are on one screen.** The boats line over the stage is the older model, which counts
+  places and is fitted to the launch record; the people have boats of their own. They can differ by some minutes.
+- **Nothing the people do feeds back into the ship** in the page. Headless, their bridge can be given the wheel and
+  the engines (`tools/crowd_conn.js`); in the page it cannot.
+- **Every figure is from a few seeds** of one invented population.
+
+Two findings about the model came out of it. A night's outcome hangs on three or four decisions, nearly all of them
+the bridge's: each passenger's own choices move almost nobody else. And on this model's 1912 ice she is lost only if
+the first helm order comes within a window about two seconds wide, 19.5 to 21.5 seconds after the lookout's call:
+sooner and she clears it or is holed where she can bear it, later and her stem takes it and she floats. Give the
+lookout dice of his own and the night of 1912 is about one night in sixteen. Those are this model's answers on one
+berg of one shape, not verdicts on the night.
+
+The engine is `crowd/crowd.js`; its notes are `docs/DESIGN_minds_at_scale_v1` to the latest, and what the record
+gives for who was awake and on deck is `docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md`.
+
 ## What is modelled, and what is not
 
 The model works, a quarter of a second at a time:
@@ -172,9 +221,10 @@ What it does not do, or does only roughly:
   same. The mend is to be the first change to the model after this release.
 - **Her stern's last minutes.** After the break the page's stern is under within 44 seconds, nearly level. Witnesses
   described the stern rising on end; in the model it never does.
-- **People are counted, not drawn.** The boats move places and minutes, and name nobody. They are fitted to the launch
+- **The boats' model counts people and names nobody.** The boats move places and minutes. They are fitted to the launch
   record as a whole: 11 of the 18 boats go within ten minutes of it, and the other seven go early, boat No. 4 by 47
-  minutes and No. 2 by 39 (`node tools/people_tests.js`).
+  minutes and No. 2 by 39 (`node tools/people_tests.js`). The people drawn by the People button are another model, an
+  experiment beside it ([above](#the-people-aboard-an-experiment)).
 - **Every outcome is an estimate.** Several inputs are informed guesses with a physical meaning (the strength of her
   plating, the berg's mass, the force at which a bow crushes, how her engineers worked the pumps, how readily people
   came forward to the boats), and the code labels each one a bet.
@@ -398,6 +448,8 @@ core/night.js         the seeded night and the watch: the lookout, the orders, t
 core/systems.js       her plant: coal, fires, steam, engines, turbine, steering, dynamos, pumps, doors
 core/readers/         readers of the night, none feeding back: the boats, the reports, the wireless and the other
                       ships, the hull girder, her strength and the break's onset, her fall, her rooms, her circuits
+crowd/                the people aboard (an experiment): crowd.js, 2,201 people on any night, reading a recording of what
+                      they can perceive and never the model; designer.js, the designer's sums and the set fitted to 1912
 site/                 the page: app.js, its parts (site/parts/), the styles, the drawn ship (topsides.js, visuals.js)
 app/                  the desktop app (Electron): its shell, the crew's minds and voices, the key store
 data/                 sourced tables: her rooms from the deck plans (data/rooms/), her vents

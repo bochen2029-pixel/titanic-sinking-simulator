@@ -1,5 +1,83 @@
 # Changelog
 
+## 0.4.0 (early access), in preparation
+
+Not yet released; the date goes here when it is. What someone meets that 0.3.0 did not have:
+
+- **The people aboard, as an experiment.** Her 2,201 people, one by one: invented, each acting only on what reaches
+  them, with no script and no clock. The **People** button shows them as points of light through her hull, each on
+  their own deck, coloured by how sure they are of danger. Their bridge sends for the designer, whose judgement is
+  the flooding model run on what he has been told; the crew keep it from the passengers until ordered; people who
+  wake and find nothing wrong go back to bed. On the 1912 night the boats are uncovered, the passengers called and
+  the boats ordered at about the record's times, the first boats leave part-empty, and about as many people leave in
+  boats as did. It needs no key. What is invented and what is still wrong is said on the page (the Evidence tab) and
+  in the README.
+- **Join 25's changes, first published here:** her crushed bow is closed after a stem strike; plain words on the order
+  line ("turn left", "slow down") are answered with the order that would do it; User Guide 1.15.
+- **Four faults of 0.3.0 mended:** the clock could print "11:60 pm"; "Still aboard" left out the people sitting in
+  boats not yet lowered; a stale count in a comment; the app's self-test failed one row on a display scaled to 225 %.
+
+The entries below are the record of how it was built, newest first.
+
+### The release's own steps (the branch release/0.4.0), 2026-12-01
+
+Worked on the home PC, in a worktree of its own (`docs/RELEASE_0.4.0_steps.md` holds the steps and their state).
+
+- **One tree of three.** The public repository (the three text commits after 0.3.0), the working tree (join 25) and
+  the crowd lane were joined by one rule: join 25's words, the public's figures (4,852 columns; 485 water paths on
+  the 1912 damage, as 286 and the 199 that hold until the sea breaks them). Eleven files, none of the model.
+- **The four faults.** `clockAt` (in `tools/build_guide.js` and `site/app.js`) rounds whole minutes before it takes
+  the hour, and `tools/lights_record.js`'s clock with it. `site/parts/50_boats.js` shows as still aboard those on her
+  decks and those in boats at her davits; the boats reader's own count is unchanged, so no table moves. The window's
+  bounds in `tools/app_test.js` may be 4 units from the size asked, where a scaled display gives back 3; that the page
+  fills the window is still held exactly, and the row holds on the display that failed it.
+- **The Evidence tab** says, under what the model leaves out, that the people are an experiment, that their bridge and
+  boats are their own and not the boats line over the stage, and that nothing they do feeds back into the ship.
+- **Packaging on this machine.** The release worktree has the app's eight runtime packages as pinned and no
+  development packages; the Electron runtime of 0.3.0 is used again. `node tools/app_test.js`: all 38 rows.
+
+### The people aboard (the crowd lane), 2026-12-01
+
+One day's work in a lane of its own (`docs/HANDOFF_the_people_aboard.md`; the notes `docs/DESIGN_minds_at_scale_v1`
+to `v16`; the experiments e125 to e142). The engine is `crowd/crowd.js`, a library outside `core/` that reads a
+recording of what people can perceive and never the model, so it cannot move a watch's fingerprint. Nothing under
+`core/` changes. In the order it was built:
+
+- **The scaffold, the claims, the boats** (v1 to v4). 2,201 synthetic people on a walking graph of her 250 deck slabs.
+  A person holds claims (water in a compartment, the bridge's orders), each with how sure and at how many removes;
+  claims pass between people in the same place. Every act has a rate and a keyed clock, so a night is its seed. The
+  boats reader's own mechanics take the people who come forward. A leak test holds that nothing changes before
+  someone could perceive a difference.
+- **What a decision is worth** (v3 to v5, v10). One decision of the bridge moves 125 to 332 people's fate in the boats;
+  a passenger's own, a median of none. The night's Jacobian (every pivotal decision turned once, against each
+  person's "left in a boat") has three or four directions that matter, on each of three nights.
+- **The seats** (v5 to v8). The bridge is a seat that a mind can sit in, asked only when what it knows changes (5 to 23
+  times a night). The master comes to the bridge on an order he was not told of. The designer's word is the flooding
+  core run on what the bridge had been told: where a bridge that counted compartments sent 1,005 and 864 people off a
+  ship that floats, his word holds the boats.
+- **Words without a model** (v8). A grammar writes a dozen candidate lines for a typed act; a guard refuses any line
+  surer or nearer the source than the claim held; a picker chooses. No key.
+- **The ship answers the bridge** (v9). A watch can be recorded as the people live it, and the bridge's seat can have
+  the wheel and the engines: its orders go to the ship through the watch's own log. A bridge that gives the 1912
+  orders itself has the model's own 1912 watch to the bit (0ae90224 at step 37,792).
+- **The window of the first order** (v10, v11). On the model's 1912 ice she is lost only if the first helm order comes
+  19.5 to 21.5 s after the lookout's call. With the lookout's sighting a chance that rises as the ice nears, she is
+  lost on about 6 nights in 100; a quicker officer or better eyes change which of the other outcomes she gets.
+- **The people in the page** (v12, v14). `site/parts/90_people.js`, the button "People". The engine runs beside the
+  model in the page, one tick on every fifth second of her time; the designer's sums are worked a little every frame.
+  The people in the page are the people headless, to the fingerprint, and going back to a kept minute gives that
+  minute's people.
+- **The record's times** (v13, v15, v16). With the designer aboard, the call waiting for his word and the boats ordered
+  once there are boats to go to, the bridge's night keeps the record's times on every seed. The law for stepping
+  forward to a boat was fitted to the record boat by boat (`tools/calibrate_crowd.js`): her slope persuades between
+  about 2.7 and 3.9 degrees, where the boats reader's own fit has it. Who is awake and who is on deck was mended by
+  mechanism and no searched number, from a research note of the record
+  (`docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md`): nobody is woken by her list; a slope must
+  last to be felt; the crew keep it from the passengers; the passengers are called once boats are cleared.
+- **In the gate:** the rows `crowd` (43 rows) and `people_site` (9 rows).
+- **Known wrong, and said:** the population is invented; there is no class geography; the first boat is about ten
+  minutes late; every sleeper is woken once in the first ten minutes; two models of the boats share the page.
+
 ## 0.3.0 (early access), 2026-11-24
 
 Everything since 0.2.0, the website build of 8 October 2026, released together as early access: playable in its core

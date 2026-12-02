@@ -52,7 +52,21 @@ This is an independent project. It is not affiliated with any other Titanic proj
   - Wormstedt, Fitch and Behe, with Halpern and Layton, "Titanic: The Lifeboat Launching Sequence Re-Examined" (*The
     Titanic Commutator* No. 155, 2001; revised online to 2023): the launch times;
   - Wormstedt and Fitch, "Titanic Lifeboat Occupancy Totals" (2011): who was in the boats;
-  - both for the boats' fit (`tools/calibrate_people.js`).
+  - both for the boats' fit (`tools/calibrate_people.js`), and, boat by boat, for the fit of how readily the people
+    aboard step forward to one (`tools/calibrate_crowd.js`).
+- **Who was awake, and who was on deck** (for the people aboard, the experiment behind the People button). The research
+  note `docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md` gives every number with its witness, its
+  question or page, and how firm it is. Read for it at titanicinquiry.org:
+  - the British Report: "The Boats", the third class, the numbers saved;
+  - the British testimony of Jewell, Scarrott, Hichens, Lucas, Poingdestre, Hendrickson, Joughin, Rule, Hart, Mackay,
+    Wheat, Symons, Lightoller, Robinson, Boxhall, Pitman and Crawford;
+  - the Senate's Report and the testimony of Peuchen, Hichens, Lowe, Buley, Clench, Collins, Crowe, Hardy, Hemming,
+    Hogg, Jones, Wheelton, Bright, Crawford, Cunningham, Etches, Ray, Woolner, Mrs Bishop, Gracie, Stengel, Abelseth,
+    Buckley, Chambers, Harder and Mrs Crosby.
+  - What we built from them: that nobody is woken by her list; that those who woke and found nothing wrong went back
+    to bed; that the crew kept it from the passengers until ordered; when the boats were uncovered, the passengers
+    roused and the boats ordered; that the first boats left part-empty. The record gives words and a few times here,
+    not counts: no source says how many were asleep, or how many stood on the boat deck at any hour.
 - **The first-class passengers' staterooms: the Cave list.**
   - It is the White Star Line's printed first-class passenger list for her sailing of 10 April 1912: a "Third Proof",
     with cabin numbers set against the names, found on the body of saloon steward Herbert Cave.
@@ -96,7 +110,11 @@ This is an independent project. It is not affiliated with any other Titanic proj
 - **Mark Chirnside:** her displacement from the builder's records ("How Much Did Titanic Weigh?"), her screws' blade
   area, and the stress her hull was designed to.
 - **Archibald Gracie**, *The Truth about the Titanic* (1913): the forward staircase's last minutes, and no suction as
-  she went. **Lawrence Beesley**'s account of 1912: the stern's last minutes, through quotations of it.
+  she went. **Lawrence Beesley**'s account of 1912: the stern's last minutes, through quotations of it; and, read in
+  the book itself (*The Loss of the SS Titanic*, chapter 3), the first half hour in the second class: no sense of
+  shock, the card players who took up their game again, "only a slight slope" at about midnight, and the call for
+  lifebelts.
+- **Charles Lightoller**, *Titanic and Other Ships* (1935): his own first half hour, and the steam blowing off.
 - **Californian's distance:**
   - the 1992 reappraisal by the Marine Accident Investigation Branch. Its two inspectors differed: the first held that
     she was within sight of Titanic, and the Deputy Chief Inspector put her 17 to 20 miles off, most likely about 18.
