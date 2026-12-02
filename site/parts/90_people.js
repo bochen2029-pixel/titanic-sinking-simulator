@@ -2,13 +2,14 @@
 // her hull, one a person, each on their own deck in their own compartment, coloured by how sure they are of danger.
 // A part of the viewer (site/app.js, "parts"). It runs the crowd lane's engine (crowd/crowd.js, window.TitanicCrowd)
 // beside the model: every five seconds of her time it writes one row of what her people can perceive (the recorder's
-// write()), and the people take one tick on it. It reads the model's state and feeds nothing back: the people's bridge
+// write()), and the people take one tick on it. Their bridge's night is the fitted one (crowd/designer.js: the designer
+// aboard, his sums worked a little every frame). It reads the model's state and feeds nothing back: the people's bridge
 // has no wheel here, and a watch has the same fingerprint with this part as without (tools/people_site_test.js).
 // What is the engine's: who is in which deck slab, awake or asleep, how alarmed, aboard or gone. What is [appearance]:
 // where in the slab a point stands (a hash of the person and the slab), its colour and size, the glide between places.
 (function () {
   'use strict';
-  const A = window.TitanicApp, X = window.TitanicCrowd, C = window.TitanicCore, PB = window.TitanicPeople, T3 = window.THREE;
+  const A = window.TitanicApp, X = window.TitanicCrowd, C = window.TitanicCore, PB = window.TitanicPeople, T3 = window.THREE, D = window.TitanicDesigner;
   if (!A || !X || !C || !T3 || !A.state || !A.shipGroup || typeof A.on !== 'function') return;
   const S = A.state, DT = X.DT, SEED = 1912, ROOM = 6 * 3600, KN = (window.TitanicMotion && window.TitanicMotion.KN) || 1852 / 3600;
   // [appearance] the colours: asleep, awake and calm, uneasy, concerned, sure of danger
@@ -25,24 +26,49 @@
     const n0 = from ? from.n0 : (onWatch ? Math.abs(sim.mo.nP) || 1 : 1);
     const watch = onWatch ? { over: (s) => window.TitanicNight.over(s), cues: X.watchCues(n0, KN) } : undefined;
     const rec = X.recorder(sim, null, ROOM, G, PB ? PB.STATION : null, watch);
-    const pop = from ? from.pop : X.population(G, SEED, {}), st = X.create(G, rec.W, pop, PB ? { boats: PB } : {});
-    P = { sim, ship, G, rec, pop, st, n0, ended: false, late: false };
+    // the bridge's night as the record has it (crowd/designer.js: the designer aboard, FIT1912), where the page has the boats
+    const fit = !!(D && PB), opts = fit ? { boats: PB, designer: D.designer, P: Object.assign({}, D.FIT1912) } : (PB ? { boats: PB } : {});
+    const pop = from ? from.pop : X.population(G, SEED, {}), st = X.create(G, rec.W, pop, opts);
+    P = { sim, ship, G, rec, pop, st, n0, ended: false, late: false, waiting: false, fit };
     if (from) {                                     // a night gone back to: the rows already lived, and the people brought up to now on them
       const k0 = Math.min(Math.floor(sim.t / DT + 1e-9) + 1, from.rec.k);
-      rec.adopt(from.rec.W, k0); while (st.k < k0) X.step(st);
+      rec.adopt(from.rec.W, k0); while (st.k < k0) { while (gate()) while (D.pump(20000)) { /* his sums, at once: a night gone back to has them already, as a rule */ } X.step(st); }
     } else if (sim.t > 1e-9) P.late = true;         // a run met part way: the people begin as she is now, not as she was
     catchUp(sim);
     place(true);
   }
-  // a row and a tick for every five seconds of her time the model has reached
-  function catchUp(sim) {
-    if (!P || P.ended || sim !== P.sim) return;
-    const end = () => { P.ended = true; const W = P.rec.W; if (W.founderK >= 0) while (P.st.k <= W.founderK + 1) X.step(P.st); };
-    while (sim.t >= P.rec.k * DT - 1e-9) { if (!P.rec.write()) { end(); return; } X.step(P.st); }
-    // her end is met between two rows (the model then stands still): the recorder marks it on the next row, as it does headless
-    if (sim.foundered || (sim.night && window.TitanicNight.over(sim))) { P.rec.write(); end(); }
+  // The designer's sums take about eight seconds the first time: too long for a frame. So they are worked a little every
+  // frame (D.pump), begun as soon as he is told what is flooded, and the people wait at the tick that needs them: the rows
+  // go on being written, and the people catch up when the sums are done. The night is the same however long they took.
+  // gate(): true when the people's next tick would ask for a word whose sums are not done
+  function gate() {
+    if (!P || !P.fit) return false;
+    const st = P.st, B = st.bridge, t = st.k * DT;
+    if (B.dz !== 2 || !B.dKey || (B.verdict && B.verdict.key === B.dKey)) return false;
+    const zs = B.dKey.split(',').filter(Boolean).map(Number); let first = Infinity; for (const z of zs) if (B.known[z] >= 0 && B.known[z] < first) first = B.known[z];
+    const obs = { minutes: (Math.max(t, B.dDue) - first) / 60, damage: B.verdict ? B.verdict.damage : undefined };
+    if (t < B.dDue) { D.want(zs, obs); return false; }                         // not due yet: begin them, and go on
+    if (!D.need(zs, obs).length) return false;
+    D.want(zs, obs); return true;
   }
-
+  // the people take the ticks they may: up to the last row written, or one past her end; max at a time
+  function advance(max) {
+    if (!P) return;
+    const st = P.st, W = P.rec.W; let n = 0;
+    while (n < max && st.k <= (W.founderK >= 0 ? W.founderK + 1 : P.rec.k - 1)) { if (gate()) { P.waiting = true; return; } X.step(st); n++; }
+    P.waiting = false;
+  }
+  const lag = () => (P ? (P.rec.W.founderK >= 0 ? P.rec.W.founderK + 2 : P.rec.k) - P.st.k : 0);
+  // a row for every five seconds of her time the model has reached, and the people after them
+  function catchUp(sim) {
+    if (!P || sim !== P.sim) return;
+    if (!P.ended) {
+      while (sim.t >= P.rec.k * DT - 1e-9) if (!P.rec.write()) { P.ended = true; break; }
+      // her end is met between two rows (the model then stands still): the recorder marks it on the next row, as it does headless
+      if (!P.ended && (sim.foundered || (sim.night && window.TitanicNight.over(sim)))) { P.rec.write(); P.ended = true; }
+    }
+    advance(240);
+  }
   // ---------------------------------------------------------------- where a point stands [appearance]
   function spot(i, a, out, j) {
     const G = P.G, zn = P.ship.zones[G.zone[a]], f = G.fl[a], u = X.u01(SEED, i, 40, a), v = X.u01(SEED, i, 41, a);
@@ -81,6 +107,7 @@
   A.on('step', (sim) => catchUp(sim));
   A.on('event', (name) => { if (name === 'scrub' && P && S.sim) { if (!pts && A.renderer) build(); make(S.sim, P); placedK = -1; } });
   A.on('frame', (t, dt) => {
+    if (P && P.sim === S.sim) { if (D && D.pending()) D.pump(S.speed > 60 ? 1000 : 250); if (lag() > 0) advance(240); }   // his sums, a little a frame; the people after them
     if (!pts) return;
     const want = shown && !!P && P.sim === S.sim; if (pts.visible !== want) pts.visible = want;
     if (!want) return;
@@ -102,7 +129,7 @@
   // for the suites and the console
   A.crowd = {
     show, get shown() { return shown; },
-    state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
+    state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, fitted: P.fit, lag: lag(), waiting: P.waiting, bridge: { hands: P.st.bridge.hands, call: P.st.bridge.call, abandon: P.st.bridge.abandon }, uncover: P.st.boats ? P.st.boats.uncoverT : -1, sums: D ? [D.done(), D.pending()] : null, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
     at: (i) => (P && pos ? { node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
   };
   if (S.sim) { if (A.renderer) build(); make(S.sim, null); }

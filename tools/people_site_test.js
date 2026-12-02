@@ -4,6 +4,7 @@
 // On the 1912 watch on its recorded orders, with the points shown (people=1 in the address):
 //   - part way through the night every point that is lit is a person still aboard, and stands inside her hull, in its own
 //     compartment, on its own deck;
+//   - the people's bridge keeps the fitted night (crowd/designer.js: the designer aboard, his sums worked between frames);
 //   - at her end the people in the page are the people of the same watch run headless (tools/crowd_scenarios.js), to the
 //     fingerprint, and the watch's own fingerprint is the model's: the part reads and feeds nothing back;
 //   - gone back to a kept minute, the people are those of that minute; played on, they end as before.
@@ -20,7 +21,7 @@ function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok)
 
 (async () => {
   // the same watch headless: its people at every tick asked for
-  const ref = S.watch('night1912'), pop = X.population(ref.G, 1912, {}), rst = X.create(ref.G, ref.W, pop, { boats: S.PB });
+  const ref = S.watch('night1912'), pop = X.population(ref.G, 1912, {}), rst = X.create(ref.G, ref.W, pop, S.fitted({ boats: S.PB }));   // the fitted night, as the page's (crowd/designer.js)
   const fpAt = (k) => { while (rst.k < k) X.step(rst); return X.fingerprint(rst); };
   const kEnd = ref.W.founderK + 2;
 
@@ -30,6 +31,8 @@ function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok)
     await b.vrun('window.__held', { maxMs: ms || 400000, held: false, what });
   };
   const waitPage = (cond, ms, what) => b.vrun(cond, { maxMs: ms, held: false, what });
+  // the designer's sums are worked a little every frame, and the people wait for them: read the people once they have caught up
+  const settle = () => waitPage('(() => { const s = TitanicApp.crowd.state(); return !!s && s.lag <= 0 && !s.waiting; })()', 600000, 'the people caught up with the model');
   const STATE = '(() => { const s = TitanicApp.crowd.state(); return s ? Object.assign({ simT: TitanicApp.state.sim.t, wk: TitanicApp.state.sim.night.k, wfp: TitanicNight.fingerprint(TitanicApp.state.sim) }, s) : null; })()';
   try {
     // ---- 1. the 1912 watch on its recorded orders, the points shown
@@ -38,7 +41,7 @@ function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok)
     await waitPage('TitanicApp.state.night.mode === "auto" && TitanicApp.state.sim.night.k < 20', 10000, 'the 1912 orders');
     await b.ev('TitanicApp.crowd.show(true); TitanicApp.state.speed = 900');
     await holdWhen('sim.night.tTouch >= 0 && sim.t >= sim.night.tTouch + 2400', '40 minutes after the touch');
-    await b.vframes(4, { render: true });
+    await settle(); await b.vframes(4, { render: true });
     const mid = await b.ev(STATE);
     const inside = await b.ev(`(() => { const A = TitanicApp, C = TitanicCore, sim = A.state.sim, s = A.crowd.state(); let lit = 0, bad = 0, moving = 0; const decks = {};
       for (let i = 0; i < 2201; i++) { const p = A.crowd.at(i); if (p.status !== 0) continue; lit++; const zn = sim.ship.zones[p.zone]; decks[p.floor] = (decks[p.floor] || 0) + 1;
@@ -49,18 +52,19 @@ function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok)
     row('  ... and they are the people of the same watch run headless, at that tick', `${mid.fingerprint} at tick ${mid.k} (${mid.counts.asleep} asleep, ${mid.counts.up} on the boat deck, ${mid.counts.boats} in boats)`, fpAt(mid.k), mid.fingerprint === fpAt(mid.k));
     await b.shot(path.join(__dirname, '..', 'out', 'gate', 'people_site', 'far_40min.png'));
     await holdWhen('TitanicApp.gone(sim)', 'the watch\'s end (the break\'s onset)');
-    await b.vframes(2);
-    const end = await b.ev(STATE);
+    await settle(); await b.vframes(2);
+    const end = await b.ev(STATE), mins = (t) => ((t - ref.tHole) / 60).toFixed(1); fpAt(kEnd);   // the headless night to its end, for the times below
+    row('the bridge\'s night in the page is the fitted one: the boats uncovered and ordered at the times the same night gives headless', `uncovered ${mins(end.uncover)} min after the touch, to the boats ${mins(end.bridge.abandon)}; fitted ${end.fitted}; his sums done ${end.sums[0]}`, `${mins(rst.boats.uncoverT)}, ${mins(rst.bridge.abandon)} (the record: 20, 45)`, end.fitted && end.uncover === rst.boats.uncoverT && end.bridge.abandon === rst.bridge.abandon && Math.abs((end.uncover - ref.tHole) / 60 - 20) < 3);
     row('at her end the people in the page are the people headless, to the fingerprint', `${end.fingerprint} at tick ${end.k}; ${end.counts.boats} left in boats`, `${fpAt(kEnd)} at tick ${kEnd}; ${X.counts(rst).boats}`, end.fingerprint === fpAt(kEnd) && end.k === kEnd && end.counts.boats === X.counts(rst).boats);
     row('  ... and the watch\'s own fingerprint is the model\'s: the part feeds nothing back', `${end.wfp} at step ${end.wk}`, `${N.fingerprint(ref.sim)} at step ${ref.sim.night.k}`, end.wfp === N.fingerprint(ref.sim) && end.wk === ref.sim.night.k);
     // ---- 2. gone back to a kept minute
-    await b.ev('TitanicApp.scrub(60)'); await b.vframes(3);
+    await b.ev('TitanicApp.scrub(60)'); await b.vframes(3); await settle();
     const back = await b.ev(STATE), kBack = Math.floor(back.simT / X.DT + 1e-9) + 1;
-    const again = X.create(ref.G, ref.W, pop, { boats: S.PB }); while (again.k < kBack) X.step(again);
+    const again = X.create(ref.G, ref.W, pop, S.fitted({ boats: S.PB })); while (again.k < kBack) X.step(again);
     row('gone back to minute 60, the people are those of that minute', `${back.fingerprint} at tick ${back.k} (her time ${back.simT} s)`, `${X.fingerprint(again)} at tick ${kBack}`, back.k === kBack && back.fingerprint === X.fingerprint(again));
     await b.ev('TitanicApp.state.speed = 900');
     await holdWhen('TitanicApp.gone(sim)', 'the watch\'s end again');
-    await b.vframes(2);
+    await settle(); await b.vframes(2);
     const end2 = await b.ev(STATE);
     row('  ... and played on from there they end as before', `${end2.fingerprint} at tick ${end2.k}`, `${end.fingerprint} at tick ${end.k}`, end2.fingerprint === end.fingerprint && end2.k === end.k && end2.wfp === end.wfp);
     // ---- 3. not shown until asked for

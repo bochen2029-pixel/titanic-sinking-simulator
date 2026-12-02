@@ -32,44 +32,8 @@ function world(name, opts) {
   return { name, title: SCEN[name].title, ship, G, W, sim, holes, PB, ms: Date.now() - t0, tHole: T0 + (opts.shift || 0) };
 }
 
-// ---- the designer's sums (crowd/crowd.js, opts.designer): the model itself, run on what he has been told and nothing
-// else. Each compartment he knows to be open to the sea is given one hole, low on one side, in an undamaged ship, and the
-// core is stepped until she founders or four hours pass; how far she has settled (the sea's height against her boat deck's
-// edge, the mean of the boats' stations) is kept minute by minute. He does not know how badly she is holed, so he does
-// the sum for three sizes of hole and takes the size by which she would have settled, so long after the first word of
-// water, as far as she has (between two sizes, in proportion). Her slope was tried first and misleads: early on it
-// measures how lopsided the flooding is, not how much (results: e136b). Whether she floats is
-// the firm part of his answer; his minutes are as good as that one reading. Kept by set of compartments and size.
-const AREAS = [0.3, 1, 3], sums = new Map();
-function sumsFor(zones, area) {
-  const key = zones.join(',') + '@' + area; if (sums.has(key)) return sums.get(key);
-  const ship = C.buildShip(), sim = C.createSim(ship, {}, { openings: [], coalListDeg: 2.0 }); Sys.attach(sim, {});
-  for (const k of zones) { try { C.addOpening(sim, Object.assign(SC.zoneHole(k, area, 3.0, 'starboard'), { tOpen: 0 })); } catch (e) { /* a compartment the presets cannot hole */ } }
-  const ST = PB.STATION, mean = () => { const F = C.frameOf(sim); let s = 0; for (const p of ST) s += C.worldZ(F, p.x, p.y, p.z); return s / ST.length; };
-  const h0 = mean(), sink = [0], wetAt = new Array(16).fill(Infinity); let next = 60;
-  while (sim.t < 4 * 3600 && !sim.foundered) {
-    C.step(sim); Sys.step(sim);
-    if (sim.t >= next) { sink.push(h0 - mean()); for (let z = 0; z < 16; z++) if (wetAt[z] === Infinity) { let vz = 0; for (let n = z * 4; n < z * 4 + 4; n++) vz += C.spaceWater(sim, n); if (vz > 10) wetAt[z] = sim.t / 60; } next += 60; }
-  }
-  const v = { floats: !sim.foundered, minutes: sim.foundered ? sim.t / 60 : null, sink, wetAt };
-  sums.set(key, v); return v;
-}
-// obs: { sink: how far she has settled, m; minutes: since the bridge first knew of water; damage: the compartments his
-// last word took as holed }. Water reported where his last sums already had it by now is her flooding on as he said it
-// would, and changes only how fast; water where his sums had none is damage he did not know of.
-function designer(zones, obs) {
-  let damage = zones.slice();
-  if (obs && obs.damage) { const said = sumsFor(obs.damage, AREAS[1]).wetAt; damage = obs.damage.slice(); for (const z of zones) if (!damage.includes(z) && !(said[z] <= obs.minutes + 10)) damage.push(z); damage.sort((p, q) => p - q); }
-  const runs = AREAS.map(ar => sumsFor(damage, ar)); let j = 1, w = 0;
-  if (obs && obs.minutes >= 1 && obs.sink !== undefined) {
-    const tl = runs.map(r => r.sink[Math.min(Math.round(obs.minutes), r.sink.length - 1)]);
-    if (obs.sink <= tl[0]) j = 0; else if (obs.sink >= tl[2]) j = 2; else { j = obs.sink < tl[1] ? 0 : 1; w = (obs.sink - tl[j]) / Math.max(1e-9, tl[j + 1] - tl[j]); }
-  }
-  const lo = runs[j], hi = runs[Math.min(j + 1, 2)], near = w < 0.5 ? lo : hi, area = AREAS[j] * Math.pow(AREAS[Math.min(j + 1, 2)] / AREAS[j], w);
-  if (near.floats) return { floats: true, minutes: null, area, damage };
-  const ml = lo.floats ? hi.minutes : lo.minutes, mh = hi.floats ? lo.minutes : hi.minutes;
-  return { floats: false, minutes: Math.max(5, Math.exp((1 - w) * Math.log(ml) + w * Math.log(mh)) - (obs ? obs.minutes : 0)), area, damage };   // what is left of her, from now
-}
+// ---- the designer's sums and the fitted set: crowd/designer.js (shared with the page)
+const D = require(path.join(root, 'crowd/designer.js')), designer = D.designer;
 
 // ---- nights recorded from a watch (core/night.js: the model under way, with her engines, her wheel and the ice), so that
 // the people have more to go on than water. 'quiet' and the three after it have no ice within reach and no damage.
@@ -117,13 +81,7 @@ function watch(name, opts) {
 // the watch recorded as the people live it, the bridge's seat having the wheel and the engines: pass conn(w) to X.create
 function live(name, opts) { return open(name, opts); }
 const conn = (w, more) => Object.assign({ live: w.rec, conn: true, port: w.port }, more || {});
-// The bridge's night as the record has it (docs/DESIGN_minds_at_scale_v13_2026-12-01.md): the designer aboard, two rules of
-// cause and one fitted number. The rules (crowd/crowd.js, off by default): the call to the passengers waits for the
-// designer's word (callOnWord); the order to the boats waits for boats to go to (boatsFirst: any number from 3 to 14 gives
-// the same night, since the fourteen lifeboats are worked side by side). The number: his tour of inspection (reckon), set
-// so that on the 1912 watch the boats are uncovered 20 min after the touch, the record's time (core/readers/people.js).
-// waitDesigner only has to outlast it. When the boats are ordered and when the last is away then follow, unfitted.
-// It lives here and not in the engine: the people's code names no night.
-const FIT1912 = { callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000 };
+// the bridge's night as the record has it (crowd/designer.js, FIT1912; v13): the designer aboard, and the fitted set
+const FIT1912 = D.FIT1912;
 const fitted = (more) => Object.assign({ designer, P: Object.assign({}, FIT1912) }, more || {});
 module.exports = { SCEN, T0, world, hole, C, SC, X, PB, WATCH, watch, live, conn, FIT1912, fitted, designer };

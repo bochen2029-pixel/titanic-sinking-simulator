@@ -13738,6 +13738,90 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
 });
 
 /*
+ * The designer's sums (crowd/crowd.js, opts.designer; docs/DESIGN_minds_at_scale_v7, v8 and v14): the model itself, run on
+ * what he has been told and nothing else. Each compartment he knows to be open to the sea is given one hole, low on one
+ * side, in an undamaged ship, and the core is stepped until she founders or four hours pass; how far she has settled (the
+ * sea's height against her boat deck's edge, the mean of the boats' stations) is kept minute by minute. He does not know
+ * how badly she is holed, so he does the sum for three sizes of hole and takes the size by which she would have settled,
+ * so long after the first word of water, as far as she has (between two sizes, in proportion). Her slope was tried first
+ * and misleads: early on it measures how lopsided the flooding is, not how much (results: e136b). Whether she floats is
+ * the firm part of his answer; his minutes are as good as that one reading. Kept by set of compartments and size.
+ *
+ * A sum is a job that can be worked a few steps at a time, so that a page can do them between its frames (about eight
+ * seconds of sums for one word, too long for one frame) and a tool can do them at once:
+ *   designer(zones, obs)   his word, { floats, minutes, area, damage }. Whatever sums it needs and has not are done at once
+ *   need(zones, obs)       the sums that word would need and that are not done: [] when designer() would not wait
+ *   want(zones, obs)       start them
+ *   pump(n)                work the sums begun, n steps of the model in all; returns how many are still to finish
+ * The same word comes out whichever way the sums were worked.
+ *
+ * FIT1912: the bridge's night as the record has it (docs/DESIGN_minds_at_scale_v13_2026-12-01.md), for crowd.js's opts.P,
+ * with the designer aboard. Two rules of cause (crowd/crowd.js, off by default): the call to the passengers waits for his
+ * word (callOnWord); the order to the boats waits for boats to go to (boatsFirst: any number from 3 to 14 gives the same
+ * night, since the fourteen lifeboats are worked side by side). One fitted number: his tour of inspection (reckon), set so
+ * that on the 1912 watch the boats are uncovered 20 min after the touch, the record's time (core/readers/people.js).
+ * waitDesigner only has to outlast it. It lives here and not in the engine: the people's code names no night.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../core/core.js'), require('../core/scenarios.js'), require('../core/systems.js'), require('../core/readers/people.js'));
+  else root.TitanicDesigner = factory(root.TitanicCore, root.TitanicScenarios, root.TitanicSystems, root.TitanicPeople);
+})(typeof self !== 'undefined' ? self : this, function (C, SC, Sys, PB) {
+  'use strict';
+  const AREAS = [0.3, 1, 3], sums = new Map(), jobs = new Map();
+  const keyOf = (zones, area) => zones.join(',') + '@' + area;
+  function start(zones, area) {
+    const ship = C.buildShip(), sim = C.createSim(ship, {}, { openings: [], coalListDeg: 2.0 }); Sys.attach(sim, {});
+    for (const k of zones) { try { C.addOpening(sim, Object.assign(SC.zoneHole(k, area, 3.0, 'starboard'), { tOpen: 0 })); } catch (e) { /* a compartment the presets cannot hole */ } }
+    const ST = PB.STATION, mean = () => { const F = C.frameOf(sim); let s = 0; for (const p of ST) s += C.worldZ(F, p.x, p.y, p.z); return s / ST.length; };
+    return { key: keyOf(zones, area), sim, mean, h0: mean(), sink: [0], wetAt: new Array(16).fill(Infinity), next: 60 };
+  }
+  // n steps of the model at most; the steps taken. The sum is done, and kept, when she founders or four hours pass
+  function work(job, n) {
+    const sim = job.sim; let did = 0;
+    while (did < n && sim.t < 4 * 3600 && !sim.foundered) {
+      C.step(sim); Sys.step(sim); did++;
+      if (sim.t >= job.next) { job.sink.push(job.h0 - job.mean()); for (let z = 0; z < 16; z++) if (job.wetAt[z] === Infinity) { let vz = 0; for (let m = z * 4; m < z * 4 + 4; m++) vz += C.spaceWater(sim, m); if (vz > 10) job.wetAt[z] = sim.t / 60; } job.next += 60; }
+    }
+    if (!(sim.t < 4 * 3600 && !sim.foundered)) { sums.set(job.key, { floats: !sim.foundered, minutes: sim.foundered ? sim.t / 60 : null, sink: job.sink, wetAt: job.wetAt }); jobs.delete(job.key); }
+    return did;
+  }
+  const begin = (zones, area) => { const key = keyOf(zones, area); if (!sums.has(key) && !jobs.has(key)) jobs.set(key, start(zones, area)); return key; };
+  function sumsFor(zones, area) { const key = begin(zones, area); if (!sums.has(key)) work(jobs.get(key), Infinity); return sums.get(key); }
+  // the compartments he takes as holed. Water reported where his last sums already had it by now is her flooding on as he
+  // said it would, and changes only how fast; water where his sums had none is damage he did not know of
+  function damageOf(zones, obs, said) {
+    if (!(obs && obs.damage)) return zones.slice();
+    const damage = obs.damage.slice(); for (const z of zones) if (!damage.includes(z) && !(said[z] <= obs.minutes + 10)) damage.push(z); damage.sort((p, q) => p - q);
+    return damage;
+  }
+  // obs: { sink: how far she has settled, m; minutes: since the bridge first knew of water; damage: the compartments his
+  // last word took as holed }
+  function designer(zones, obs) {
+    const damage = damageOf(zones, obs, obs && obs.damage ? sumsFor(obs.damage, AREAS[1]).wetAt : null);
+    const runs = AREAS.map(ar => sumsFor(damage, ar)); let j = 1, w = 0;
+    if (obs && obs.minutes >= 1 && obs.sink !== undefined) {
+      const tl = runs.map(r => r.sink[Math.min(Math.round(obs.minutes), r.sink.length - 1)]);
+      if (obs.sink <= tl[0]) j = 0; else if (obs.sink >= tl[2]) j = 2; else { j = obs.sink < tl[1] ? 0 : 1; w = (obs.sink - tl[j]) / Math.max(1e-9, tl[j + 1] - tl[j]); }
+    }
+    const lo = runs[j], hi = runs[Math.min(j + 1, 2)], near = w < 0.5 ? lo : hi, area = AREAS[j] * C.pow(AREAS[Math.min(j + 1, 2)] / AREAS[j], w);
+    if (near.floats) return { floats: true, minutes: null, area, damage };
+    const ml = lo.floats ? hi.minutes : lo.minutes, mh = hi.floats ? lo.minutes : hi.minutes;
+    return { floats: false, minutes: Math.max(5, C.exp((1 - w) * C.log(ml) + w * C.log(mh)) - (obs ? obs.minutes : 0)), area, damage };   // what is left of her, from now
+  }
+  // the sums that word needs: his last sums first (they say which compartments are new damage), then the three sizes
+  function wanted(zones, obs) {
+    if (obs && obs.damage) { const k = keyOf(obs.damage, AREAS[1]); if (!sums.has(k)) return [[obs.damage, AREAS[1]]]; }
+    const damage = damageOf(zones, obs, obs && obs.damage ? sums.get(keyOf(obs.damage, AREAS[1])).wetAt : null);
+    return AREAS.filter(ar => !sums.has(keyOf(damage, ar))).map(ar => [damage, ar]);
+  }
+  const need = (zones, obs) => wanted(zones, obs).map(([z, ar]) => keyOf(z, ar));
+  const want = (zones, obs) => wanted(zones, obs).map(([z, ar]) => begin(z, ar));
+  function pump(n) { for (const job of Array.from(jobs.values())) { if (n <= 0) break; n -= work(job, n); } return jobs.size; }
+  const FIT1912 = { callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000 };
+  return { AREAS, designer, sumsFor, need, want, pump, pending: () => jobs.size, done: () => sums.size, FIT1912 };
+});
+
+/*
  * Her topsides as the viewer draws them: the Boat deck and its houses, A and B decks, the wells, the forecastle and the
  * poop, the funnels, the masts and their rigging, the davits and the dome covers. Plain numbers in the ship's frame
  * with their sources, and pure builders that turn them into typed arrays (no three.js), so that
@@ -28762,13 +28846,14 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
 // her hull, one a person, each on their own deck in their own compartment, coloured by how sure they are of danger.
 // A part of the viewer (site/app.js, "parts"). It runs the crowd lane's engine (crowd/crowd.js, window.TitanicCrowd)
 // beside the model: every five seconds of her time it writes one row of what her people can perceive (the recorder's
-// write()), and the people take one tick on it. It reads the model's state and feeds nothing back: the people's bridge
+// write()), and the people take one tick on it. Their bridge's night is the fitted one (crowd/designer.js: the designer
+// aboard, his sums worked a little every frame). It reads the model's state and feeds nothing back: the people's bridge
 // has no wheel here, and a watch has the same fingerprint with this part as without (tools/people_site_test.js).
 // What is the engine's: who is in which deck slab, awake or asleep, how alarmed, aboard or gone. What is [appearance]:
 // where in the slab a point stands (a hash of the person and the slab), its colour and size, the glide between places.
 (function () {
   'use strict';
-  const A = window.TitanicApp, X = window.TitanicCrowd, C = window.TitanicCore, PB = window.TitanicPeople, T3 = window.THREE;
+  const A = window.TitanicApp, X = window.TitanicCrowd, C = window.TitanicCore, PB = window.TitanicPeople, T3 = window.THREE, D = window.TitanicDesigner;
   if (!A || !X || !C || !T3 || !A.state || !A.shipGroup || typeof A.on !== 'function') return;
   const S = A.state, DT = X.DT, SEED = 1912, ROOM = 6 * 3600, KN = (window.TitanicMotion && window.TitanicMotion.KN) || 1852 / 3600;
   // [appearance] the colours: asleep, awake and calm, uneasy, concerned, sure of danger
@@ -28785,24 +28870,49 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     const n0 = from ? from.n0 : (onWatch ? Math.abs(sim.mo.nP) || 1 : 1);
     const watch = onWatch ? { over: (s) => window.TitanicNight.over(s), cues: X.watchCues(n0, KN) } : undefined;
     const rec = X.recorder(sim, null, ROOM, G, PB ? PB.STATION : null, watch);
-    const pop = from ? from.pop : X.population(G, SEED, {}), st = X.create(G, rec.W, pop, PB ? { boats: PB } : {});
-    P = { sim, ship, G, rec, pop, st, n0, ended: false, late: false };
+    // the bridge's night as the record has it (crowd/designer.js: the designer aboard, FIT1912), where the page has the boats
+    const fit = !!(D && PB), opts = fit ? { boats: PB, designer: D.designer, P: Object.assign({}, D.FIT1912) } : (PB ? { boats: PB } : {});
+    const pop = from ? from.pop : X.population(G, SEED, {}), st = X.create(G, rec.W, pop, opts);
+    P = { sim, ship, G, rec, pop, st, n0, ended: false, late: false, waiting: false, fit };
     if (from) {                                     // a night gone back to: the rows already lived, and the people brought up to now on them
       const k0 = Math.min(Math.floor(sim.t / DT + 1e-9) + 1, from.rec.k);
-      rec.adopt(from.rec.W, k0); while (st.k < k0) X.step(st);
+      rec.adopt(from.rec.W, k0); while (st.k < k0) { while (gate()) while (D.pump(20000)) { /* his sums, at once: a night gone back to has them already, as a rule */ } X.step(st); }
     } else if (sim.t > 1e-9) P.late = true;         // a run met part way: the people begin as she is now, not as she was
     catchUp(sim);
     place(true);
   }
-  // a row and a tick for every five seconds of her time the model has reached
-  function catchUp(sim) {
-    if (!P || P.ended || sim !== P.sim) return;
-    const end = () => { P.ended = true; const W = P.rec.W; if (W.founderK >= 0) while (P.st.k <= W.founderK + 1) X.step(P.st); };
-    while (sim.t >= P.rec.k * DT - 1e-9) { if (!P.rec.write()) { end(); return; } X.step(P.st); }
-    // her end is met between two rows (the model then stands still): the recorder marks it on the next row, as it does headless
-    if (sim.foundered || (sim.night && window.TitanicNight.over(sim))) { P.rec.write(); end(); }
+  // The designer's sums take about eight seconds the first time: too long for a frame. So they are worked a little every
+  // frame (D.pump), begun as soon as he is told what is flooded, and the people wait at the tick that needs them: the rows
+  // go on being written, and the people catch up when the sums are done. The night is the same however long they took.
+  // gate(): true when the people's next tick would ask for a word whose sums are not done
+  function gate() {
+    if (!P || !P.fit) return false;
+    const st = P.st, B = st.bridge, t = st.k * DT;
+    if (B.dz !== 2 || !B.dKey || (B.verdict && B.verdict.key === B.dKey)) return false;
+    const zs = B.dKey.split(',').filter(Boolean).map(Number); let first = Infinity; for (const z of zs) if (B.known[z] >= 0 && B.known[z] < first) first = B.known[z];
+    const obs = { minutes: (Math.max(t, B.dDue) - first) / 60, damage: B.verdict ? B.verdict.damage : undefined };
+    if (t < B.dDue) { D.want(zs, obs); return false; }                         // not due yet: begin them, and go on
+    if (!D.need(zs, obs).length) return false;
+    D.want(zs, obs); return true;
   }
-
+  // the people take the ticks they may: up to the last row written, or one past her end; max at a time
+  function advance(max) {
+    if (!P) return;
+    const st = P.st, W = P.rec.W; let n = 0;
+    while (n < max && st.k <= (W.founderK >= 0 ? W.founderK + 1 : P.rec.k - 1)) { if (gate()) { P.waiting = true; return; } X.step(st); n++; }
+    P.waiting = false;
+  }
+  const lag = () => (P ? (P.rec.W.founderK >= 0 ? P.rec.W.founderK + 2 : P.rec.k) - P.st.k : 0);
+  // a row for every five seconds of her time the model has reached, and the people after them
+  function catchUp(sim) {
+    if (!P || sim !== P.sim) return;
+    if (!P.ended) {
+      while (sim.t >= P.rec.k * DT - 1e-9) if (!P.rec.write()) { P.ended = true; break; }
+      // her end is met between two rows (the model then stands still): the recorder marks it on the next row, as it does headless
+      if (!P.ended && (sim.foundered || (sim.night && window.TitanicNight.over(sim)))) { P.rec.write(); P.ended = true; }
+    }
+    advance(240);
+  }
   // ---------------------------------------------------------------- where a point stands [appearance]
   function spot(i, a, out, j) {
     const G = P.G, zn = P.ship.zones[G.zone[a]], f = G.fl[a], u = X.u01(SEED, i, 40, a), v = X.u01(SEED, i, 41, a);
@@ -28841,6 +28951,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   A.on('step', (sim) => catchUp(sim));
   A.on('event', (name) => { if (name === 'scrub' && P && S.sim) { if (!pts && A.renderer) build(); make(S.sim, P); placedK = -1; } });
   A.on('frame', (t, dt) => {
+    if (P && P.sim === S.sim) { if (D && D.pending()) D.pump(S.speed > 60 ? 1000 : 250); if (lag() > 0) advance(240); }   // his sums, a little a frame; the people after them
     if (!pts) return;
     const want = shown && !!P && P.sim === S.sim; if (pts.visible !== want) pts.visible = want;
     if (!want) return;
@@ -28862,7 +28973,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   // for the suites and the console
   A.crowd = {
     show, get shown() { return shown; },
-    state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
+    state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, fitted: P.fit, lag: lag(), waiting: P.waiting, bridge: { hands: P.st.bridge.hands, call: P.st.bridge.call, abandon: P.st.bridge.abandon }, uncover: P.st.boats ? P.st.boats.uncoverT : -1, sums: D ? [D.done(), D.pending()] : null, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
     at: (i) => (P && pos ? { node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
   };
   if (S.sim) { if (A.renderer) build(); make(S.sim, null); }

@@ -101,7 +101,7 @@ const kept = (() => {
   return `window.TitanicEnsemble = ${JSON.stringify(ens)};\nwindow.TitanicGallery = ${JSON.stringify(gal)};`;
 })();
 // the people aboard (crowd/crowd.js, the crowd lane): a library beside core/, bundled into the page only, for site/parts/90_people.js
-const crowd = fs.existsSync(path.join(root, 'crowd', 'crowd.js')) ? guard(read('crowd/crowd.js'), 'crowd') : '';
+const crowd = fs.existsSync(path.join(root, 'crowd', 'crowd.js')) ? guard(read('crowd/crowd.js'), 'crowd') + '\n' + guard(read('crowd/designer.js'), 'designer') : '';   // the engine, then the designer's sums and the fitted set
 const app = [kept, crowd, guard(read('site/topsides.js'), 'topsides'), guard(read('site/visuals.js'), 'visuals'), guard(read('site/app.js'), 'app')].concat(partsJs).join('\n');   // the kept set's tables, her topsides' numbers, the shapes the viewer draws, the viewer, its parts
 const val = JSON.stringify(JSON.parse(read('out/validation.json')));
 const workerSrc = core + '\n' + under + '\n' + read('site/worker-glue.js');
