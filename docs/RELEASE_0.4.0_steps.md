@@ -36,6 +36,24 @@ tools are to be carried from that branch to this one** (cherry-pick its two guid
 lane's real commits are merged here: `node tools/guide_check.js`, retake what it says is stale, and look again at every
 sentence the subagent's report lists as presumed.
 
+What the guide's subagent found in the snapshot (2026-12-01, 23:30), to act on at the merge:
+
+- **The README's and the CHANGELOG's figures for the 1912 night will be wrong after the merge.** They are v16's (75b5b62).
+  The lane has since taken the British Report's counts by class for its population, begun class as geography and moved the
+  fitted set; in the snapshot the same tool gave 384 to 603 in boats, 14 to 19 boats lowered, the first boat at 53 to 57
+  min, and 45 to 71 % of sleepers woken in the first ten minutes. Rewrite both from `tools/crowd_tests.js` and
+  `tools/crowd_timeline.js` as the merged lane prints them; "the people are invented, their numbers by class a guess" and
+  "there is no class geography yet" must go from the README and the Evidence tab if the lane has made them untrue.
+- **In the snapshot `node tools/crowd_tests.js` failed five rows** (the time scale, the loads, who is awake, the barriers,
+  who leaves by berth). It was unfinished work; the lane's own commit must end `CROWD TESTS: PASS` before it is merged.
+- **`people=1` is read from the wrong part of the address.** `site/parts/90_people.js` reads `location.search`, so
+  `index.html?people=1#night=1912` shows the points and `#night=1912&people=1` (what `tools/people_site_test.js` opens, and
+  how every other option of the page is given) does nothing; the suite passes because it calls `show(true)` itself. Mend
+  it in the lane (read the fragment, as the page's other options are read) or here after the merge, and make the suite
+  rely on it.
+- The guide takes every figure about the people as a build fact from `tools/guide_shots.js`, so after the merge
+  `node tools/guide_shots.js` and `node tools/build_guide.js` refresh them with no hand edit.
+
 ## If a step of 24 November's is not clear from its scripts
 
 The session that made the 0.3.0 release ran in Claude Code on this machine, about 24 November 2026. Bo's index of those
