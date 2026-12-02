@@ -26,6 +26,16 @@ A living file on the branch `release/0.4.0`. Whoever works the release updates i
 | 7 | The public tree: the six papers reworded, the tree and the zip scanned for names and this machine's paths, one commit on `C:\Titanic_Sim` main, the tag `v0.4.0`, the push, `gh release create` with the zip, its checksum and the guide. The scripts of 24 November: `C:\Titanic_Sim\_archive\2026-11-24_drive_0.3.0\publish_tools` | not begun; needs Bo's word |
 | 8 | The site's deploy (`npm run deploy`), if wanted the same day | not begun; needs Bo's word |
 
+## The guide's part of step 4 is being written elsewhere
+
+Since 2026-12-01, 23:10: a subagent writes User Guide 1.16 in `C:\temp\titanic-guide`, the branch `guide/0.4.0`, a third
+worktree of this repository. It stands on this branch at `06493fb` with one commit on top, `bd37cd1`, a SNAPSHOT of the
+crowd lane's working tree as it stood uncommitted that minute (asking as an event, the chosen person's card, class as
+geography begun), because Bo said to write the guide as if that work were done. **Only `docs/guide/` and the guide's
+tools are to be carried from that branch to this one** (cherry-pick its two guide commits; never the snapshot). After the
+lane's real commits are merged here: `node tools/guide_check.js`, retake what it says is stale, and look again at every
+sentence the subagent's report lists as presumed.
+
 ## If a step of 24 November's is not clear from its scripts
 
 The session that made the 0.3.0 release ran in Claude Code on this machine, about 24 November 2026. Bo's index of those
