@@ -29,6 +29,30 @@ large screen first; phones work, on a smaller stage.
 *The 1912 watch three seconds after the lookout's bells: the berg is ahead on her course line, and the wheel and the
 telegraph are yours.*
 
+## The night in pictures
+
+The watch of 14 April on the orders of the night, as this model reconstructs them. Her water, her trim, her list and
+her break are the model's; what is drawn for the eye is said in each caption.
+
+| | |
+|---|---|
+| <img alt="RMS Titanic under way at night, seen from off her starboard bow: her lit ports, her masthead and green side lights, a black sea" src="docs/readme/underway-night.webp" width="100%"> | <img alt="Three seconds after the touch: the iceberg against her starboard bow, and a red line along her side where the plating is dented and torn" src="docs/readme/touch.webp" width="100%"> |
+| **11:39 pm.** The Night look: the clear, moonless, flat-calm night of the record, as the page draws it. | **11:40 pm.** Three seconds after the touch. The red line marks her plating as the ice works along it: 0.98 m² of seams open in all. |
+| <img alt="X-ray view from off her starboard bow at 12:20 am: the forward compartments filling with water, steam blowing from three funnels" src="docs/readme/flood-0020.webp" width="100%"> | <img alt="At night from off her starboard side: a rocket bursting high above the ship, its light on the sea" src="docs/readme/rocket.webp" width="100%"> |
+| **12:20 am,** X-ray view. Twelve thousand tonnes of sea are in her, and some steam still blows from her funnels. | **12:46 am.** The first rocket. Its burst and its light are drawn for the eye; its time follows the record. |
+| <img alt="At 1:05 am from a lifeboat lying off her port beam: the lit ship down by the head, her ports reflected in the sea" src="docs/readme/boat-0105.webp" width="100%"> | <img alt="At 2:05 am in the Night look: her forecastle going under, her ports and decks still lit" src="docs/readme/night-0205.webp" width="100%"> |
+| **1:05 am.** The eye of someone in a boat, lying 300 m off her port beam. | **2:05 am.** Her lights are the dynamos' output, section by section of her circuits, not a clock. |
+| <img alt="Eleven seconds after the break: her stern settling back, her bow going down steeply from the break" src="docs/readme/break-11.webp" width="100%"> | <img alt="The stern at rest on the sea bed, with the surveyed wreck's outline in brass beside it" src="docs/readme/rest-stern.webp" width="100%"> |
+| **2:16 am.** Eleven seconds after the model's break, drawn solid. The model cuts her clean; how she tore is not modelled. | **At rest,** 3,800 m down. The wreck as surveyed is laid on the bed in brass, about the model's own point under the break. |
+
+| | | |
+|---|---|---|
+| <img alt="Under water off her starboard quarter at full speed: the rudder, the starboard wing screw and the centre screw" src="docs/readme/screws.webp" width="100%"> | <img alt="From above, thirty-seven seconds after the touch: her turn written in white water, the berg astern" src="docs/readme/turn.webp" width="100%"> | <img alt="Inside her on E deck four minutes after the touch, looking forward along the deck lines" src="docs/readme/walk.webp" width="100%"> |
+| Her screws turn with the model's shafts. | Her wake is computed from her own hull and path. | Walking E deck at 11:44 pm. Rooms are not drawn yet. |
+
+These eleven pictures were taken from 0.3.0; the 1912 night is the same in 0.4.0. The film of the whole night, and
+more, is on [the project page](https://bochen.xyz/titanic/).
+
 ## Your first minute
 
 1. **Take the watch.** On the Run tab, under *Start here*, choose *Take the watch*, or open
@@ -123,6 +147,28 @@ has not yet been tried.
 New in 0.4.0, and unfinished. Press **People** in the view bar and her 2,201 people show as points of light through
 her hull, each on their own deck in their own compartment: dim asleep, pale awake, straw uneasy, amber concerned, red
 sure of danger. No key is needed and no language model is involved.
+
+<img alt="Her whole length from the side in X-ray, five minutes after the touch: points of light on every deck, straw coloured along her length and red in the bow" src="docs/readme/people-2345.webp" width="100%">
+
+*11:45 pm, five minutes after the touch, on the 1912 orders. Straw is uneasy. Red is sure of danger, and it begins in
+the bow, where the water is. 683 people are still asleep.*
+
+<img alt="The same view at 12:20 am: fewer lights lit, the forward compartments filling with water" src="docs/readme/people-0020.webp" width="100%">
+
+*12:20 am. More people are asleep than at 11:45: 886. The crew know, and keep it from the passengers until the bridge
+orders otherwise; those who woke and found nothing wrong have turned in again. Of the 143 people on the boat deck,
+118 are crew.*
+
+<img alt="The same view at 12:50 am: the boat deck red with people along its whole length, lights still below in her after end" src="docs/readme/people-0050.webp" width="100%">
+
+*12:50 am. The order to the boats came at 12:23, and 1,698 people stand on the boat deck. Still below, aft: 302
+third-class men on this run, behind barriers open only to the women and children.*
+
+<img alt="The simulator's whole screen at 12:50 am with People on: the ship from the side with her people as lights, and in the Run tab the card of one of them, a third-class man" src="docs/readme/ui-people.webp" width="100%">
+
+*The same moment, with one light clicked: a third-class man in the after well deck. A steward's knock woke him at
+12:25, he had the order a minute later, and the woman he travels with is on the boat deck. No line on a card was said
+by anyone: it is the model's own account of a synthetic person.*
 
 - **Each person acts only on what reaches them:** water where they stand, the slope under their feet, the engines'
   beat changing, a shock, what someone near them says, an order from the bridge. News passes from mouth to mouth and
@@ -471,6 +517,7 @@ tools/                headless runs, the suites and the gate, the builds, the ca
 out/                  the tables the suites write and the gate holds, the golden trace, the frozen references
 dist/                 the built page
 docs/guide/           the User Guide: its chapters (src/), its pictures (img/), the built HTML and PDF
+docs/readme/          the pictures this page shows that are not the guide's
 docs/research/        the research notes and experiments; docs/ also holds the design notes
 web/, out/titanic.html  the October page (viewer version 1), kept as a record
 BACKLOG.md            what is wanted and not built, each item with its test

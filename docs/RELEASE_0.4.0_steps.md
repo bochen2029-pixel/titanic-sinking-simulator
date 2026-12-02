@@ -35,6 +35,15 @@ no file that the public tree lacks. The short description in the repository's Ab
 0.3.0). **At step 7 that section goes:** this branch's README has the real one ("The people aboard (an experiment)"), so
 when the public tree is laid on `05c271d` the README is this branch's, whole.
 
+## After the tag: the public main moved by pictures and words only (2026-12-02, 00:45)
+
+On Bo's word ("the long description page ... there's no real photos"), one commit on `C:\Titanic_Sim` main after
+`v0.4.0` (`4b38256`): the README gains "The night in pictures" (eleven stills, the project page's, taken from 0.3.0) and
+four pictures of the people aboard taken from 0.4.0, all in the new `docs/readme/`. No file of the model, the page, the
+guide or `dist/` is touched, and the tag stays where it is. The repository's About box (its description, its website
+and its topics) was brought up to 0.4.0 at the same time. The site's deploy (step 8) was done the same night: bochen.xyz
+v39, `/titanic/` and `/titanic/play/` at 0.4.0. Merge main into `release/0.4.0` before the next release's work.
+
 ## The guide's part of step 4 is being written elsewhere
 
 Since 2026-12-01, 23:10: a subagent writes User Guide 1.16 in `C:\temp\titanic-guide`, the branch `guide/0.4.0`, a third
