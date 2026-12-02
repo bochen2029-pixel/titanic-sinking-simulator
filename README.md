@@ -113,6 +113,35 @@ the desktop app can speak the officers' lines in seven of Deepgram's voices; the
 against Deepgram's service with a real key (every voice answered), but hearing them played in the app on a real key
 has not yet been tried.
 
+## In preparation for 0.4.0: the people aboard
+
+**Not in the download or on the page yet.** The 0.3.0 above counts her people and follows nobody. The next release
+follows them one by one, as an experiment: 2,201 synthetic people, each with a berth, a party and a state of mind.
+
+- **Each person acts only on what reaches them:** water where they stand, the slope under their feet, the engines'
+  beat changing, a shock, what someone near them says, an order from the bridge. News passes from mouth to mouth and
+  is less sure at each remove. Nothing is scripted and nothing in the people reads a clock: punch other holes, or
+  none, and another night follows. On a quiet night nobody stirs.
+- **Their bridge decides on what has reached it.** It sends for the designer, whose judgement is the flooding model
+  itself, run on the compartments he has been told of and nothing else. Where a bridge that only counted compartments
+  would send people to the boats of a ship that floats, his word keeps them aboard.
+- **The crew keep it from the passengers** until they hold the bridge's order. People who wake and find nothing wrong
+  go below again, and many go back to bed.
+- **A People button** shows them as points of light through her hull, each on their own deck, coloured by how sure
+  they are of danger. No key is needed and no language model is involved.
+- **It is held against the record of 1912** where the record has something to hold it to: when the boats were
+  uncovered, the passengers roused and the boats ordered; that the first boats left part-empty; how many left in
+  boats. Little is fitted to get there: how long the designer's inspection takes, and how readily people step forward
+  to a boat.
+
+Two findings about the model have come out of it so far. A night's outcome hangs on three or four decisions, nearly
+all of them the bridge's. And on this model's 1912 ice she is lost only if the first helm order comes within a window
+about two seconds wide; sooner or later than that she clears the ice, or takes it where she can bear it. Those are
+this model's answers on one berg of one shape, not verdicts on the night.
+
+What it will not be: a record of who did what. No named person is among them, and every figure will come from a few
+seeds of one synthetic population. It will be marked as an experiment wherever it appears.
+
 ## What is modelled, and what is not
 
 The model works, a quarter of a second at a time:
