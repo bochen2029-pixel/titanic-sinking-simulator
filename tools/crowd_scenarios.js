@@ -5,7 +5,7 @@
 const path = require('path');
 const root = path.join(__dirname, '..');
 const C = require(path.join(root, 'core/core.js')), SC = require(path.join(root, 'core/scenarios.js')), Sys = require(path.join(root, 'core/systems.js'));
-const X = require(path.join(root, 'crowd/crowd.js')), PB = require(path.join(root, 'core/readers/people.js'));
+const X = require(path.join(root, 'crowd/crowd.js')), PB = require(path.join(root, 'core/readers/people.js')), Plan = require(path.join(root, 'crowd/plan.js'));   // her plan rides on every ground; nothing reads it unless a night asks (population's berths, P.gates)
 
 const T0 = 600;                                   // s: ten quiet minutes first
 const hole = (k, area, side, t) => Object.assign(SC.zoneHole(k, area, 3.0, side || 'starboard'), { tOpen: t === undefined ? T0 : t });
@@ -26,7 +26,7 @@ function world(name, opts) {
   Sys.attach(sim, {});
   const holes = SCEN[name].holes().concat(opts.extra || []);
   for (const o of holes) { if (opts.shift) o.tOpen += opts.shift; C.addOpening(sim, o); }
-  const G = X.ground(ship, sim.doorOpen);
+  const G = X.ground(ship, sim.doorOpen, Plan);
   const t0 = Date.now();
   const W = X.record(sim, (s) => { C.step(s); Sys.step(s); }, opts.tEnd || 4 * 3600, G, PB.STATION);
   return { name, title: SCEN[name].title, ship, G, W, sim, holes, PB, ms: Date.now() - t0, tHole: T0 + (opts.shift || 0) };
@@ -59,7 +59,7 @@ function open(name, opts) {
   opts = opts || {};
   const sc = WATCH[name], ship = C.buildShip();
   const sim = N.create(ship, sc.spec(opts), opts.log ? { script: opts.log.map(o => ({ k: o.k, type: o.type, value: o.value, arg: o.arg })), readers: false } : sc.auto ? { auto: true, readers: false } : { script: sc.script(), readers: false });
-  const G = X.ground(ship, sim.doorOpen), n0 = Math.abs(sim.mo.nP) || 1, KN = Mo.KN || 1852 / 3600;
+  const G = X.ground(ship, sim.doorOpen, Plan), n0 = Math.abs(sim.mo.nP) || 1, KN = Mo.KN || 1852 / 3600;
   const cues = X.watchCues(n0, KN);
   const rec = X.recorder(sim, N.step, opts.tEnd || (sc.auto || sc.long ? 4 * 3600 : 5400), G, PB.STATION, { over: (s) => N.over(s), cues });
   // an order due now is given now; one due later joins the watch's scripted orders still to come, and is given on the
@@ -82,6 +82,6 @@ function watch(name, opts) {
 function live(name, opts) { return open(name, opts); }
 const conn = (w, more) => Object.assign({ live: w.rec, conn: true, port: w.port }, more || {});
 // the bridge's night as the record has it (crowd/designer.js, FIT1912; v13): the designer aboard, and the fitted set
-const FIT1912 = D.FIT1912;
+const FIT1912 = D.FIT1912, POP1912 = D.POP1912;   // POP1912: population's options on the fitted night (her people berthed where her cabins were)
 const fitted = (more) => Object.assign({ designer, P: Object.assign({}, FIT1912) }, more || {});
-module.exports = { SCEN, T0, world, hole, C, SC, X, PB, WATCH, watch, live, conn, FIT1912, fitted, designer };
+module.exports = { SCEN, T0, world, hole, C, SC, X, PB, Plan, WATCH, watch, live, conn, FIT1912, POP1912, fitted, designer };

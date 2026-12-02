@@ -1,0 +1,67 @@
+
+==== seed 1912: the 1912 watch, the fitted set. With asking 8d0ebd81, 24537 events, 715 in boats; without 7a0cdad4, 20357 events, 708 in boats
+1. turns: 2776 questions by 892 passengers. "What is the matter?" to a crewman 1588; "Where did you get those orders?" to a passenger 838; "Is there such an order?" to a crewman 350
+   answers: the order, from a crewman who holds it 276; the order, from a passenger who can name the crew 838; talk, from a passenger who has it on hearsay 0; talk from a crewman 0; "it is nothing" 1662, of them to someone holding an order on hearsay 119
+2. the share who set about going up after the answer:                         within 5 min   within 10 min   people
+   the order, a passenger naming the crew ("From the captain")                     60 %           60 %        711
+   the order, from a crewman asked                                                 50 %           50 %        105
+   talk: a passenger who has it on hearsay                                            -              -          0
+   "I have no such order" from a crewman                                            0 %            0 %         71
+   with asking: 1146 passengers hold the order firmly, 611 of them from a passenger; without: 815 passengers hold the order firmly, 10 of them from a passenger
+3. her night: 4 women travelling with others were first told by a crewman that it was nothing, later given the order by a passenger who, asked, named the crew, and went for their own within ten minutes of that
+   one of them, a woman, first class passenger, in a party of 2, berthed on E deck:
+     T+  0.2  wakes (shock)
+     T+  0.3  asks a steward: "What is the matter?"
+     T+  0.3  is told it is nothing by a steward
+     T+  7.6  turns in again
+     T+  7.7  wakes (noise)
+     T+ 31.5  turns in again
+     T+ 44.7  wakes (noise)
+     T+ 44.8  asks a first class passenger: "Where did you get those orders?"
+     T+ 44.8  is answered by a first class passenger: the order, held 0.90 sure at 2 removes from the bridge
+     T+ 44.8  gets the order
+     T+ 44.8  hears
+     T+ 44.8  goes for their own
+     T+ 45.2  goes up (together)
+     T+ 46.7  on the boat deck
+     T+ 46.7  sees the boats filling
+     T+ 84.8  goes to the boats
+     T+143.2  into a boat
+
+==== seed 7: the 1912 watch, the fitted set. With asking 3da4633d, 23268 events, 700 in boats; without 3441ce9e, 20067 events, 703 in boats
+1. turns: 2325 questions by 933 passengers. "What is the matter?" to a crewman 1453; "Where did you get those orders?" to a passenger 867; "Is there such an order?" to a crewman 5
+   answers: the order, from a crewman who holds it 37; the order, from a passenger who can name the crew 865; talk, from a passenger who has it on hearsay 2; talk from a crewman 0; "it is nothing" 1421, of them to someone holding an order on hearsay 3
+2. the share who set about going up after the answer:                         within 5 min   within 10 min   people
+   the order, a passenger naming the crew ("From the captain")                     62 %           63 %        785
+   the order, from a crewman asked                                                 76 %           76 %         37
+   talk: a passenger who has it on hearsay                                            -              -          0
+   "I have no such order" from a crewman                                            0 %            0 %          3
+   with asking: 1213 passengers hold the order firmly, 779 of them from a passenger; without: 770 passengers hold the order firmly, 27 of them from a passenger
+3. her night: 3 women travelling with others were first told by a crewman that it was nothing, later given the order by a passenger who, asked, named the crew, and went for their own within ten minutes of that
+   one of them, a woman, first class passenger, in a party of 2, berthed on C deck:
+     T+  3.5  wakes (engines)
+     T+  5.6  asks a steward: "What is the matter?"
+     T+  5.6  is told it is nothing by a steward
+     T+ 18.4  turns in again
+     T+ 41.9  wakes (noise)
+     T+ 42.0  asks a third class passenger: "Where did you get those orders?"
+     T+ 42.0  is answered by a third class passenger: the order, held 0.90 sure at 2 removes from the bridge
+     T+ 42.0  gets the order
+     T+ 42.0  hears
+     T+ 42.2  hears
+     T+ 42.2  goes for their own
+     T+ 42.2  goes up (together)
+     T+ 43.7  on the boat deck
+     T+ 68.1  goes to the boats
+     T+ 68.1  into a boat
+
+==== seed 42: the 1912 watch, the fitted set. With asking 80a92f50, 22050 events, 641 in boats; without 40347744, 20121 events, 647 in boats
+1. turns: 1578 questions by 717 passengers. "What is the matter?" to a crewman 1086; "Where did you get those orders?" to a passenger 492; "Is there such an order?" to a crewman 0
+   answers: the order, from a crewman who holds it 35; the order, from a passenger who can name the crew 492; talk, from a passenger who has it on hearsay 0; talk from a crewman 0; "it is nothing" 1051, of them to someone holding an order on hearsay 0
+2. the share who set about going up after the answer:                         within 5 min   within 10 min   people
+   the order, a passenger naming the crew ("From the captain")                     57 %           59 %        478
+   the order, from a crewman asked                                                 91 %           91 %         35
+   talk: a passenger who has it on hearsay                                            -              -          0
+   "I have no such order" from a crewman                                              -              -          0
+   with asking: 1207 passengers hold the order firmly, 463 of them from a passenger; without: 1023 passengers hold the order firmly, 25 of them from a passenger
+3. her night: 0 women travelling with others were first told by a crewman that it was nothing, later given the order by a passenger who, asked, named the crew, and went for their own within ten minutes of that

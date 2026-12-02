@@ -4,14 +4,17 @@
 
 Not yet released; the date goes here when it is. What someone meets that 0.3.0 did not have:
 
-- **The people aboard, as an experiment.** Her 2,201 people, one by one: invented, each acting only on what reaches
+- **The people aboard, as an experiment.** Her 2,201 people, one by one: synthetic, each acting only on what reaches
   them, with no script and no clock. The **People** button shows them as points of light through her hull, each on
-  their own deck, coloured by how sure they are of danger. Their bridge sends for the designer, whose judgement is
-  the flooding model run on what he has been told; the crew keep it from the passengers until ordered; people who
-  wake and find nothing wrong go back to bed. On the 1912 night the boats are uncovered, the passengers called and
-  the boats ordered at about the record's times, the first boats leave part-empty, and about as many people leave in
-  boats as did. It needs no key. What is invented and what is still wrong is said on the page (the Evidence tab) and
-  in the README.
+  their own deck, coloured by how sure they are of danger; a click on a light shows that person's card: what they
+  saw, whom they asked, whose word they hold, where their own people are. Their bridge sends for the designer, whose
+  judgement is the flooding model run on what he has been told; the crew keep it from the passengers until ordered;
+  people who wake and find nothing wrong go back to bed; a passenger given an order by another asks where he had
+  it. On the 1912 night the people are the record's numbers by class and sex, berthed where her cabins were, with
+  the third class's ways up barred until the order to the boats. The boats are uncovered, the passengers called and
+  the boats ordered at about the record's times, the first boats leave part-empty, about as many people leave in
+  boats as did, and the third class leaves in the smallest share. It needs no key. What is synthetic and what is
+  still wrong is said on the page (the Evidence tab) and in the README.
 - **Join 25's changes, first published here:** her crushed bow is closed after a stem strike; plain words on the order
   line ("turn left", "slow down") are answered with the order that would do it; User Guide 1.15.
 - **Four faults of 0.3.0 mended:** the clock could print "11:60 pm"; "Still aboard" left out the people sitting in
@@ -39,7 +42,7 @@ Worked on the home PC, in a worktree of its own (`docs/RELEASE_0.4.0_steps.md` h
 ### The people aboard (the crowd lane), 2026-12-01
 
 One day's work in a lane of its own (`docs/HANDOFF_the_people_aboard.md`; the notes `docs/DESIGN_minds_at_scale_v1`
-to `v16`; the experiments e125 to e142). The engine is `crowd/crowd.js`, a library outside `core/` that reads a
+to `v17`; the experiments e125 to e144). The engine is `crowd/crowd.js`, a library outside `core/` that reads a
 recording of what people can perceive and never the model, so it cannot move a watch's fingerprint. Nothing under
 `core/` changes. In the order it was built:
 
@@ -74,9 +77,21 @@ recording of what people can perceive and never the model, so it cannot move a w
   mechanism and no searched number, from a research note of the record
   (`docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md`): nobody is woken by her list; a slope must
   last to be felt; the crew keep it from the passengers; the passengers are called once boats are cleared.
-- **In the gate:** the rows `crowd` (43 rows) and `people_site` (9 rows).
-- **Known wrong, and said:** the population is invented; there is no class geography; the first boat is about ten
-  minutes late; every sleeper is woken once in the first ten minutes; two models of the boats share the page.
+- **Asking, a chosen person, class as geography** (v17). A turn of an exchange is the engine's own act: a passenger
+  given an order by a passenger asks where he had it, and takes it as the crew's word if he carries it (Mrs Ryerson's
+  affidavit). In the page a click on a light chooses that person, with a ring and a card from the engine's own account
+  of them. Her plan by class is made from the room tables (`crowd/plan.js`); on the fitted night the people are the
+  British Report's men, women and children by class, berthed where her cabins were, with 79 stewards who have sections
+  to rouse; the ways out of the third class's quarters are barred to those berthed there until a crewman brings the
+  order to the boats (the women and children) or the water comes (all). On three seeds: the first boat at 53 to 62
+  min (the record 60 to 65); 25 to 53 passengers on the boat deck at 40 min; about half the sleepers woken in the
+  first ten minutes, more in the bow; 641 to 715 in boats (652 to 671); about 290 third-class men below the boat deck
+  at 90 min, nearly all aft.
+- **In the gate:** the rows `crowd` (50 rows) and `people_site` (12 rows).
+- **Known wrong, and said** (v17, section 5): the third class's women and children leave as readily as the others
+  (84 to 92 % in boats; 42 % were saved); second-class men leave in a third (8 %); the passengers are roused inside
+  five to seven minutes and in no order of class; the after port boats go half an hour late; who travels with whom is
+  a guess; two models of the boats share the page.
 
 ## 0.3.0 (early access), 2026-11-24
 

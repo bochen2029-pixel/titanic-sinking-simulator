@@ -2,8 +2,11 @@
  * The people aboard, first scaffold (docs/DESIGN_minds_at_scale_v1_2026-12-01.md). A library: it reads a RECORDED physical
  * night and never a sim, so nothing it does can move the model. Headless, deterministic, plain data.
  *
- *   ground(ship, doorOpen)        the walking graph on the model's own deck slabs (core/readers/rooms.js: a deck's space in
- *                                 one watertight compartment on one side; 250 of them)
+ *   ground(ship, doorOpen, plan)  the walking graph on the model's own deck slabs (core/readers/rooms.js: a deck's space in
+ *                                 one watertight compartment on one side; 250 of them). plan (crowd/plan.js): whose
+ *                                 quarters each slab is, where her cabins were, and where the barriers stand. With it
+ *                                 population's opts.berths berths the people where her cabins were and gives the room
+ *                                 stewards their sections, and P.gates keeps the barriers ("the gates", below)
  *   record(sim, stepFn, tEnd, G, stations, watch)
  *                                 the physical night as the people can perceive it, every DT seconds: water depth in each
  *                                 slab, her trim and list, her lights, when she founders. stepFn(sim) is the caller's own.
@@ -105,6 +108,14 @@
     sightV: 11.575,          // m/s: 22.5 knots
     sightN: 4,               // the chance per second of seeing it rises as (1 / range) to this power [bet]: a tenth see it by 925 m, nine tenths by 330 m
     crewQuiet: 0,            // 1: the crew keep it from the passengers. A crewman who knows of water tells his own (and reports it), but until he holds the bridge's order he tells no passenger, and a passenger who asks him is told it is nothing (0: anyone alarmed tells anyone, as before)
+    asking: 0,               // 1: a turn of an exchange is the engine's own act ('asks', then 'is answered' or 'is told it is nothing'), and the answer decides what the asker holds. A passenger given an order by another passenger asks where he had it: if he carries it (he had it from the crew), it passes as the crew's own word (kSourced); if he has it on hearsay it passes as talk, and the asker will ask the next crewman by, who gives the order if he holds it and otherwise says he has none, which takes the talk down (deny). Someone uneasy asks a crewman by, as before, and may now be given the order by him (0: as before)
+    ask: 1 / 45,             // per s: someone holding an order on hearsay, with a crewman by, asks him
+    kSourced: 0.95,          // how much of an order passes from a passenger who, asked, can name the crew as his source (the crew's own weight)
+    deny: 0.5,               // what is left of an order held on hearsay when a crewman says he has no such order
+    gates: 0,                // 1: her barriers are kept (the ground's plan). A passenger berthed behind them may not pass a gate until it is opened: to the women and children when a crewman who holds the order to the boats stands at it, to all when the water is at it, when it is forced, or when no boat is left (0: no barriers, as before)
+    gateWait: 600,           // s: what a kept gate is worth in walking, to someone choosing a way up: they go to an open one if it is nearer than this
+    gateForce: 20,           // a gate is forced when this many who have seen the water themselves, and have word of the boats, stand waiting at it
+    roundsOnOrder: 0,        // 1: a steward rouses his section on the bridge's order, or when the water is in his own section; water seen elsewhere he reports (0: half rouse on seeing water anywhere, and any steward sure of danger rouses, as before)
     callOnWord: 0,           // 1: while the designer is sent for and has not spoken, the bridge holds the call to the passengers as it holds the boats, and gives it on his word that she is going (0: the law's own rate, as before)
     uncoverOnWord: 0,        // 1: the boats are uncovered on the designer's word that she is going, before the passengers are called (0: on the call, as before)
     callFirst: 0,            // the call to the passengers is not given before this many boats are uncovered and cleared: they are called up to boats, not to an empty deck (0: as before)
@@ -173,7 +184,7 @@
   }
 
   // ---------------------------------------------------------------- the ground
-  function ground(ship, doorOpen) {
+  function ground(ship, doorOpen, plan) {
     const T = R.table(ship), n = T.list.length;
     const zone = new Int32Array(n), side = new Int32Array(n), fl = new Int32Array(n), foot = new Float64Array(n), high = new Float64Array(n);
     const at = new Int32Array(16 * 2 * 9).fill(-1);
@@ -199,7 +210,17 @@
       }
     }
     const muster = []; for (let a = 0; a < n; a++) if (fl[a] === 8) muster.push(a);
-    return { n, zone, side, fl, foot, high, nbr, rev, node, muster, bridge: node(4, 0, 8), zones: ship.zones.map(z => z.short) };
+    const G = { n, zone, side, fl, foot, high, nbr, rev, node, muster, bridge: node(4, 0, 8), zones: ship.zones.map(z => z.short) };
+    // her plan: each slab's quarter (a letter of the plan's own), its cabins' deck area, and the gates: a way from a
+    // quarter in plan.GATES.from into one in .to, barred to those berthed in one in .for
+    if (plan) {
+      const area = new Array(n).fill('W'), berth = new Float32Array(n), gates = [];
+      for (let a = 0; a < n; a++) { const d = FL[fl[a]], q = plan.QUARTERS[d]; if (q) { area[a] = q[side[a]][zone[a]]; berth[a] = plan.BERTHS[d][side[a]][zone[a]]; } }
+      for (let a = 0; a < n; a++) { let any = false; for (const e of nbr[a]) if (plan.GATES.from.includes(area[a]) && plan.GATES.to.includes(area[e.to])) { e.g = 1; any = true; } if (any) gates.push(a); }
+      for (let b = 0; b < n; b++) for (const e of rev[b]) if (plan.GATES.from.includes(area[e.to]) && plan.GATES.to.includes(area[b])) e.g = 1;
+      G.area = area; G.berth = berth; G.gates = gates; G.plan = plan;
+    }
+    return G;
   }
 
   // ---------------------------------------------------------------- the physical night, recorded
@@ -278,14 +299,16 @@
     const parties = [];
     let draws = 0; const u = () => u01(seed, 0x504F50, draws++, 0);
     const where = (floors, z0, z1, sides) => { const out = []; for (let a = 0; a < G.n; a++) if (floors.includes(G.fl[a]) && G.zone[a] >= z0 && G.zone[a] <= z1 && (!sides || sides.includes(G.side[a]))) out.push(a); return out; };
-    const pick = (ids) => { let tot = 0; for (const a of ids) tot += G.foot[a]; let r = u() * tot; for (const a of ids) { r -= G.foot[a]; if (r <= 0) return a; } return ids[ids.length - 1]; };
+    const pick = (ids, w) => { w = w || ((a) => G.foot[a]); let tot = 0; for (const a of ids) tot += w(a); let r = u() * tot; for (const a of ids) { r -= w(a); if (r <= 0) return a; } return ids[ids.length - 1]; };
     const sizeOf = (r) => { const v = u(); const T = r === 0 ? [[1, .30], [2, .45], [3, .15], [4, .10]] : r === 1 ? [[1, .35], [2, .35], [3, .15], [4, .15]] : [[1, .45], [2, .20], [3, .10], [4, .10], [6, .10], [8, .05]]; let c = 0; for (const [s, p] of T) { c += p; if (v < c) return s; } return 1; };
-    const lounge = { 0: where([7], 9, 10), 1: where([6], 11, 12), 2: where([4], 2, 2).concat(where([5], 13, 13)) };
+    const berths = !!(opts.berths && G.area), inQ = (q) => { const out = []; for (let a = 0; a < G.n; a++) if (G.area[a] === q && G.berth[a] > 0) out.push(a); return out; };
+    const wt = (a) => (berths ? G.berth[a] : G.foot[a]);
+    const lounge = berths ? { 0: where([7], 7, 11), 1: where([6], 12, 12).concat(where([5], 12, 12)), 2: where([5], 14, 15).concat(where([4], 2, 2)) } : { 0: where([7], 9, 10), 1: where([6], 11, 12), 2: where([4], 2, 2).concat(where([5], 13, 13)) };
     const pax = (r, count, homes) => {
       let left = count;
       while (left > 0) {
         let s = sizeOf(r); if (s > left) s = left; left -= s;
-        const h = pick(homes), pid = parties.length, mem = [];
+        const h = pick(homes, wt), pid = parties.length, mem = [];
         for (let m = 0; m < s; m++) {
           const i = role.length, kid = s >= 3 && m >= 2 && u() < 0.7, male = kid ? u() < 0.5 : (m === 0 ? u() < (r === 2 ? 0.75 : 0.6) : u() < 0.25);
           role.push(r); sex.push(male ? 1 : 0); child.push(kid ? 1 : 0); party.push(pid); home.push(h); sec.push(null);
@@ -297,10 +320,31 @@
         parties.push({ home: h, mem });
       }
     };
+    // With her plan: each class's own men, women and children (plan.PEOPLE), berthed where her cabins were by their deck
+    // area. How they travelled is a bet: every child with a woman (a man with them in about half the families); couples;
+    // the rest alone or by twos. A party's first member is its woman, or its man where it has none
+    const made = (r, homes, [M, Wn, Ch], pFather, pCouple, pPair) => {
+      let m = M, w = Wn, c = Ch;
+      const group = (men, women, kids) => {
+        const h = pick(homes, wt), pid = parties.length, mem = [], who = []; for (let k = 0; k < women; k++) who.push(0); for (let k = 0; k < men; k++) who.push(1); for (let k = 0; k < kids; k++) who.push(2);
+        for (const x of who) { const i = role.length, kid = x === 2, male = kid ? u() < 0.5 : x === 1;
+          role.push(r); sex.push(male ? 1 : 0); child.push(kid ? 1 : 0); party.push(pid); home.push(h); sec.push(null);
+          const up = (!kid && male && u() < 0.25) || u() < 0.06; awake.push(up ? 1 : 0);
+          node.push(up && !kid && lounge[r].length && u() < 0.7 ? pick(lounge[r]) : h); mem.push(i); }
+        parties.push({ home: h, mem });
+      };
+      while (c > 0) { const v = u(), kids = Math.min(c, v < 0.45 ? 1 : v < 0.75 ? 2 : v < 0.9 ? 3 : 4 + Math.floor(u() * 3)), wo = w > 0 ? 1 : 0, mn = m > 0 && (wo === 0 || u() < pFather) ? 1 : 0; c -= kids; w -= wo; m -= mn; group(mn, wo, kids); }
+      for (let k = Math.round(Math.min(m, w) * pCouple); k > 0; k--) { m--; w--; group(1, 1, 0); }
+      while (w > 0) { const two = w > 1 && u() < pPair ? 2 : 1; w -= two; group(0, two, 0); }
+      while (m > 0) { const two = m > 1 && u() < pPair ? 2 : 1; m -= two; group(two, 0, 0); }
+    };
+    if (berths) { const PE = G.plan.PEOPLE, L = Object.keys(PE); made(ROLE.P1, inQ(L[0]), PE[L[0]], 0.5, 0.7, 0.3); made(ROLE.P2, inQ(L[1]), PE[L[1]], 0.5, 0.6, 0.3); made(ROLE.P3, inQ(L[2]), PE[L[2]], 0.6, 0.5, 0.3); }
+    else {
     pax(ROLE.P1, 325, where([7, 6, 5, 4], 4, 10));
     pax(ROLE.P2, 285, where([4, 3, 2], 10, 13));
     pax(ROLE.P3, 247, where([4, 3, 2, 1], 1, 3));
     pax(ROLE.P3, 459, where([4, 3, 2, 1], 12, 15));
+    }
     const paxHomes = Array.from(new Set(home)).sort((a, b) => G.zone[a] - G.zone[b] || G.fl[a] - G.fl[b] || G.side[a] - G.side[b]);
     const crew = (r, count, homes, upShare, posts) => {
       for (let j = 0; j < count; j++) {
@@ -312,6 +356,11 @@
     };
     const firstStew = role.length;
     crew(ROLE.STEW, 494, where([3], 5, 11, [0]), 0.3, null);
+    if (berths) {                                   // the room stewards of each quarter share its berths out, in order along her; the other stewards have no section
+      let j = 0; const ST = G.plan.STEWARDS;
+      for (const q of Object.keys(ST)) { const H = paxHomes.filter(a => G.area[a] === q), m = ST[q]; for (let k = 0; k < m && j < 494 && H.length; k++, j++) { const a0 = Math.floor(k * H.length / m), a1 = Math.max(a0 + 1, Math.floor((k + 1) * H.length / m)); sec[firstStew + j] = H.slice(a0, a1); if (awake[firstStew + j]) node[firstStew + j] = H[a0]; } }
+      for (; j < 494; j++) sec[firstStew + j] = [];
+    } else
     for (let j = 0; j < 494; j++) { const s0 = Math.floor(j * paxHomes.length / 494); sec[firstStew + j] = [paxHomes[s0], paxHomes[(s0 + 1) % paxHomes.length]]; if (awake[firstStew + j]) node[firstStew + j] = paxHomes[s0]; }
     crew(ROLE.ENG, 325, where([4, 3, 2, 1], 1, 2), 1 / 3, where([0], 4, 12));
     crew(ROLE.DECK, 58, where([5, 4], 1, 2), 0.2, [G.bridge].concat(where([8], 5, 8)));
@@ -328,7 +377,7 @@
     const st = {
       G, W, pop, N, seed: pop.seed, k: 0, t: 0, P: Object.assign({}, P, opts.P || {}), sd: null, keys: opts.keys ? new Map() : null, coarse: opts.keys ? new Map() : null,
       node: Int32Array.from(pop.node0), next: new Int32Array(N).fill(-1), arr: new Float64Array(N), moving: new Uint8Array(N),
-      awake: Uint8Array.from(pop.awake0), A: new Float64Array(N), conf: new Float32Array(N * NS), hops: new Uint8Array(N * NS), org: new Int32Array(N * NS).fill(-1), tob: new Float32Array(N * NS), tgot: new Float32Array(N * NS).fill(-1), onode: new Int16Array(N * NS).fill(-1), gnode: new Int16Array(N * NS).fill(-1), intent: new Uint8Array(N), target: new Int32Array(N).fill(-1),
+      awake: Uint8Array.from(pop.awake0), A: new Float64Array(N), conf: new Float32Array(N * NS), hops: new Uint8Array(N * NS), org: new Int32Array(N * NS).fill(-1), tob: new Float32Array(N * NS), tgot: new Float32Array(N * NS).fill(-1), onode: new Int16Array(N * NS).fill(-1), gnode: new Int16Array(N * NS).fill(-1), via: new Int32Array(N * NS).fill(-1), doubt: new Uint8Array(N), wt: new Uint8Array(N), atGate: new Uint8Array(N), stayG: new Uint8Array(N), gate: new Uint8Array(G.n), intent: new Uint8Array(N), target: new Int32Array(N).fill(-1),
       status: new Uint8Array(N),                  // 0 aboard, 1 lost below, 2 went down with her, 3 in a boat
       first: new Uint8Array(N), looks: new Uint8Array(N), peak: new Uint8Array(N),   // has seen water themselves; times gone to look
       tWake: new Float64Array(N).fill(-1), tSure: new Float64Array(N).fill(-1), tUp: new Float64Array(N).fill(-1), tLost: new Float64Array(N).fill(-1),
@@ -339,7 +388,7 @@
       rec: opts.live || null, conn: !!opts.conn, port: opts.port || null, orders: [],
       designer: opts.designer || null, bridgeMind: opts.bridgeMind || null, bridgeAnswers: [], inspected: new Uint8Array(N), tFelt: new Float64Array(N).fill(-1e9), told: new Float64Array(N).fill(-1e9), ordersSeen: 0, orderT: -1e9,
       version: 0, blocked: new Uint8Array(G.n), fields: new Map(), dcount: new Map(), edgeUse: new Map(),
-      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), tellP: new Int32Array(G.n), bestP: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
+      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), tellP: new Int32Array(G.n), bestP: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n), keeper: new Int32Array(G.n), wait: new Int32Array(G.n), waitWho: new Int32Array(G.n), crew: Array.from({ length: G.n }, () => []) },
     };
     // whose dice: by default everyone draws from the night's seed; a study may give the passengers, the stewards, the
     // other crew and the bridge seeds of their own, to see whose chances the night's outcome hangs on
@@ -357,6 +406,8 @@
     const sx = opts.seeds || {}, sd = new Uint32Array(N + 1);
     for (let i = 0; i < N; i++) { const r = pop.role[i]; sd[i] = (r <= ROLE.P3 ? sx.pax : r === ROLE.STEW ? sx.stew : sx.crew) >>> 0 || pop.seed >>> 0; }
     sd[N] = sx.bridge >>> 0 || pop.seed >>> 0; st.sd = sd;
+    // the gates: who is berthed behind her barriers (1 a woman or a child, 2 a man; 0: free of them, as all the crew are)
+    if (st.P.gates && G.area) for (let i = 0; i < N; i++) if (pop.role[i] <= ROLE.P3 && G.plan.GATES.for.includes(G.area[pop.home[i]])) st.wt[i] = pop.sex[i] === 1 && !pop.child[i] ? 2 : 1;
     if (opts.lookout) { st.lookout = { eyes: opts.lookout.eyes || 1 }; st.look = { H: 0, E: -C.log(u01(sx.lookout >>> 0 || sd[N], 0, 5, 0)), t: -1, r: -1, ev: -1 }; }
     return st;
   }
@@ -405,8 +456,10 @@
   }
 
   // cheapest time from every slab to a set of slabs, over the ways open now (kept until the flooding changes them)
-  function field(st, key, targets) {
-    const full = key + '@' + st.version;
+  // wt: for whom (create's st.wt). To someone berthed behind the barriers a kept gate costs Pm.gateWait more
+  const admits = (g, wt) => g === 2 || (g === 1 && wt === 1);
+  function field(st, key, targets, wt) {
+    const full = key + (wt ? '|' + wt : '') + '@' + st.version;
     let f = st.fields.get(full); if (f) return f;
     const G = st.G; f = new Float64Array(G.n).fill(Infinity);
     const q = [];
@@ -414,16 +467,24 @@
     for (let h = 0; h < q.length; h++) {
       const w = q[h];
       if (st.blocked[w]) continue;                // nobody walks on through a slab the water has shut
-      for (const e of G.rev[w]) { const v = e.to, d = f[w] + e.cost; if (d < f[v] - 1e-9) { f[v] = d; q.push(v); } }   // v -> w
+      for (const e of G.rev[w]) { const v = e.to, d = f[w] + e.cost + (wt && e.g && !admits(st.gate[v], wt) ? st.P.gateWait : 0); if (d < f[v] - 1e-9) { f[v] = d; q.push(v); } }   // v -> w
     }
     if (st.fields.size > 4000) st.fields.clear();
     st.fields.set(full, f);
     return f;
   }
   function hop(st, i, f) {
-    const G = st.G, a = st.node[i]; let best = -1, bd = Infinity, be = null;
-    for (const e of G.nbr[a]) { if (st.blocked[e.to]) continue; const d = e.cost + f[e.to]; if (d < bd - 1e-9) { bd = d; best = e.to; be = e; } }
+    const G = st.G, a = st.node[i], wt = st.wt[i]; let best = -1, bd = Infinity, be = null, bk = false;
+    for (const e of G.nbr[a]) { if (st.blocked[e.to]) continue; const kept = wt && e.g && !admits(st.gate[a], wt), d = e.cost + f[e.to] + (kept ? st.P.gateWait : 0); if (d < bd - 1e-9) { bd = d; best = e.to; be = e; bk = kept; } }
     if (best < 0 || !(bd < Infinity)) return false;
+    if (bk) { st.atGate[i] = 1; return true; }      // the way they would go is barred: they wait at the gate
+    // a gate open to her and not to him: a woman whose man stands kept beside her goes on, or stays with him (the same
+    // choice as at a boat that will not take him). Whoever stays, stays until the gate is open to all; her children wait with her
+    if (wt === 1 && be.g && st.gate[a] === 1 && !st.pop.child[i]) {
+      if (st.stayG[i] === 0) { const pt = st.pop.parties[st.pop.party[i]]; st.stayG[i] = 1;
+        if (!st.P.noParty && pt.mem.some(m => m !== i && !st.status[m] && st.wt[m] === 2 && st.node[m] === a) && decide(st, 'part', i, ['go', 'stay'], [st.P.partP, 1 - st.P.partP], { reach: pt.mem.length, A: st.A[i] }) === 1) { st.stayG[i] = 2; st.lastEv[i] = ev(st, 'stays with him', i, st.lastEv[i], 'at the gate'); } }
+      if (st.stayG[i] === 2) { st.atGate[i] = 1; return true; }
+    }
     const ek = a * 512 + best, used = st.edgeUse.get(ek) || 0, cap = be.kind === 1 || be.kind === 2 ? st.P.capStair : st.P.capDeck;
     if (used >= cap) return true;                 // a queue: wait a tick
     st.edgeUse.set(ek, used + 1);
@@ -435,7 +496,7 @@
     st.moving[i] = 1; st.next[i] = best; st.arr[i] = st.t + be.cost * slow;
     return true;
   }
-  function goTo(st, i, target) { return st.node[i] === target ? true : hop(st, i, field(st, 'n' + target, [target])); }
+  function goTo(st, i, target) { return st.node[i] === target ? true : hop(st, i, field(st, 'n' + target, [target], st.wt[i])); }
   function together(st, i) {
     if (st.P.noParty) return true;
     const pt = st.pop.parties[st.pop.party[i]], a = st.node[i];
@@ -443,17 +504,17 @@
     return true;
   }
   // a claim taken up: kept only if surer than the one held (so hearing a thing twice from one mouth changes nothing)
-  function learn(st, i, s, c, hops, org, tob, onode) {
+  function learn(st, i, s, c, hops, org, tob, onode, via) {
     const q = i * NS + s;
     c = Math.fround(c);                         // the table keeps single precision: compare what will be kept
     if (!(c > st.conf[q] + 1e-6)) return false;
-    st.conf[q] = c; st.hops[q] = hops > 255 ? 255 : hops; st.org[q] = org; st.tob[q] = tob; st.tgot[q] = st.t; st.onode[q] = onode; st.gnode[q] = i < st.N ? st.node[i] : -1;
+    st.conf[q] = c; st.hops[q] = hops > 255 ? 255 : hops; st.org[q] = org; st.tob[q] = tob; st.tgot[q] = st.t; st.onode[q] = onode; st.gnode[q] = i < st.N ? st.node[i] : -1; st.via[q] = via === undefined ? -1 : via;   // via: whose mouth it came by (-1: their own eyes, or the bridge's own voice)
     return true;
   }
   // i takes what b holds, each claim worth less by passing through one more mouth: kap by who b is to i
   function merge(st, i, b, kap, kOrder) {
     let got = 0; const qb = b * NS;
-    for (let s = 0; s < NS; s++) { const c = st.conf[qb + s]; if (c > 0 && learn(st, i, s, c * (s >= 16 ? kOrder : kap), st.hops[qb + s] + 1, st.org[qb + s], st.tob[qb + s], st.onode[qb + s])) got++; }
+    for (let s = 0; s < NS; s++) { const c = st.conf[qb + s]; if (c > 0 && learn(st, i, s, c * (s >= 16 ? kOrder : kap), st.hops[qb + s] + 1, st.org[qb + s], st.tob[qb + s], st.onode[qb + s], b)) got++; }
     return got;
   }
   // what a person's claims amount to, as alarm: water told of counts for more the nearer it is to where they stand;
@@ -474,6 +535,47 @@
     const lvl = st.A[i] >= 3 ? 3 : st.A[i] >= 2 ? 2 : 0;       // an event the first time a person is concerned, and the first time sure
     if (lvl > st.peak[i] || (kind === 'sees water' && st.peak[i] < 4)) { st.peak[i] = kind === 'sees water' ? 4 : lvl; st.lastEv[i] = ev(st, kind, i, cause, x); }
     return true;
+  }
+
+  // ---- an exchange (Pm.asking). A turn is an act of the engine: 'asks' (x: { of, s }), then what the one asked says,
+  // which is what he holds and no more: 'is answered' (x: { by, s, kind, sure, rem }) or 'is told it is nothing' (x: { by, s }).
+  // s: -1 "what is the matter?"; S_CALL or S_ABAN "where did you get those orders?" / "is there such an order?"
+  // j answers i's question (the event qe):
+  //   he carries an order (holds it at HELD or more): he gives it, with its source. From a crewman it passes as it always
+  //     did; from a passenger it now passes as the crew's word and not as a stranger's (kind 'order')
+  //   he is a crewman who holds no order, and knows of nothing or keeps it to himself: it is nothing, and an order the
+  //     asker held on hearsay is worth less for his saying so
+  //   otherwise he says what he has heard, as talk (kind 'talk'); the asker, still unsure of an order, has a question
+  //     for the next crewman by
+  function answer(st, i, j, s, qe) {
+    const Pm = st.P, pop = st.pop, crew = pop.role[j] >= ROLE.STEW, had = carries(st, i), qj = j * NS, qi = i * NS;
+    const so = st.conf[qj + S_ABAN] >= HELD ? S_ABAN : st.conf[qj + S_CALL] >= HELD ? S_CALL : -1;
+    const kap = Pm.flatTrust ? Pm.kCrew : pop.party[j] === pop.party[i] ? Pm.kParty : crew ? Pm.kCrew : Pm.kStranger;
+    if (so >= 0) {
+      merge(st, i, j, kap, crew ? 0.95 : Pm.kSourced);
+      st.lastEv[i] = ev(st, 'is answered', i, qe, { by: j, s: so, kind: 'order', sure: st.conf[qj + so], rem: st.hops[qj + so] });
+      if (!had && carries(st, i)) st.lastEv[i] = ev(st, 'gets the order', i, st.lastEv[i], j);
+      raise(st, i, alarmOf(st, i), st.lastEv[i], 'hears', j); st.doubt[i] = carries(st, i) || pop.role[i] > ROLE.P3 ? 0 : so + 1;   // too many mouths from the bridge to be sure of: a question for the next crewman by
+      return 'order';
+    }
+    if (crew && (Pm.crewQuiet || st.A[j] < 1.5)) {
+      if (s >= 16 && st.conf[qi + s] > 0 && st.conf[qi + s] < HELD) st.conf[qi + s] = Math.fround(st.conf[qi + s] * Pm.deny);
+      st.A[i] *= 0.5; st.told[i] = st.t; st.doubt[i] = 0;
+      st.lastEv[i] = ev(st, 'is told it is nothing', i, qe, { by: j, s });
+      return 'nothing';
+    }
+    let sb = s >= 16 ? s : -1, cb = sb >= 0 ? st.conf[qj + sb] : 0;   // what he has to say: of the order asked about, or else the surest thing he holds
+    if (!(cb > 0)) for (let z = 0; z < NS; z++) if (st.conf[qj + z] > cb) { cb = st.conf[qj + z]; sb = z; }
+    merge(st, i, j, kap, crew ? 0.95 : kap);
+    st.lastEv[i] = ev(st, 'is answered', i, qe, { by: j, s: sb, kind: 'talk', sure: cb, rem: sb >= 0 ? st.hops[qj + sb] : 0 });
+    raise(st, i, Math.max(alarmOf(st, i), Pm.noMood ? 0 : Math.min(2.4, 0.6 * kap * st.A[j])), st.lastEv[i], 'hears', j);
+    if (s >= 16 && !carries(st, i) && pop.role[i] <= ROLE.P3) st.doubt[i] = s + 1;
+    return 'talk';
+  }
+  // i puts a question to one of the crew standing by (a keyed draw among them)
+  function askCrew(st, i, a, s, purpose) {
+    const L = st.agg.crew[a], j = L[Math.floor(u01(st.sd[i], i, 0x41534B, st.cnt[i * 12 + purpose]) * L.length)];
+    return answer(st, i, j, s, ev(st, 'asks', i, st.lastEv[i], { of: j, s }));
   }
 
   function step(st) {
@@ -522,17 +624,41 @@
     for (let i = 0; i < N; i++) if (st.moving[i] && st.arr[i] <= st.t && !st.status[i]) { st.node[i] = st.next[i]; st.moving[i] = 0; }
     // what each slab holds, as this tick began
     g.cnt.fill(0); g.awake.fill(0); g.tellers.fill(0); g.best.fill(-1); g.tellP.fill(0); g.bestP.fill(-1); g.up.fill(0); g.knock.fill(-1); g.asleep.fill(0); g.calm.fill(0);
+    if (Pm.asking) for (let a = 0; a < G.n; a++) g.crew[a].length = 0;
+    const gated = Pm.gates && !!G.gates; if (gated) { g.keeper.fill(-1); g.wait.fill(0); g.waitWho.fill(-1); }
     for (let i = 0; i < N; i++) {
       if (st.status[i]) continue; const a = st.node[i];
       g.cnt[a]++;
       if (!st.awake[i]) { g.asleep[a]++; continue; }
       g.awake[a]++;
+      if (Pm.asking && pop.role[i] >= ROLE.STEW && !st.moving[i]) g.crew[a].push(i);   // a crewman here who can be asked
+      if (gated) {
+        if (pop.role[i] >= ROLE.STEW && !st.moving[i] && g.keeper[a] < 0 && st.conf[i * NS + S_ABAN] >= HELD) g.keeper[a] = i;   // a crewman here who holds the order to the boats
+        if (st.atGate[i]) { st.atGate[i] = 0; if (st.first[i] && st.conf[i * NS + S_ABAN] >= 0.5) { g.wait[a]++; if (g.waitWho[a] < 0) g.waitWho[a] = i; } }   // someone kept waiting here who has seen the water and has word of the boats
+      }
       if (pop.role[i] >= ROLE.STEW && (st.A[i] < 1.5 || (Pm.crewQuiet && !carries(st, i)))) g.calm[a] = 1;   // a crewman here who knows of nothing wrong (or, the crew keeping it to themselves, will say so)
       if (st.intent[i] === INT.UP) g.up[a]++;
       { const ci = carries(st, i) ? 1 : 0; if (st.A[i] >= 2 || ci) { g.tellers[a]++; const b = g.best[a]; if (b < 0 || st.A[i] + 2 * ci > st.A[b] + 2 * (carries(st, b) ? 1 : 0)) g.best[a] = i;
         // those a passenger hears: with the crew keeping it to themselves, not a crewman without the bridge's order
         if (!(Pm.crewQuiet && pop.role[i] >= ROLE.STEW && !ci)) { g.tellP[a]++; const bp = g.bestP[a]; if (bp < 0 || st.A[i] + 2 * ci > st.A[bp] + 2 * (carries(st, bp) ? 1 : 0)) g.bestP[a] = i; } } }
       if ((st.intent[i] === INT.ROUNDS || st.intent[i] === INT.MESSAGE) && !st.moving[i] && st.dwell[i] > st.t && g.knock[a] < 0) g.knock[a] = i;
+    }
+    // ---- the gates (Pm.gates). The men who keep them are not people of this engine [stand-in]: a gate hears the order
+    // to the boats when a crewman who holds it stands there, and is then open to the women and children (to all, where
+    // the rule at the boats is "fill her", or where there are no boats). It is open to all when the water is a foot deep
+    // at it, when enough of those kept waiting there have seen the water themselves and have word of the boats (it is
+    // forced), and when no boat is left to keep anyone for
+    if (gated) {
+      const Pb = st.boats, only = !!Pb && (Pb.rule.S !== 'fill' || Pb.rule.P !== 'fill'); let none = !!Pb && Pb.callT >= 0;
+      if (none) for (let q = 0; q < 4 && none; q++) if (boatLeft(st, q)) none = false;
+      if (none && !st.gatesFree) { st.gatesFree = 1; let ch = 0; for (const a of G.gates) if (st.gate[a] < 2) { st.gate[a] = 2; ch++; } if (ch) { st.version++; ev(st, 'the gates are thrown open', -1, st.bridge.lastEv, ch); } }
+      else if (!none) for (const a of G.gates) {
+        const was = st.gate[a]; if (was === 2) continue;
+        if (W.depth[row * W.n + a] > Pm.slowDepth) { st.gate[a] = 2; ev(st, 'a gate is left to the water', g.waitWho[a], g.waitWho[a] >= 0 ? st.lastEv[g.waitWho[a]] : -1, a); }
+        else if (g.wait[a] >= Pm.gateForce) { st.gate[a] = 2; ev(st, 'a gate is forced', g.waitWho[a], st.lastEv[g.waitWho[a]], g.wait[a]); }
+        else if (g.keeper[a] >= 0 && was < (only ? 1 : 2)) { st.gate[a] = only ? 1 : 2; ev(st, 'a gate is opened', g.keeper[a], st.lastEv[g.keeper[a]], only ? 'to the women and children' : 'to all'); }
+        if (st.gate[a] !== was) st.version++;
+      }
     }
     const x5 = [0, 0, 0, 0, 0], rates = [0, 0, 0];
     for (let i = 0; i < N; i++) {
@@ -569,17 +695,21 @@
         if (c > Pm.beatSee && (c >= 2 || st.t - st.told[i] > Pm.habit) && raise(st, i, c >= 2 ? 2.1 : Math.min(1.9, 1 + 0.4 * c), -1, 'feels the engines change', a) && was < 1 && st.A[i] < 2 && st.t - st.tFelt[i] > Pm.habit) { st.tFelt[i] = st.t; st.lastEv[i] = ev(st, 'feels the engines change', i, -1, a); }
         if (shock) { const c2 = shock * shockAt(a), w2 = st.A[i]; if (c2 > 0.1 && raise(st, i, Math.min(2.2, 1 + 1.5 * c2), -1, 'feels a shock', a) && w2 < 1 && st.A[i] < 2) st.lastEv[i] = ev(st, 'feels a shock', i, -1, a); }
         // someone uneasy asks a crewman who knows of nothing wrong, and is told so
-        if (st.A[i] >= 1 && st.A[i] < 2.5 && r <= ROLE.P3 && g.calm[a] && clock(st, i, 8, Pm.reassure)) { st.A[i] *= 0.5; st.told[i] = st.t; st.lastEv[i] = ev(st, 'is told it is nothing', i, st.lastEv[i]); }
+        if (st.A[i] >= 1 && st.A[i] < 2.5 && r <= ROLE.P3 && (Pm.asking ? g.crew[a].length > 0 : g.calm[a]) && clock(st, i, 8, Pm.reassure)) { if (Pm.asking) askCrew(st, i, a, -1, 8); else { st.A[i] *= 0.5; st.told[i] = st.t; st.lastEv[i] = ev(st, 'is told it is nothing', i, st.lastEv[i]); } }
       }
       // ---- what others give them
       const quiet = Pm.crewQuiet && r <= ROLE.P3, T = (quiet ? g.tellP[a] : g.tellers[a]) - (st.A[i] >= 2 || carries(st, i) ? 1 : 0), b = quiet ? g.bestP[a] : g.best[a];
       if (T > 0 && b >= 0 && b !== i && clock(st, i, 5, Pm.talk * (T > 3 ? 3 : T))) {
         const crewTold = pop.role[b] >= ROLE.STEW, kap = Pm.flatTrust ? Pm.kCrew : pop.party[b] === pop.party[i] ? Pm.kParty : crewTold ? Pm.kCrew : Pm.kStranger;
-        const had = carries(st, i);
+        const had = carries(st, i), so = st.conf[b * NS + S_ABAN] > st.conf[b * NS + S_CALL] ? S_ABAN : S_CALL;
+        if (Pm.asking && r <= ROLE.P3 && !crewTold && !had && st.conf[b * NS + so] * (st.conf[b * NS + so] >= HELD ? Pm.kSourced : kap) > st.conf[i * NS + so] + 1e-6) answer(st, i, b, so, ev(st, 'asks', i, st.lastEv[b], { of: b, s: so }));   // an order from a passenger's mouth, surer than what they hold: "Where did you get those orders?"
+        else {
         merge(st, i, b, kap, crewTold ? 0.95 : kap);                 // facts: the claims b holds
         if (!had && carries(st, i)) st.lastEv[i] = ev(st, 'gets the order', i, st.lastEv[b], b);
         raise(st, i, Math.max(alarmOf(st, i), Pm.noMood ? 0 : Math.min(2.4, 0.6 * kap * st.A[b])), st.lastEv[b], 'hears', b);   // and mood, which alone never makes anyone sure
+        }
       }
+      if (st.doubt[i]) { if (carries(st, i)) st.doubt[i] = 0; else if (g.crew[a].length > 0 && clock(st, i, 10, Pm.ask)) askCrew(st, i, a, st.doubt[i] - 1, 10); }   // an order held on hearsay: the next crewman by is asked
       { const pt = pop.parties[pop.party[i]]; if (pt.mem.length > 1 && !Pm.noParty) for (const j of pt.mem) if (j !== i && !st.status[j] && st.awake[j] && !st.moving[j] && st.node[j] === a && st.A[j] > st.A[i] + 0.3) { if (clock(st, i, 6, Pm.partyTalk)) { merge(st, i, j, Pm.kParty, Pm.kParty); raise(st, i, Math.max(alarmOf(st, i), Pm.kParty * st.A[j]), st.lastEv[j], 'hears', j); } break; } }
       const upShare = Pm.noCrowd ? 0 : g.awake[a] > 1 ? g.up[a] / g.awake[a] : 0;
       if (upShare > 0.3 && st.A[i] < 3) st.A[i] += Pm.crowdRate * upShare * DT;
@@ -604,14 +734,14 @@
       }
       if (r === ROLE.DECK && st.first[i] && st.intent[i] === INT.IDLE && st.due[i] < 0) { st.intent[i] = INT.REPORT; st.due[i] = 0; st.lastEv[i] = ev(st, 'goes to report', i, st.lastEv[i]); }
       if (r === ROLE.STEW && st.intent[i] !== INT.ROUNDS && st.intent[i] !== INT.REPORT && st.idx[i] === 0) {
-        if (carries(st, i)) { st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'ordered'); }
+        if (carries(st, i)) { if (pop.sec[i].length) { st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'ordered'); } else { st.intent[i] = INT.UP; st.idx[i] = 99; st.lastEv[i] = ev(st, 'goes up', i, st.lastEv[i], 'ordered'); } }   // a steward with no section of cabins goes up
         else if (st.first[i] && st.due[i] < 0) {
           st.due[i] = 0;
-          const sleepers = st.agg.asleep[pop.sec[i][0]] + st.agg.asleep[pop.sec[i][1]], unknown = st.bridge.known[G.zone[a]] < 0 ? 1 : 0;
-          const c = decide(st, 'duty', i, ['report', 'rouse'], [Pm.dutyReport, 1 - Pm.dutyReport], { reach: sleepers + 200 * unknown, sleepers, unknown, A: st.A[i] });
+          let sleepers = 0; for (const b of pop.sec[i]) sleepers += st.agg.asleep[b]; const unknown = st.bridge.known[G.zone[a]] < 0 ? 1 : 0;
+          const c = Pm.roundsOnOrder ? (pop.sec[i].includes(a) ? 1 : 0) : !pop.sec[i].length ? 0 : decide(st, 'duty', i, ['report', 'rouse'], [Pm.dutyReport, 1 - Pm.dutyReport], { reach: sleepers + 200 * unknown, sleepers, unknown, A: st.A[i] });   // on his own section's water he rouses his people; a steward with no section reports
           if (c === 0) { st.intent[i] = INT.REPORT; st.lastEv[i] = ev(st, 'goes to report', i, st.lastEv[i]); }
           else { st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'his own'); }
-        } else if (st.A[i] >= 3 && st.due[i] < 0) { st.due[i] = 0; st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'on word'); }
+        } else if (!Pm.roundsOnOrder && st.A[i] >= 3 && st.due[i] < 0) { st.due[i] = 0; st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'on word'); }
       }
       // ---- carrying out what they are about
       const it = st.intent[i];
@@ -653,7 +783,7 @@
           if (st.prep[i] > st.t && d <= Pm.slowDepth) continue;
           st.ready[i] = 1;
         }
-        hop(st, i, field(st, 'up', G.muster));
+        hop(st, i, field(st, 'up', G.muster, st.wt[i]));
         continue;
       }
       if (it === INT.LOOK) { if (st.node[i] !== st.target[i]) { if (!goTo(st, i, st.target[i])) st.intent[i] = INT.HOME; } else if (st.dwell[i] <= 0) st.dwell[i] = st.t + Pm.lookDwell; else if (st.dwell[i] <= st.t) { st.dwell[i] = 0; st.intent[i] = st.A[i] >= 2.5 ? INT.IDLE : INT.HOME; } if (st.intent[i] === INT.LOOK) continue; }
@@ -679,7 +809,7 @@
       if (kid && pt.mem.some(j => j !== i && !st.status[j] && !pop.child[j] && st.intent[j] !== INT.DONE)) continue;   // a child waits for its own
       if (st.intent[i] === INT.IDLE && st.A[i] < 2.5 && clock(st, i, 2, rates[0] / (1 << (st.looks[i] > 6 ? 6 : st.looks[i])))) {
         st.looks[i]++;                            // each look that finds nothing halves the wish to look again
-        const opts = G.nbr[a].filter(e => (e.kind === 0 || e.kind === 3 || e.kind === 1) && !st.blocked[e.to]);
+        const opts = G.nbr[a].filter(e => (e.kind === 0 || e.kind === 3 || e.kind === 1) && !st.blocked[e.to] && !(st.wt[i] && e.g && !admits(st.gate[a], st.wt[i])));
         if (opts.length) { st.target[i] = opts[Math.floor(u01(st.sd[i], i, 0x4C4F4F, st.cnt[i * 12 + 2]) * opts.length)].to; st.intent[i] = INT.LOOK; st.dwell[i] = 0; ev(st, 'goes to look', i, st.lastEv[i], st.target[i]); }
         continue;
       }
@@ -709,12 +839,12 @@
   const isMan = (pop, i) => pop.sex[i] === 1 && !pop.child[i];
   function enqueue(st, i, g, j) { st.queued[i] = 1; st.qg[i] = g; st.bq[g][j].push(i); }
   function unqueue(st, i) { const g = st.qg[i], L = st.queued[i] === 2 ? st.hp[g] : st.bq[g][isMan(st.pop, i) ? 1 : 0], k = L.indexOf(i); if (k >= 0) L.splice(k, 1); st.queued[i] = 0; }
-  function toQuarters(st, i, mask) { const G = st.G; return hop(st, i, field(st, 'boats' + mask, st.btar[mask] || (st.btar[mask] = G.muster.filter(m => (mask >> quarter(G, m)) & 1)))); }
+  function toQuarters(st, i, mask) { const G = st.G; return hop(st, i, field(st, 'boats' + mask, st.btar[mask] || (st.btar[mask] = G.muster.filter(m => (mask >> quarter(G, m)) & 1)), st.wt[i])); }
   function onBoatDeck(st, i, a) {
     const G = st.G, pop = st.pop, Pb = st.boats, PB = st.PB, Pm = st.P, g = quarter(G, a), r = pop.role[i], man = isMan(pop, i);
     if (G.fl[a] !== 8) {                            // below again, on the way between the forward boats and the after ones
       let mask = 0; for (let q = 0; q < 4; q++) if (boatLeft(st, q)) mask |= 1 << q;
-      if (mask) toQuarters(st, i, mask); else hop(st, i, field(st, 'up', G.muster));
+      if (mask) toQuarters(st, i, mask); else hop(st, i, field(st, 'up', G.muster, st.wt[i]));
       return;
     }
     let loading = false, gone = 0;
@@ -936,6 +1066,7 @@
   // night, not where the water really is. The law, a table, Jev, a language model and the player all sit in the same
   // seat and answer from the same view, so one can take over from another at any tick and nothing shows.
   const DECK_WORD = ['the tank top', 'G deck', 'F deck', 'E deck', 'D deck', 'C deck', 'B deck', 'A deck', 'the boat deck'];
+  const DOING = ['nothing in particular', 'gone to look', 'gone to find their own people', 'going up', 'on his rounds, rousing passengers', 'on his way to the bridge to report', 'carrying an order', 'going back to their berth', 'on the boat deck', 'gone below to sound the ship', 'sent for by the bridge'];
   function seatView(st, i) {
     const G = st.G, pop = st.pop, a = st.node[i], q = i * NS, r = pop.role[i], d = depthAt(st, a), tl = st.tilt || 0;
     const pt = pop.parties[pop.party[i]], withMe = pt.mem.filter(j => j !== i && !st.status[j] && st.node[j] === a && !st.moving[j]).length, alive = pt.mem.filter(j => j !== i && !st.status[j]).length;
@@ -953,8 +1084,37 @@
       who, where: DECK_WORD[G.fl[a]] + ', near ' + PLACE[G.zone[a]], awake: !!st.awake[i],
       state: st.A[i] >= 4 ? 'has seen the water' : st.A[i] >= 3 ? 'believes the ship is in danger' : st.A[i] >= 2 ? 'is worried' : st.A[i] >= 1 ? 'is uneasy' : 'has no reason to think anything is wrong',
       sees, holds, own: alive === 0 ? 'travelling alone' : withMe === alive ? 'their party of ' + (alive + 1) + ' is together here' : (alive - withMe) + ' of their party of ' + (alive + 1) + ' are elsewhere',
-      doing: ['nothing in particular', 'gone to look', 'gone to find their own people', 'going up', 'on his rounds, rousing passengers', 'on his way to the bridge to report', 'carrying an order', 'going back to their berth', 'on the boat deck', 'gone below to sound the ship', 'sent for by the bridge'][st.intent[i]],
+      doing: DOING[st.intent[i]],
     };
+  }
+  // A person's night so far, for a card (the chosen person in the picture): what they perceived themselves, what they
+  // hold and whose word it was, whom they asked and what they were told, what they did, and where their own people are.
+  // Plain data and plain words, all of it the engine's: nothing here is a line anyone said (crowd/words.js writes those).
+  const whoIs = (st, j) => { const pop = st.pop, r = pop.role[j]; return j === st.N ? 'the bridge' : r <= ROLE.P3 ? (pop.child[j] ? 'a child' : pop.sex[j] ? 'a man' : 'a woman') + ', ' + ROLE_NAME[r] : r === ROLE.STEW ? 'a steward' : r === ROLE.OFF ? "a ship's officer" : 'one of the ' + ROLE_NAME[r]; };
+  const SAW = { 'sees water': 1, 'feels the slope': 1, 'lights out': 1, 'feels a shock': 1, 'feels the engines change': 1, 'sees the boats filling': 1 };
+  function story(st, i) {
+    const G = st.G, pop = st.pop, q = i * NS, a = st.node[i], v = seatView(st, i), at = (b) => DECK_WORD[G.fl[b]] + ', near ' + PLACE[G.zone[b]];
+    const saw = [], turns = [], did = [];
+    for (const e of st.events) {
+      if (e.i !== i) continue; const x = e.x;
+      if (SAW[e.kind]) saw.push({ t: e.t, what: e.kind === 'sees water' ? 'saw water' + (typeof x === 'number' && x >= 0 ? ' on ' + at(x) : '') : e.kind === 'feels the slope' ? 'felt her slope, ' + (+x).toFixed(1) + ' degrees' : e.kind === 'lights out' ? 'the lights went out' : e.kind === 'feels a shock' ? 'felt a shock' : e.kind === 'feels the engines change' ? 'felt the engines change' : 'saw a boat being filled' });
+      else if (e.kind === 'wakes') saw.push({ t: e.t, what: 'was woken' + (x === 'water' ? ' by water' : x === 'slope' ? ' by her slope' : x === 'engines' ? ' by the engines' : x === 'shock' ? ' by a shock' : x === 'knock' ? ' by a knock at the door' : x === 'kin' ? ' by one of their own' : x === 'noise' ? ' by the noise of people about' : x === 'called' ? ' by the call for all hands' : x === 'the telegraph' ? ' by the telegraph' : '') });
+      else if (e.kind === 'asks') turns.push({ t: e.t, what: 'asked ' + whoIs(st, x.of) + (x.s < 0 ? ' what was the matter' : pop.role[x.of] <= ROLE.P3 ? ' where he had the order' : ' whether there was such an order'), with: x.of });
+      else if (e.kind === 'is answered') turns.push({ t: e.t, what: x.kind === 'order' ? 'was given the order by ' + whoIs(st, x.by) + ', who held it at ' + x.rem + (x.rem === 1 ? ' remove' : ' removes') + ' from the bridge' : 'was told what ' + whoIs(st, x.by) + ' had heard, and no more', with: x.by });
+      else if (e.kind === 'is told it is nothing') turns.push({ t: e.t, what: 'was told it was nothing' + (x && x.by >= 0 ? ' by ' + whoIs(st, x.by) : ''), with: x ? x.by : -1 });
+      else if (e.kind === 'hears') turns.push({ t: e.t, what: 'was made ' + (st.tSure[i] >= 0 && e.t >= st.tSure[i] ? 'sure' : 'uneasy') + ' by what ' + (typeof x === 'number' && x >= 0 ? whoIs(st, x) : 'someone') + ' said', with: typeof x === 'number' ? x : -1 });
+      else if (e.kind === 'gets the order') did.push({ t: e.t, what: 'held the order to go up, from ' + (typeof x === 'number' && x >= 0 ? whoIs(st, x) : 'the bridge') });
+      else did.push({ t: e.t, what: e.kind + (typeof x === 'string' ? ' (' + x + ')' : '') });
+    }
+    const believed = [];
+    for (let s2 = 0; s2 < NS; s2++) { const c = st.conf[q + s2]; if (!(c > 0)) continue; const via = st.via[q + s2], org = st.org[q + s2];
+      believed.push({ subject: s2 < 16 ? 'water in ' + PLACE[s2] : s2 === S_CALL ? 'the order to go up' : 'the order to the boats', sure: +c.toFixed(2), removes: st.hops[q + s2], minutesAgo: +((st.t - st.tgot[q + s2]) / 60).toFixed(1),
+        from: via >= 0 ? whoIs(st, via) : st.hops[q + s2] === 0 && s2 < 16 ? 'their own eyes' : s2 >= 16 ? (st.hops[q + s2] === 0 ? "the bridge's own voice" : 'what they saw on deck') : 'their own eyes', fromId: via, first: org === st.N ? 'the bridge' : org === i ? 'themselves' : org >= 0 ? whoIs(st, org) : 'nobody known', firstId: org }); }
+    const STATUS = ['aboard', 'lost below', 'went down with her', 'in a boat'], own = [];
+    for (const j of pop.parties[pop.party[i]].mem) if (j !== i) { const b = st.node[j], aboard = st.status[j] === 0;
+      own.push({ id: j, who: whoIs(st, j), status: STATUS[st.status[j]], awake: !!st.awake[j], where: aboard ? at(b) : null, here: aboard && b === a && !st.moving[j], below: aboard && G.fl[b] < G.fl[a], decks: aboard ? G.fl[a] - G.fl[b] : 0, doing: aboard ? (st.awake[j] ? DOING[st.intent[j]] : 'asleep') : null }); }
+    const below = own.filter(o => o.below).length, apart = own.filter(o => o.status === 'aboard' && !o.here).length;
+    return { id: i, who: v.who, where: v.where, status: STATUS[st.status[i]], awake: v.awake, state: v.state, doing: v.doing, sees: v.sees, saw, believed, turns, did, own, below, apart, leftAlone: !!st.leftAlone[i], boat: st.boatOf && st.boatOf[i] >= 0 ? st.boatOf[i] : -1 };
   }
   // the same as a block of plain words, third person, for a model's state
   function seatText(v, doing) {
@@ -992,5 +1152,5 @@
   function fates(st) { const f = new Float64Array(st.N * 2); for (let i = 0; i < st.N; i++) { f[2 * i] = st.status[i] === 1 ? 1 : st.status[i] === 3 ? 3 : st.tUp[i] >= 0 ? 2 : 0; f[2 * i + 1] = st.status[i] === 1 ? st.tLost[i] : st.status[i] === 3 ? st.tBoat[i] : st.tUp[i] >= 0 ? st.tUp[i] : 0; } return f; }
   function differ(a, b, slack) { let n = 0; for (let i = 0; i < a.length / 2; i++) if (a[2 * i] !== b[2 * i] || Math.abs(a[2 * i + 1] - b[2 * i + 1]) > (slack || 300)) n++; return n; }
 
-  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, watchCues, sight, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
+  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, story, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, answer, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, watchCues, sight, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
 });

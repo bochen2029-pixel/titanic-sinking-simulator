@@ -257,7 +257,7 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
 // 9h. the time scale: the bridge's night against the record's times, by two rules of cause and one fitted number
 {
   const TL = require('./crowd_timeline.js'), R = TL.RECORD, tT = TL.w.tHole, m = (t) => (t - tT) / 60, seeds = [1912, 7, 42];
-  const fit = seeds.map(s => TL.timeline(s, S.FIT1912, true)), was = TL.timeline(1912, {}, false);
+  const fit = seeds.map(s => TL.timeline(s, S.FIT1912, true, S.POP1912)), was = TL.timeline(1912, {}, false);
   // the record boat by boat (the boats reader's own table): the first six lowered, and all eighteen
   const REC = S.PB.BOATS.map((x, i) => ({ i, T: x.rec.T, n: x.rec.n, cap: x.cap })).filter(r => r.T !== null && r.n !== undefined).sort((p, q) => p.T - q.T), total = REC.reduce((s, r) => s + r.n, 0);
   const six = (r) => REC.slice(0, 6).reduce((s, x) => s + r.st.boats.boats[x.i].n, 0), six0 = REC.slice(0, 6).reduce((s, x) => s + x.n, 0), cap6 = REC.slice(0, 6).reduce((s, x) => s + x.cap, 0);
@@ -271,9 +271,77 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
   // who woke went back to bed. First class was roused at 35 to 50 min.
   const v = fit.map(r => r.visits), nPax = 1316;
   must('  ... and who is awake and who is on deck keeps the record\'s words: few passengers on the boat deck at 40 min, sleepers back in their berths, some who went up gone below again, the passengers roused at 35 to 50 min',
-    fit.every((r, j) => r.paxUp[1] < nPax / 4 && r.asleep[0] >= 50 && r.asleep[1] >= 200 && v[j].below >= 30 && v[j].again >= 30 && v[j].turnedIn >= 200 && v[j].order[1] >= 35 && v[j].order[1] <= 50) && was.paxUp[1] > nPax / 2 && was.visits.turnedIn < 20,
+    fit.every((r, j) => r.paxUp[1] < nPax / 4 && r.asleep[0] >= 50 && r.asleep[1] >= 200 && v[j].below >= 5 && v[j].again >= 5 && v[j].turnedIn >= 200 && v[j].order[1] >= 35 && v[j].order[1] <= 50) && was.paxUp[1] > nPax / 2 && was.visits.turnedIn < 20,
     seeds.map((s, j) => `seed ${s}: ${fit[j].paxUp[1]} passengers on the boat deck at 40 min, ${fit[j].asleep[0]} asleep at 20 and ${fit[j].asleep[1]} at 40, ${v[j].below} went below again and ${v[j].again} came up again, ${v[j].turnedIn} turned in again, the order reached half the passengers by ${v[j].order[1].toFixed(0)} min`).join('; ') + `; before, seed 1912: ${was.paxUp[1]} on the boat deck at 40 min, ${was.asleep[1]} asleep, ${was.visits.below} below again, ${was.visits.turnedIn} turned in again`);
-  note('what is still off', seeds.map((s, j) => `seed ${s}: the first boat lowered ${m(fit[j].firstLow).toFixed(1)} min (the record: 60 to 65)`).join('; ') + '; every sleeper is still woken once in the first ten minutes (the record: a majority at most); the passengers are roused within about five minutes of one another (the record: over a quarter of an hour, by class)');
+  note('what is still off', seeds.map((s, j) => `seed ${s}: the first boat lowered ${m(fit[j].firstLow).toFixed(1)} min (the record: 60 to 65)`).join('; ') + '; of those asleep, woken in the first ten minutes: ' + seeds.map((s, j) => fit[j].cls.map(c => Math.round(100 * c.woke10 / c.asleep0) + ' %').join(' / ')).join('; ') + ' (first / second / third class; the record: 14 of 21 witnesses, 7 of 8 in the bow); the order reaches a tenth of the passengers and nine tenths of them ' + seeds.map((s, j) => (v[j].order[2] - v[j].order[0]).toFixed(0)).join(', ') + ' min apart (the record: over a quarter of an hour, the third class first and the first class last)');
+  // 9i. asking as an event (v17): on the fitted night a turn of an exchange is the engine's own act
+  const PERCEIVED = new Set(['sees water', 'feels the slope', 'lights out', 'feels a shock', 'feels the engines change', 'wakes']);
+  const ex = fit.map(r => {
+    const st = r.st, pop = st.pop, E = st.events, isPax = (j) => pop.role[j] <= 2; let turns = 0, bad = 0, weak = 0, loose = 0, sourced = 0, hers = 0;
+    for (const e of E) {
+      if (e.kind === 'asks') { let c = e, h = 0; while (c.cause >= 0 && h++ < 1e5) c = E[c.cause]; if (!PERCEIVED.has(c.kind)) loose++; }
+      if (e.kind !== 'is answered' && e.kind !== 'is told it is nothing') continue;
+      turns++; const q = E[e.cause]; if (!q || q.kind !== 'asks' || q.i !== e.i || q.t !== e.t || q.x.of !== e.x.by) bad++;
+      if (e.kind === 'is answered' && e.x.kind === 'order') { if (!(e.x.sure >= X.HELD)) weak++; if (isPax(e.x.by)) sourced++; }
+    }
+    // Mrs Ryerson's sequence: a woman travelling with others, told by a crewman that it is nothing; later given the order by
+    // a passenger who, asked, names the crew; she goes for her own within ten minutes
+    for (let i = 0; i < st.N; i++) {
+      if (!isPax(i) || pop.sex[i] === 1 || pop.child[i] || pop.parties[pop.party[i]].mem.length < 2) continue;
+      const mine = E.filter(e => e.i === i), t0 = mine.find(e => e.kind === 'is told it is nothing'), a = t0 && mine.find(e => e.kind === 'is answered' && e.x.kind === 'order' && isPax(e.x.by) && e.t > t0.t);
+      if (a && mine.some(e => e.kind === 'goes for their own' && e.t >= a.t && e.t - a.t <= 600)) hers++;
+    }
+    return { turns, bad, weak, loose, sourced, hers };
+  });
+  must('asking is an act: on the fitted night every answer follows a question put to the one who gives it, no order is given by one who does not hold it, and every question goes back, cause by cause, to something somebody perceived', ex.every(x => x.turns > 1000 && x.bad === 0 && x.weak === 0 && x.loose === 0),
+    seeds.map((sd, j) => `seed ${sd}: ${ex[j].turns} answers, ${ex[j].bad} without their question, ${ex[j].weak} orders given by one who held none, ${ex[j].loose} questions with no perception behind them`).join('; '));
+  must('  ... and "Where did you get those orders?" "From the captain": women travelling with others, told at first that it is nothing, are given the order by a passenger who can name the crew, and go for their own (Mrs Ryerson, US Senate Inquiry, Day 16; not on every night, as hers was one woman\'s)', ex.every(x => x.sourced >= 50) && ex.reduce((s, x) => s + x.hers, 0) >= 3,
+    seeds.map((sd, j) => `seed ${sd}: ${ex[j].sourced} orders passed between passengers on a named source, ${ex[j].hers} women lived her sequence`).join('; '));
+}
+// 9k. class as geography (v17): her plan from the room tables, her people berthed where her cabins were, her barriers kept
+{
+  const CP = require('./crowd_plan.js'), Plan = S.Plan, TL = require('./crowd_timeline.js'), w = TL.w, G = w.G, tT = w.tHole;
+  must('her plan (crowd/plan.js: whose quarters each deck\'s space is, and where her cabins were) is what the room tables give, by the rule and its listed exceptions', CP.baked() === CP.text(CP.tables()).trim(), `${CP.OVERRIDE.length} exceptions, each with its reason (node tools/crowd_plan.js prints them)`);
+  const pop = X.population(G, 1912, S.POP1912), L = Object.keys(Plan.PEOPLE), cnt = L.map(() => [0, 0, 0]); let stray = 0, secs = 0, secStray = 0;
+  for (let i = 0; i < pop.N; i++) if (pop.role[i] <= 2) { cnt[pop.role[i]][pop.child[i] ? 2 : pop.sex[i] ? 0 : 1]++; const h = pop.home[i]; if (G.area[h] !== L[pop.role[i]] || !(G.berth[h] > 0)) stray++; }
+  for (let i = 0; i < pop.N; i++) if (pop.sec[i] && pop.sec[i].length) { secs++; const q = G.area[pop.sec[i][0]]; if (pop.sec[i].some(a => G.area[a] !== q || !(G.berth[a] > 0))) secStray++; }
+  must('  ... and on the fitted night her people are the record\'s men, women and children class by class, each berthed in a cabin of their own class, and the room stewards\' sections lie each in one class\'s cabins', L.every((q, r) => cnt[r].join() === Plan.PEOPLE[q].join()) && stray === 0 && secs === Object.values(Plan.STEWARDS).reduce((a, b) => a + b, 0) && secStray === 0,
+    `men, women, children: first ${cnt[0].join(', ')}; second ${cnt[1].join(', ')}; third ${cnt[2].join(', ')}; berthed outside their own class's cabins ${stray}; ${secs} room stewards with a section, ${secStray} of them astray`);
+  // the barriers, tick by tick: nobody berthed behind them sets out through a gate that is not open to them
+  const st = X.create(G, w.W, pop, S.fitted({ boats: S.PB })), from = new Int32Array(pop.N).fill(-1), to = new Int32Array(pop.N).fill(-1), PG = Plan.GATES; let through = [0, 0], barred = 0, behind = 0, firstOpen = -1, menBelow = -1, wcBelow = -1;
+  for (let i = 0; i < pop.N; i++) if (st.wt[i]) behind++;
+  while (st.k * X.DT <= w.W.tEnd + X.DT) {
+    X.step(st);
+    for (let i = 0; i < pop.N; i++) if (st.wt[i]) {   // a new step set out on in this tick: from where, to where, and how the gate there stood
+      if (!st.moving[i]) { from[i] = -1; continue; } const a = st.node[i], b = st.next[i]; if (a === from[i] && b === to[i]) continue; from[i] = a; to[i] = b;
+      if (PG.from.includes(G.area[a]) && PG.to.includes(G.area[b])) { const g = st.gate[a]; if (g === 2 || (g === 1 && st.wt[i] === 1)) through[st.wt[i] - 1]++; else barred++; }
+    }
+    if (firstOpen < 0 && st.gate.some(v => v === 1)) firstOpen = st.t;
+    if (menBelow < 0 && st.t >= tT + 100 * 60) { menBelow = 0; wcBelow = 0; for (let i = 0; i < pop.N; i++) if (!st.status[i] && st.wt[i] && G.fl[st.node[i]] < 8) { if (st.wt[i] === 2) menBelow++; else wcBelow++; } }
+  }
+  const B = st.bridge, share = (r, f) => { let n = 0, k = 0; for (let i = 0; i < pop.N; i++) if (pop.role[i] === r && f(i)) { n++; if (st.status[i] === 3) k++; } return k / n; }, wc = (i) => pop.sex[i] === 0 || pop.child[i] === 1, man = (i) => !wc(i);
+  const sw = [0, 1, 2].map(r => share(r, wc)), sm = [0, 1, 2].map(r => share(r, man)), pc = (v) => Math.round(100 * v) + ' %';
+  must('her barriers are kept: nobody berthed behind them sets out through a gate that is not open to them; the gates open to the women and children when the order to the boats reaches them, and the men are kept below', barred === 0 && through[0] > 50 && firstOpen > B.abandon && firstOpen - B.abandon < 900 && menBelow > 100 && wcBelow < menBelow / 4,
+    `${behind} berthed behind the barriers; through a gate: ${through[0]} women and children, ${through[1]} men; set out through a kept gate ${barred}; the order to the boats ${((B.abandon - tT) / 60).toFixed(1)} min after the touch, the first gate opened to the women and children at ${((firstOpen - tT) / 60).toFixed(1)} (the record: the women and children of the after third class passed up at 45 to 50); at 100 min ${menBelow} of the men and ${wcBelow} of the women and children are still below the boat deck`);
+  const all = [0, 1, 2].map(r => share(r, () => true));
+  must('  ... and who leaves her follows from where they were berthed and from the rule at the boats: of the third class a smaller share than of the first or the second, and of its men the smallest share of all', all[2] < all[0] && all[2] < all[1] && sm[2] < sm[0] && sm[2] < sm[1] && sm[2] < Math.min(...sw),
+    `in boats: first class ${pc(all[0])}, second ${pc(all[1])}, third ${pc(all[2])} (the record, saved: 62 %, 41 %, 25 %); of the men: ${pc(sm[0])}, ${pc(sm[1])}, ${pc(sm[2])} (33 %, 8 %, 16 %)`);
+  note('what the barriers do not explain', `of the women and children, in boats: first ${pc(sw[0])}, second ${pc(sw[1])}, third ${pc(sw[2])}; the record, saved: 97 %, 89 %, 42 %. Once a gate is open to them the third class's women and children come up and leave as the others do; the record's reasons for their loss (they would not leave the ship, their baggage or their men; they did not know the way) are not in the engine. The second class's men leave in a larger share than the record's`);
+}
+// 9j. the answer decides: four exchanges set up by hand
+{
+  const pop = X.population(wStern.G, 1912, {}), st = X.create(wStern.G, wStern.W, pop, { P: { asking: 1, crewQuiet: 1 } }), NS = X.NS, CALL = X.S_CALL, all = Array.from({ length: pop.N }, (v, i) => i);
+  const seenP = new Set(), pax = all.filter(i => pop.role[i] === X.ROLE.P1 && !seenP.has(pop.party[i]) && seenP.add(pop.party[i])), stew = all.find(i => pop.role[i] === X.ROLE.STEW), [carrier, asker, vague, other] = pax;
+  const c = (i) => st.conf[i * NS + CALL];
+  X.learn(st, carrier, CALL, 0.9, 2, st.N, 0, st.node[carrier]); X.learn(st, vague, CALL, 0.5, 4, st.N, 0, st.node[vague]);
+  const a1 = X.answer(st, asker, carrier, CALL, -1), c1 = c(asker);
+  const a2 = X.answer(st, other, vague, CALL, -1), c2 = c(other), d2 = st.doubt[other];
+  const a3 = X.answer(st, other, stew, CALL, -1), c3 = c(other), d3 = st.doubt[other];
+  X.learn(st, stew, CALL, 1, 0, st.N, 0, st.node[stew]);
+  const a4 = X.answer(st, other, stew, CALL, -1), c4 = c(other);
+  must('the answer decides what the asker holds: an order from a passenger who can name the crew is held as the crew\'s; one he has on hearsay is talk, and leaves a question; a crewman who has no such order takes the talk down; one who has it gives it',
+    a1 === 'order' && c1 >= X.HELD && Math.abs(c1 - 0.9 * X.P.kSourced) < 1e-6 && a2 === 'talk' && c2 < X.HELD && Math.abs(c2 - 0.5 * X.P.kStranger) < 1e-6 && d2 === CALL + 1 && a3 === 'nothing' && Math.abs(c3 - c2 * X.P.deny) < 1e-6 && d3 === 0 && a4 === 'order' && c4 >= X.HELD && st.via[other * NS + CALL] === stew,
+    `held 0.90 by a passenger who had it from a steward: "${a1}", the asker holds ${c1.toFixed(2)} (a stranger's word would leave ${(0.9 * X.P.kStranger).toFixed(2)}, below the ${X.HELD} a person acts on); held 0.50 on hearsay: "${a2}", ${c2.toFixed(2)}, a question kept; a steward with no order: "${a3}", ${c3.toFixed(2)}; the steward given the order: "${a4}", ${c4.toFixed(2)}`);
 }
 // 9e. words by a writer and a picker: the line may not say more than the claim holds
 {

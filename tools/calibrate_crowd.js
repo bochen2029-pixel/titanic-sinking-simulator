@@ -20,7 +20,7 @@ const KEYS = ['boardBase', 'boardSlope', 'boardFrom', 'boardFull', 'boardSeen', 
 const STEP = { boardBase: 1, boardSlope: 1.5, boardFrom: 0.5, boardFull: 0.5, boardSeen: 0.75, boardGone: 0.5 };
 const ok = (p) => p.boardFull >= p.boardFrom + 0.2 && p.boardFrom >= 1 && p.boardSlope >= 0 && p.boardSeen >= 0 && p.boardGone >= 0;
 function night(seed, p) {
-  const pop = X.population(w.G, seed, {}), st = X.create(w.G, w.W, pop, S.fitted({ boats: PB, P: Object.assign({}, S.FIT1912, p) }));
+  const pop = X.population(w.G, seed, S.POP1912), st = X.create(w.G, w.W, pop, S.fitted({ boats: PB, P: Object.assign({}, S.FIT1912, p) }));
   X.run(st, w.W.tEnd + X.DT);
   const boats = REC.map(r => { const b = st.boats.boats[r.i]; return { id: r.id, T: b.tLower >= 0 ? (b.tLower - tT) / 60 : null, n: b.n }; });
   return { boats, total: X.counts(st).boats, uncover: (st.boats.uncoverT - tT) / 60, order: (st.bridge.abandon - tT) / 60 };

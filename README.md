@@ -11,7 +11,7 @@ the watch's own log and the ship then does only what she can (no one turns her t
 played by a language model knows only what has reached him. Today five men can answer the captain (Murdoch, Moody,
 Boxhall, Hichens, and Andrews while he is on the bridge), in the desktop app with a key of your own; Bell, the chief
 engineer, cannot be spoken to yet. Where a man can be as the water rises is not built yet. Everyone else aboard is
-counted by the boats' model, and, as an experiment new in 0.4.0, followed one by one: 2,201 invented people who act
+counted by the boats' model, and, as an experiment new in 0.4.0, followed one by one: 2,201 synthetic people who act
 only on what reaches them ([the people aboard](#the-people-aboard-an-experiment)).
 
 **Early access, a work in progress.** The core loop is playable: stand the watch, meet the ice, follow her to her
@@ -134,27 +134,41 @@ sure of danger. No key is needed and no language model is involved.
   bridge that only counted compartments sent about a thousand people to the boats, his word keeps them aboard.
 - **The crew keep it from the passengers** until they hold the bridge's order, and a passenger who asks is told it is
   nothing. People who wake and find nothing wrong go below again, and many turn in again.
-- **On the 1912 night** (three seeds of the people's dice, the same ship): the boats are uncovered about 20 minutes
-  after the collision, the passengers called at about 37 and the boats ordered at about 42, where the record has 20
-  to 25, 35 to 50 and 45 to 50. The first six boats leave with 127 to 143 people in their 365 places (156 did), 655 to
-  690 people leave in boats (671 did), and eighteen boats are lowered, as eighteen were. Two things were fitted to
-  the record to get there: how long the designer's inspection takes, and how readily people step forward to a boat,
-  boat by boat. The rest are mechanisms the record gives, and one guess (how long a slope must last before it is
-  felt). What persuades people to board is the slope of the deck, between about 2.7 and 3.9 degrees.
+- **People ask.** A passenger told by another passenger to put on a lifebelt asks where he had the order, and acts on
+  it if he names the crew, as Mrs Ryerson did. A question and its answer are acts of the model, not decoration.
+- **Class is geography.** On the 1912 night the people are the record's own numbers of men, women and children in
+  each class, berthed where her cabins were on the deck plans. The ways from the third class's quarters into the
+  others are barred to those berthed there, and open to the women and children when a crewman brings the order to
+  the boats, and to all when the water reaches them.
+- **Click a light** and that person's card shows what they saw for themselves, whom they asked and what they were
+  told, what they hold and whose word it is, what they did, and where their own people are.
+- **On the 1912 night** (three seeds of the people's dice, the same ship): the boats are uncovered 19 to 21 minutes
+  after the collision, the passengers called at 36 to 40 and the boats ordered at 39 to 43, where the record has 20
+  to 25, 35 to 50 and 45 to 50. A few dozen passengers stand on the boat deck at 40 minutes. The first boat is lowered
+  at 53 to 62 minutes (the record: 60 to 65). The first six boats leave with 118 to 162 people in their 365 places
+  (156 did), and 641 to 715 people leave in boats (652 to 671 did). About 290 third-class men are still below the
+  boat deck at 90 minutes, nearly all of them aft, behind barriers open only to the women and children. Two things
+  were fitted to the record to get there: how long the designer's inspection takes, and how readily people step
+  forward to a boat, boat by boat. The rest are mechanisms the record gives, and one guess (how long a slope must
+  last before it is felt).
 
 What it is not:
 
-- **The people are invented.** Their numbers by class, sex and age, their parties and their berths are guesses; no
-  named person is among them.
-- **There is no class geography yet:** no barred ways, no gates. The passengers are roused within about five minutes
-  of one another, where the record has it over a quarter of an hour and by class.
-- **The first boat leaves about ten minutes late** (72 to 76 minutes after the collision, against 60 to 65), and every
-  sleeper is woken once in the first ten minutes, where the record supports a majority at most.
+- **The people are synthetic.** Their numbers by class and sex are the record's, but no named person is among them,
+  and who travels with whom is a guess.
+- **It gets the classes only partly right.** The third class leaves in the smallest share, as it did. But its women
+  and children leave as readily as the others (84 to 92 % in boats, where 42 % were saved), second-class men leave
+  in a third (8 % were saved), and first-class men in a tenth (a third were). Why the third class's women stayed is
+  not in the model.
+- **The passengers are roused inside five to seven minutes** of one another and in no order of class, where the
+  record has it over a quarter of an hour, the third class first.
+- **The boats' own times are rough:** the after port boats go about half an hour late, and 19 or 20 boats are lowered
+  where 18 were and two floated off.
 - **Two models of the boats are on one screen.** The boats line over the stage is the older model, which counts
   places and is fitted to the launch record; the people have boats of their own. They can differ by some minutes.
 - **Nothing the people do feeds back into the ship** in the page. Headless, their bridge can be given the wheel and
   the engines (`tools/crowd_conn.js`); in the page it cannot.
-- **Every figure is from a few seeds** of one invented population.
+- **Every figure is from three seeds** of one synthetic population.
 
 Two findings about the model came out of it. A night's outcome hangs on three or four decisions, nearly all of them
 the bridge's: each passenger's own choices move almost nobody else. And on this model's 1912 ice she is lost only if
