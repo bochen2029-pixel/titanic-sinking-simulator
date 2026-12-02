@@ -18,6 +18,8 @@
  *                                 wheel and the engines: its answer may hold { ship: [{ type: 'helm' | 'telegraph', value }] },
  *                                 each order kept in st.orders and handed to opts.port(order), the caller's, which gives
  *                                 it to the watch through the watch's own log. The people's code holds no sim
+ *                                 opts.lookout ({ eyes }): the call of ice is the people's own lookout's, by a chance per
+ *                                 second that rises as the ice nears (sightStep), in place of the watch's sighting rule
  *   population(G, seed, opts)     2,201 synthetic people: class or crew department, sex, child, party, berth, awake or not
  *   create(G, W, pop, opts)       a night's state;  step(st);  run(st, tEnd). opts.boats: the boats reader
  *                                 (core/readers/people.js), whose own handling of the boats then takes the people who
@@ -98,6 +100,9 @@
     wakeBell: 1 / 45,        // per s, for 90 s: an engine order rings the telegraph on the bridge, heard there and in the officers' quarters
     turnIn: 1 / 300,         // per s: someone woken in the night, calm again and in their berth, goes back to sleep
     onHisWord: 1 / 60,       // per s: the order to the boats once the designer has said she is going
+    sightR: 494,             // m: the range at which half of all lookouts, as he was that night, have seen the ice, closing at sightV [the model's own 1912 sighting in the watch's measure of range: night.rangeBells 494.3]
+    sightV: 11.575,          // m/s: 22.5 knots
+    sightN: 4,               // the chance per second of seeing it rises as (1 / range) to this power [bet]: a tenth see it by 925 m, nine tenths by 330 m
     connLag: 20,             // s: from the bridge's seat answering to its order reaching the wheel or the telegraph, where the answer names no time of its own
     sustain: 180,            // s: on a watch a slope counts with people as it lasts (a heel that comes and goes convinces nobody)
     reckon: 120,             // s: the designer's sums, once he is told what is flooded
@@ -200,7 +205,7 @@
     const rows = Math.floor(tEnd / DT) + 1, n = G.n;
     const depth = new Float32Array(rows * n), trim = new Float32Array(rows), list = new Float32Array(rows), light = new Float32Array(rows);
     const buf = new Float64Array(n), NB = stations ? stations.length : 0, drop = new Float32Array(rows * NB);
-    const cue = watch ? { rev: new Float32Array(rows), kn: new Float32Array(rows), jolt: new Float32Array(rows), swing: new Float32Array(rows), joltZone: new Int8Array(rows), steam: new Float32Array(rows), orders: new Int16Array(rows), warned: new Uint8Array(rows), tel: new Int8Array(rows), wheel: new Float32Array(rows), clear: new Uint8Array(rows), bells: new Float32Array(rows) } : null;
+    const cue = watch ? { rev: new Float32Array(rows), kn: new Float32Array(rows), jolt: new Float32Array(rows), swing: new Float32Array(rows), joltZone: new Int8Array(rows), steam: new Float32Array(rows), orders: new Int16Array(rows), warned: new Uint8Array(rows), tel: new Int8Array(rows), wheel: new Float32Array(rows), clear: new Uint8Array(rows), bells: new Float32Array(rows), range: new Float32Array(rows) } : null;
     const done = () => sim.foundered || !!(watch && watch.over && watch.over(sim));
     const W = { dt: DT, n, rows, depth, trim, list, light, drop, NB, cue, founderK: -1, tEnd: (rows - 1) * DT };
     let k = 0;
@@ -208,7 +213,7 @@
       for (; k < rows && k <= kTo && W.founderK < 0; k++) {
         while (sim.t < k * DT - 1e-9 && !done()) stepFn(sim);
         if (done()) { W.founderK = k; W.rows = k; W.tEnd = k * DT; break; }
-        if (cue) { const c = watch.cues(sim); cue.rev[k] = c.rev; cue.kn[k] = c.kn; cue.jolt[k] = c.jolt; cue.swing[k] = c.swing || 0; cue.joltZone[k] = c.joltZone; cue.steam[k] = c.steam; cue.orders[k] = c.orders; cue.warned[k] = c.warned ? 1 : 0; cue.tel[k] = c.tel || 0; cue.wheel[k] = c.wheel || 0; cue.clear[k] = c.clear ? 1 : 0; cue.bells[k] = c.bells || 0; }
+        if (cue) { const c = watch.cues(sim); cue.rev[k] = c.rev; cue.kn[k] = c.kn; cue.jolt[k] = c.jolt; cue.swing[k] = c.swing || 0; cue.joltZone[k] = c.joltZone; cue.steam[k] = c.steam; cue.orders[k] = c.orders; cue.warned[k] = c.warned ? 1 : 0; cue.tel[k] = c.tel || 0; cue.wheel[k] = c.wheel || 0; cue.clear[k] = c.clear ? 1 : 0; cue.bells[k] = c.bells || 0; cue.range[k] = c.range === undefined ? 1e9 : c.range; }
         R.waterOf(sim, null, buf);
         for (let a = 0; a < n; a++) { const d = G.foot[a] > 0 ? buf[a] / G.foot[a] : 0; depth[k * n + a] = d > G.high[a] ? G.high[a] : d; }
         trim[k] = sim.pitch * 180 / Math.PI; list[k] = sim.roll * 180 / Math.PI;
@@ -217,6 +222,25 @@
       }
     };
     return { W, need };
+  }
+  // The lookout (opts.lookout: { eyes }). Seeing the ice is a chance per second that rises as it nears, a (eyes / r)^n, with
+  // a such that at Pm.sightV half have seen it by Pm.sightR; a keyed exponential threshold as every other clock, so the
+  // call comes at its own instant inside a tick, and a slower ship sees it farther off without being told to.
+  // sightStep carries L = { H, E, t, r } over one tick in which the range went from r0 to r1, ending at time t1.
+  function sightStep(L, r0, r1, t1, Pm, eyes) {
+    if (!(r0 > 0 && r1 > 0 && r0 < 1e8)) return false;
+    const n = Pm.sightN, a = Math.LN2 * (n - 1) * Pm.sightV * C.pow(Pm.sightR * eyes, n - 1), c = (r0 - r1) / DT;
+    const h = c > 1e-6 ? a / ((n - 1) * c) * (C.pow(r1, 1 - n) - C.pow(r0, 1 - n)) : a * C.pow(r1, -n) * DT;
+    if (L.H + h < L.E) { L.H += h; return false; }
+    L.r = c > 1e-6 ? C.pow(C.pow(r0, 1 - n) + (L.E - L.H) * (n - 1) * c / a, 1 / (1 - n)) : r1;
+    L.t = c > 1e-6 ? t1 - DT + (r0 - L.r) / c : t1;
+    return true;
+  }
+  // when and how far off a lookout with these dice calls the ice on a recorded night ({ t: -1 } if never)
+  function sight(W, seed, eyes, Pm) {
+    const L = { H: 0, E: -C.log(u01(seed >>> 0, 0, 5, 0)), t: -1, r: -1 }; Pm = Pm || P;
+    for (let k = 1; k < W.rows; k++) if (sightStep(L, W.cue.range[k - 1], W.cue.range[k], k * DT, Pm, eyes || 1)) break;
+    return L;
   }
   // the whole night recorded at once: the recorder run to its end
   function record(sim, stepFn, tEnd, G, stations, watch) { const r = recorder(sim, stepFn, tEnd, G, stations, watch); r.need(Infinity); return r.W; }
@@ -308,6 +332,7 @@
     const sx = opts.seeds || {}, sd = new Uint32Array(N + 1);
     for (let i = 0; i < N; i++) { const r = pop.role[i]; sd[i] = (r <= ROLE.P3 ? sx.pax : r === ROLE.STEW ? sx.stew : sx.crew) >>> 0 || pop.seed >>> 0; }
     sd[N] = sx.bridge >>> 0 || pop.seed >>> 0; st.sd = sd;
+    if (opts.lookout) { st.lookout = { eyes: opts.lookout.eyes || 1 }; st.look = { H: 0, E: -C.log(u01(sx.lookout >>> 0 || sd[N], 0, 5, 0)), t: -1, r: -1, ev: -1 }; }
     return st;
   }
   const depthAt = (st, a) => st.W.depth[(st.k < st.W.rows ? st.k : st.W.rows - 1) * st.W.n + a];
@@ -446,6 +471,7 @@
       st.tiltS += (tilt - st.tiltS) * DT / Pm.sustain;
       shock = W.cue.jolt[row]; shockZ = W.cue.joltZone[row]; st.beat = beat; st.rev = rev;
       if (shock && st.conn && st.struck === undefined) st.struck = st.t;   // the bridge feels her strike
+      if (st.lookout && st.look.t < 0 && row > 0 && st.k < W.rows && sightStep(st.look, W.cue.range[row - 1], W.cue.range[row], st.t, Pm, st.lookout.eyes)) st.look.ev = ev(st, 'the lookout: three bells', -1, -1, Math.round(st.look.r));
       if (W.cue.orders[row] !== st.ordersSeen) { st.ordersSeen = W.cue.orders[row]; st.orderT = st.t; }   // the telegraph rings, or the wheel goes over
     }
     // the beat is felt most aft and low, over the engines and the shafts, and soonest by a seaman [bets]; a shock by how
@@ -740,7 +766,8 @@
     const S = nz + (B.grew >= 0 && st.t - B.grew < 600 && nz > 1 ? 0.5 : 0) + (tilt > 5 ? 2 : tilt > 2 ? 1 : 0);
     B.S = S;
     const rowB = st.k < st.W.rows ? st.k : st.W.rows - 1, odd = !!st.W.cue && st.W.cue.orders[rowB] > 0 && !st.W.cue.warned[rowB] && nz === 0;   // the wheel or the engines ordered, with no ice called and no water known
-    const ice = st.conn && !!st.W.cue && !!st.W.cue.warned[rowB];   // with the conn, the lookout's call of ice is something the bridge knows
+    const ice = st.conn && !!st.W.cue && (st.lookout ? st.look.t >= 0 : !!st.W.cue.warned[rowB]);
+    if (ice && st.lookout && B.iceEv === undefined) B.iceEv = B.lastEv = st.look.ev;   // with the conn, the lookout's call of ice is something the bridge knows
     const clr = ice && !!st.W.cue.clear[rowB];       // and that it is passed, or that she lies stopped by it
     if (S <= 0 && !odd && B.master < 0 && !ice) return;
     let past = (nz > 0 && bow ? nz - Pm.safeBow : best - Pm.safeAny) + (tilt > 10 ? 1 : 0);   // how far past what she is built to bear, by the bridge's own count
@@ -778,7 +805,7 @@
     if (vkey !== B.vkey) {
       B.vkey = vkey; B.asks++;
       if (st.bridgeMind) {
-        const cq = st.W.cue, conn = st.conn && cq ? { iceCalled: ice, iceCalledAgo: ice ? cq.bells[rowB] : null, icePassed: clr, struck: st.struck !== undefined, engines: cq.tel[rowB] > 0 ? 'ahead' : cq.tel[rowB] < 0 ? 'astern' : 'stopped', wheel: cq.wheel[rowB], making: cq.kn[rowB] } : null;   // what the bridge's own telegraph and wheel stand at, and her speed
+        const cq = st.W.cue, conn = st.conn && cq ? { iceCalled: ice, iceCalledAgo: ice ? (st.lookout ? st.t - st.look.t : cq.bells[rowB]) : null, icePassed: clr, struck: st.struck !== undefined, engines: cq.tel[rowB] > 0 ? 'ahead' : cq.tel[rowB] < 0 ? 'astern' : 'stopped', wheel: cq.wheel[rowB], making: cq.kn[rowB] } : null;   // what the bridge's own telegraph and wheel stand at, and her speed
         B.pol = st.bridgeMind({ conn, nz, run: best, bowOnly: bow && nz > 0, growing: grow === 1, tilt, S, past, hands: B.hands >= 0, call: B.call >= 0, abandon: B.abandon >= 0, sounding: B.sound < 0 ? 'none' : B.soundBack < 0 ? 'out' : 'back', unexplainedOrder: odd, masterOnBridge: B.master >= 0, designer: !st.designer ? 'none' : B.dz === 0 ? 'not sent for' : B.dz === 1 ? 'sent for' : 'on the bridge', verdict: vtag === '.vf' ? { floats: true } : vtag === '.vg' ? { floats: false, minutes: B.verdict.minutes } : null, view: bridgeView(st) }) || null;
         st.bridgeAnswers.push({ t: st.t, key: vkey, answer: B.pol });
         // The conn: the seat's orders to the wheel and the engines ({ ship: [{ type: 'helm' | 'telegraph', value, arg }] }),
@@ -935,5 +962,5 @@
   function fates(st) { const f = new Float64Array(st.N * 2); for (let i = 0; i < st.N; i++) { f[2 * i] = st.status[i] === 1 ? 1 : st.status[i] === 3 ? 3 : st.tUp[i] >= 0 ? 2 : 0; f[2 * i + 1] = st.status[i] === 1 ? st.tLost[i] : st.status[i] === 3 ? st.tBoat[i] : st.tUp[i] >= 0 ? st.tUp[i] : 0; } return f; }
   function differ(a, b, slack) { let n = 0; for (let i = 0; i < a.length / 2; i++) if (a[2 * i] !== b[2 * i] || Math.abs(a[2 * i + 1] - b[2 * i + 1]) > (slack || 300)) n++; return n; }
 
-  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
+  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, sight, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
 });

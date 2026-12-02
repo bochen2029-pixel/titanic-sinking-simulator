@@ -84,6 +84,9 @@ const WATCH = {
   night1912: { title: 'the watch of 14 April 1912, with its own orders', spec: () => N.historic(), auto: true },
   // the same ship, course and ice, and nobody's orders: what is done about the ice is the people's bridge's to do
   ice: { title: 'the ice of 14 April 1912 ahead, and no order but the bridge\'s own', spec: () => N.historic(), script: () => [], long: true },
+  // the same, the watch begun two minutes before the model's sighting (the ice 1.85 km ahead), so that a lookout of the
+  // people's own has room to see it sooner or later than the model's rule; opts.kn: her speed; opts.lead: seconds before it
+  iceFar: { title: 'the same ice, 1.85 km ahead when the watch begins', spec: (o) => Object.assign(N.historic(o && o.kn), { lead: (o && o.lead) || 120 }), script: () => [], long: true },
 };
 // opts.log: the orders of a night already lived (its watch's own log), given again on their steps in place of the script.
 // The watch is opened and not yet stepped: { rec } writes its rows on demand (X.recorder), { port } gives an order of the
@@ -91,13 +94,13 @@ const WATCH = {
 function open(name, opts) {
   opts = opts || {};
   const sc = WATCH[name], ship = C.buildShip();
-  const sim = N.create(ship, sc.spec(), opts.log ? { script: opts.log.map(o => ({ k: o.k, type: o.type, value: o.value, arg: o.arg })), readers: false } : sc.auto ? { auto: true, readers: false } : { script: sc.script(), readers: false });
+  const sim = N.create(ship, sc.spec(opts), opts.log ? { script: opts.log.map(o => ({ k: o.k, type: o.type, value: o.value, arg: o.arg })), readers: false } : sc.auto ? { auto: true, readers: false } : { script: sc.script(), readers: false });
   const G = X.ground(ship, sim.doorOpen), n0 = Math.abs(sim.mo.nP) || 1, KN = Mo.KN || 1852 / 3600;
   const cues = (s) => {
     const m = s.mo, e = s.enc, w = s.night; let orders = 0; for (const o of w.log) if (o.type === 'helm' || o.type === 'telegraph') orders++;
     const hit = !!e && e.tLast >= 0 && s.t - e.tLast <= X.DT;                 // she is on the ice in this tick
     const set = m.setP + m.setS;                                              // where the telegraph stands, and the wheel
-    return { rev: 0.5 * (m.nP + m.nS) / n0, kn: Math.sqrt(m.u * m.u + m.v * m.v) / KN, jolt: hit ? 1 : 0, swing: Math.abs(m.r), joltZone: s.openings.length ? C.zoneAt(s.openings[0].x) : 2, steam: s.plant ? s.plant.blow : 0, orders, warned: w.tBells >= 0, tel: set > 0 ? 1 : set < 0 ? -1 : 0, wheel: m.delCmd * 180 / Math.PI, clear: w.tClear >= 0, bells: w.tBells >= 0 ? s.t - w.tBells : 0 };
+    return { rev: 0.5 * (m.nP + m.nS) / n0, kn: Math.sqrt(m.u * m.u + m.v * m.v) / KN, jolt: hit ? 1 : 0, swing: Math.abs(m.r), joltZone: s.openings.length ? C.zoneAt(s.openings[0].x) : 2, steam: s.plant ? s.plant.blow : 0, orders, warned: w.tBells >= 0, tel: set > 0 ? 1 : set < 0 ? -1 : 0, wheel: m.delCmd * 180 / Math.PI, clear: w.tClear >= 0, bells: w.tBells >= 0 ? s.t - w.tBells : 0, range: w.range };
   };
   const rec = X.recorder(sim, N.step, opts.tEnd || (sc.auto || sc.long ? 4 * 3600 : 5400), G, PB.STATION, { over: (s) => N.over(s), cues });
   // an order due now is given now; one due later joins the watch's scripted orders still to come, and is given on the

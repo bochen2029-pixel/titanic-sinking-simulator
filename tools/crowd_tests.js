@@ -242,6 +242,18 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
   note('the same wheel order at the lookout\'s call and 20.5 s after it', `at once: ${N.verdict(quick.w.sim)}, ${X.counts(quick.st).boats} leave in boats; after 20.5 s: ${N.verdict(slow.w.sim).split(',')[0]}, ${X.counts(slow.st).boats} leave in boats, ${X.counts(slow.st).down + X.counts(slow.st).lost} lost`);
 }
 
+// 9g. the lookout: the call of ice is the people's own, a chance that rises as the ice nears
+{
+  const { orders1912 } = require('./crowd_personas.js'), N = require('../core/night.js');
+  const far = S.watch('iceFar', { tEnd: 300 }), slow = S.watch('iceFar', { tEnd: 900, kn: 11.25, lead: 300 });
+  const median = (W) => { const rs = []; for (let s = 1; s <= 400; s++) rs.push(X.sight(W, s, 1).r); rs.sort((a, b) => a - b); return rs[200]; };
+  const mFast = median(far.W), mSlow = median(slow.W);
+  must('the lookout: half of four hundred lookouts have called the ice by about the range the model\'s own rule calls it at, and a ship at half the speed is given more room, unasked', Math.abs(mFast - 494) < 40 && mSlow > 1.15 * mFast, `the median range of the call at 22.5 knots ${mFast.toFixed(0)} m (the model's rule: 494); at 11.25 knots ${mSlow.toFixed(0)} m`);
+  const lw = S.live('iceFar'), st = night(lw, 1912, S.conn(lw, { lookout: { eyes: 1 }, bridgeMind: orders1912(20.5) })), L = X.sight(far.W, 1912, 1), o = lw.sim.night.log[0];
+  must('  ... and on a night lived with him his call comes at its own instant, the bridge is asked on it, and the wheel goes over 20.5 s after it', st.look.t === L.t && st.look.t % X.DT !== 0 && !!o && o.type === 'helm' && o.t - (L.t + 20.5) >= 0 && o.t - (L.t + 20.5) < 0.2501 && st.events.some(e => e.kind === 'the lookout: three bells'),
+    `called at ${L.t.toFixed(3)} s, ${L.r.toFixed(0)} m off (the model's rule: 120 s, 494 m); the wheel over at ${o ? o.t : '-'} s; ${N.verdict(lw.sim).split('.')[0]}`);
+}
+
 // 9e. words by a writer and a picker: the line may not say more than the claim holds
 {
   const Wd = require('../crowd/words.js'), stew = { crew: true, cls: 3, man: true, child: false }, lady = { crew: false, cls: 0, man: false, child: false };
