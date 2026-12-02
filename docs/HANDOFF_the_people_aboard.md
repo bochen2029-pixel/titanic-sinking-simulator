@@ -4,6 +4,12 @@ A living file. Whoever works this lane updates the section "State" before stoppi
 
 > Read `C:\temp\titanic-wt-crowd\docs\HANDOFF_the_people_aboard.md` and carry on from its "Next". If that folder is gone, run `git -C C:\code\titanic-sinking-simulator-main worktree add C:\temp\titanic-wt-crowd wt/crowd` first.
 
+**On the second machine** (the one with `C:\Titanic_Sim`; since 2026-12-01 18:00) the lane is at the same path, but as a git repository of its own, with no `C:\code\titanic-sinking-simulator-main` behind it. The resume line there is only:
+
+> Read `C:\temp\titanic-wt-crowd\docs\HANDOFF_the_people_aboard.md` and carry on from its "Next".
+
+How the two machines stand, how the lane is carried between them and the plan for the next slices: `docs/PLAN_two_machines_one_baseline_and_the_next_slices_v1_2026-12-01.md`. Never push from that repository: it holds six papers in the laptop's wording.
+
 ## What this is
 
 Bo's Titanic simulator has the ship solved well enough (flooding, motion, plant, boats, break, fall). This lane adds the 2,201 people as individuals whose behaviour is **emergent, never scripted**: punch any holes (or none), give any orders, and what people perceive, tell each other, decide and do must follow from that night alone. The aim beyond Titanic is a reusable method for large social simulation that feels fully alive on a small budget of model calls, mixing old-school simulation (rates, graphs, counts) with typed decisions (Jev), language models (words), vision models (audits) and small networks, each only where it earns its place by measurement.
@@ -59,6 +65,8 @@ Bo's Titanic simulator has the ship solved well enough (flooding, motion, plant,
 ## State
 
 **As of 2026-12-01 16:30 CST.** `crowd_tests`: 33 of 33 PASS (about 80 s; the designer's sums are the slow part). Nothing uncommitted after the commit "words by a writer and a picker"; nothing pushed.
+
+**Carried to the second machine, 2026-12-01 18:00 CST,** from the archive made at 16:32. There: `crowd_tests` PASS in 117 s (Node 24.16.0), and the five boats-off fingerprints below with their event and tick counts are the laptop's to the bit. The lane is `wt/crowd` at `65e0750` (the laptop's `8091d52` as one commit; its tree is `ad1bfa33269a8db34b4bf0debae566f7d679b914`), then the plan. No engine file has changed since 16:30. One writer at a time: whoever takes the lane up on the laptop again first applies the patches from here (the plan's section 4).
 
 Done, in order: scaffold (v1) -> claims (v2) -> spine and crowd, e126 to e128 (v3) -> e129, e130; the boats; e131, e132; the law's hook (v4) -> the bridge as a seat, sounding, personas; e133, e134 (v5) -> the watch under the people, the master; e135 (v6) -> the designer's seat, a slope that must last; e136 (v7) -> how long she has; e136b the wrong turn (v8, section 1) -> words by a writer and a picker: `crowd/words.js` (seven acts, about 110 frames, a guard that refuses a line nearer the source or surer than the claim held, a picker by rule with a socket for a mind), `tools/crowd_talk.js`; e137 (v8, section 2).
 
