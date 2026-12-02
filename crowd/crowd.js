@@ -209,19 +209,28 @@
     const done = () => sim.foundered || !!(watch && watch.over && watch.over(sim));
     const W = { dt: DT, n, rows, depth, trim, list, light, drop, NB, cue, founderK: -1, tEnd: (rows - 1) * DT };
     let k = 0;
-    const need = (kTo) => {
-      for (; k < rows && k <= kTo && W.founderK < 0; k++) {
-        while (sim.t < k * DT - 1e-9 && !done()) stepFn(sim);
-        if (done()) { W.founderK = k; W.rows = k; W.tEnd = k * DT; break; }
+    // write(): the next row from the model as it stands, for a caller that steps the model itself (the page); false once
+    // her end is met or the room is used up. need(kTo): the model carried on by stepFn and every row up to kTo written
+    const write = () => {
+        if (k >= rows || W.founderK >= 0) return false;
+        if (done()) { W.founderK = k; W.rows = k; W.tEnd = k * DT; return false; }
         if (cue) { const c = watch.cues(sim); cue.rev[k] = c.rev; cue.kn[k] = c.kn; cue.jolt[k] = c.jolt; cue.swing[k] = c.swing || 0; cue.joltZone[k] = c.joltZone; cue.steam[k] = c.steam; cue.orders[k] = c.orders; cue.warned[k] = c.warned ? 1 : 0; cue.tel[k] = c.tel || 0; cue.wheel[k] = c.wheel || 0; cue.clear[k] = c.clear ? 1 : 0; cue.bells[k] = c.bells || 0; cue.range[k] = c.range === undefined ? 1e9 : c.range; }
         R.waterOf(sim, null, buf);
         for (let a = 0; a < n; a++) { const d = G.foot[a] > 0 ? buf[a] / G.foot[a] : 0; depth[k * n + a] = d > G.high[a] ? G.high[a] : d; }
         trim[k] = sim.pitch * 180 / Math.PI; list[k] = sim.roll * 180 / Math.PI;
         light[k] = sim.plant ? sim.plant.lights : 1;
         if (NB) { const F = C.frameOf(sim); for (let b = 0; b < NB; b++) drop[k * NB + b] = C.worldZ(F, stations[b].x, stations[b].y, stations[b].z); }
-      }
+        k++; return true;
     };
-    return { W, need };
+    const need = (kTo) => { while (k < rows && k <= kTo && W.founderK < 0) { while (sim.t < k * DT - 1e-9 && !done()) stepFn(sim); if (!write()) break; } };
+    // adopt(W0, k0): take the first k0 rows of another recording of the same ship (a night gone back to: the page's scrub)
+    const adopt = (W0, k0) => {
+      k0 = Math.min(k0, rows, W0.rows); depth.set(W0.depth.subarray(0, k0 * n)); drop.set(W0.drop.subarray(0, k0 * NB));
+      for (const key of ['trim', 'list', 'light']) W[key].set(W0[key].subarray(0, k0));
+      if (cue && W0.cue) for (const key of Object.keys(cue)) cue[key].set(W0.cue[key].subarray(0, k0));
+      k = k0;
+    };
+    return { W, need, write, adopt, get k() { return k; } };
   }
   // The lookout (opts.lookout: { eyes }). Seeing the ice is a chance per second that rises as it nears, a (eyes / r)^n, with
   // a such that at Pm.sightV half have seen it by Pm.sightR; a keyed exponential threshold as every other clock, so the
@@ -241,6 +250,16 @@
     const L = { H: 0, E: -C.log(u01(seed >>> 0, 0, 5, 0)), t: -1, r: -1 }; Pm = Pm || P;
     for (let k = 1; k < W.rows; k++) if (sightStep(L, W.cue.range[k - 1], W.cue.range[k], k * DT, Pm, eyes || 1)) break;
     return L;
+  }
+  // what a watch gives the people beyond water (core/night.js's sim: her engines, her way, the ice, the orders in its log).
+  // n0: the revolutions she began with; KN: m/s in a knot, the caller's. The one place these are read off a watch
+  function watchCues(n0, KN) {
+    return (s) => {
+      const m = s.mo, e = s.enc, w = s.night; let orders = 0; for (const o of w.log) if (o.type === 'helm' || o.type === 'telegraph') orders++;
+      const hit = !!e && e.tLast >= 0 && s.t - e.tLast <= DT;                   // she is on the ice in this tick
+      const set = m.setP + m.setS;                                              // where the telegraph stands, and the wheel
+      return { rev: 0.5 * (m.nP + m.nS) / n0, kn: Math.sqrt(m.u * m.u + m.v * m.v) / KN, jolt: hit ? 1 : 0, swing: Math.abs(m.r), joltZone: s.openings.length ? C.zoneAt(s.openings[0].x) : 2, steam: s.plant ? s.plant.blow : 0, orders, warned: w.tBells >= 0, tel: set > 0 ? 1 : set < 0 ? -1 : 0, wheel: m.delCmd * 180 / Math.PI, clear: w.tClear >= 0, bells: w.tBells >= 0 ? s.t - w.tBells : 0, range: w.range };
+    };
   }
   // the whole night recorded at once: the recorder run to its end
   function record(sim, stepFn, tEnd, G, stations, watch) { const r = recorder(sim, stepFn, tEnd, G, stations, watch); r.need(Infinity); return r.W; }
@@ -962,5 +981,5 @@
   function fates(st) { const f = new Float64Array(st.N * 2); for (let i = 0; i < st.N; i++) { f[2 * i] = st.status[i] === 1 ? 1 : st.status[i] === 3 ? 3 : st.tUp[i] >= 0 ? 2 : 0; f[2 * i + 1] = st.status[i] === 1 ? st.tLost[i] : st.status[i] === 3 ? st.tBoat[i] : st.tUp[i] >= 0 ? st.tUp[i] : 0; } return f; }
   function differ(a, b, slack) { let n = 0; for (let i = 0; i < a.length / 2; i++) if (a[2 * i] !== b[2 * i] || Math.abs(a[2 * i + 1] - b[2 * i + 1]) > (slack || 300)) n++; return n; }
 
-  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, sight, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
+  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, watchCues, sight, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
 });

@@ -1,7 +1,7 @@
 window.TitanicValidation = {"titanic":{"label":"Titanic 1912 (calibrated)","foundered":true,"founderMin":165.7,"endMin":165.7,"trim":68.77,"list":-80.21,"water":114499,"events":[{"t":44.3,"label":"Centre propeller breaks the surface"},{"t":52.3,"label":"Water flows over bulkhead C at E deck"},{"t":55.1,"label":"Water flows over bulkhead D at E deck"},{"t":63.3,"label":"Water flows over bulkhead E at E deck"},{"t":65.3,"label":"The bunker of the fire gives way: its water rushes into boiler room 5"},{"t":70.2,"label":"Water flows over bulkhead F at E deck"},{"t":96.9,"label":"Water flows over bulkhead B at D deck"},{"t":98.7,"label":"Second row of ports under the forecastle submerges"},{"t":104.5,"label":"Water flows over bulkhead A at D deck"},{"t":104.7,"label":"Water flows over bulkhead G at E deck"},{"t":136.1,"label":"Forward well deck awash"},{"t":147,"label":"Water flows over bulkhead H at E deck"},{"t":147.9,"label":"Forecastle head goes under"},{"t":157,"label":"The sea breaks in at the windows of B deck"},{"t":161.6,"label":"The sea breaks in at the windows of A deck"},{"t":162,"label":"Water reaches the bridge"},{"t":162.5,"label":"Water flows over bulkhead J at E deck"},{"t":162.6,"label":"The sea breaks in at the windows of the Boat deck's houses"},{"t":162.8,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (port door)"},{"t":162.9,"label":"The dome over the forward grand staircase gives way"},{"t":163.4,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (starboard door)"},{"t":163.5,"label":"Water flows over bulkhead K at D deck"},{"t":163.6,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (port door)"},{"t":163.6,"label":"The dome over the aft grand staircase gives way"},{"t":164,"label":"Water flows over bulkhead L at D deck"},{"t":164.2,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (starboard door)"},{"t":164.9,"label":"Water flows over bulkhead M at D deck"},{"t":165.7,"label":"Foundered"}],"hist":[[0,-0.202,-1.595,0],[1,-0.112,-0.445,409],[2,-0.02,0.909,817],[3,0.07,2.072,1215],[4,0.157,3.09,1601],[5,0.241,3.849,1977],[6,0.323,3.89,2346],[7,0.406,3.112,2711],[8,0.488,2.157,3075],[9,0.569,1.443,3438],[10,0.649,0.641,3797],[11,0.727,0.889,4146],[12,0.801,0.861,4475],[13,0.874,0.826,4799],[14,0.945,0.797,5118],[15,1.015,0.77,5431],[16,1.084,0.742,5740],[17,1.15,0.709,6044],[18,1.216,0.669,6343],[19,1.277,0.664,6629],[20,1.337,0.659,6909],[21,1.395,0.635,7185],[22,1.453,0.626,7457],[23,1.509,0.594,7722],[24,1.564,0.592,7986],[25,1.618,0.589,8244],[26,1.671,0.563,8497],[27,1.723,0.568,8748],[28,1.774,0.558,8994],[29,1.824,0.538,9236],[30,1.873,0.553,9474],[31,1.921,0.533,9707],[32,1.968,0.552,9938],[33,2.015,0.539,10163],[34,2.06,0.527,10387],[35,2.105,0.517,10604],[36,2.148,0.519,10820],[37,2.191,0.513,11030],[38,2.233,0.52,11239],[39,2.274,0.502,11441],[40,2.315,0.517,11642],[41,2.354,0.505,11839],[42,2.393,0.496,12031],[43,2.432,0.507,12222],[44,2.469,0.493,12407],[45,2.506,0.526,12591],[46,2.542,0.516,12771],[47,2.578,0.519,12946],[48,2.613,0.528,13122],[49,2.647,0.509,13290],[50,2.68,0.509,13456],[51,2.712,0.523,13622],[52,2.744,0.451,13781],[53,2.774,0.534,13932],[54,2.803,0.542,14085],[55,2.831,0.506,14229],[56,2.857,0.542,14366],[57,2.884,0.614,14503],[58,2.909,0.648,14639],[59,2.934,0.725,14770],[60,2.958,0.785,14902],[61,2.981,0.828,15030],[62,3.004,0.827,15158],[63,3.026,0.663,15286],[64,3.049,0.588,15403],[65,3.071,0.657,15517],[66,3.091,-1.827,15656],[67,3.116,-1.827,15810],[68,3.141,-2.008,15962],[69,3.165,-2.098,16114],[70,3.188,-2.211,16266],[71,3.212,-2.351,16422],[72,3.236,-2.512,16578],[73,3.259,-2.592,16734],[74,3.282,-2.658,16891],[75,3.305,-2.802,17047],[76,3.329,-2.827,17205],[77,3.35,-3.051,17358],[78,3.372,-3.094,17510],[79,3.395,-3.056,17663],[80,3.416,-3.203,17815],[81,3.438,-3.22,17969],[82,3.46,-3.282,18122],[83,3.481,-3.475,18276],[84,3.503,-3.507,18431],[85,3.525,-3.612,18587],[86,3.547,-3.697,18744],[87,3.569,-3.833,18902],[88,3.592,-3.933,19062],[89,3.615,-3.976,19223],[90,3.639,-4.094,19386],[91,3.664,-4.109,19550],[92,3.69,-4.09,19715],[93,3.717,-4.106,19882],[94,3.745,-4.082,20051],[95,3.774,-4.044,20221],[96,3.802,-4.024,20393],[97,3.828,-4.034,20565],[98,3.85,-4.158,20738],[99,3.874,-4.211,20911],[100,3.896,-4.344,21084],[101,3.918,-4.445,21258],[102,3.94,-4.53,21433],[103,3.961,-4.67,21608],[104,3.983,-4.741,21784],[105,4.004,-4.91,21961],[106,4.025,-5.057,22138],[107,4.047,-5.095,22317],[108,4.067,-5.297,22495],[109,4.088,-5.397,22675],[110,4.11,-5.503,22855],[111,4.13,-5.657,23036],[112,4.153,-5.647,23218],[113,4.173,-5.793,23401],[114,4.196,-5.781,23587],[115,4.217,-5.908,23774],[116,4.239,-5.928,23961],[117,4.26,-6.095,24149],[118,4.283,-6.072,24337],[119,4.307,-5.949,24527],[120,4.332,-5.65,24717],[121,4.358,-5.264,24908],[122,4.384,-4.689,25099],[123,4.414,-3.723,25291],[124,4.441,-2.749,25483],[125,4.465,-1.828,25674],[126,4.491,-1.876,25860],[127,4.517,-1.909,26046],[128,4.543,-1.921,26232],[129,4.569,-2.04,26417],[130,4.595,-2.008,26602],[131,4.621,-2.092,26787],[132,4.647,-2.261,26972],[133,4.673,-2.47,27156],[134,4.7,-2.835,27341],[135,4.726,-3.17,27526],[136,4.753,-3.592,27713],[137,4.779,-4.161,27900],[138,4.806,-4.551,28090],[139,4.831,-5.145,28282],[140,4.858,-5.569,28477],[141,4.884,-6.004,28675],[142,4.91,-6.556,28877],[143,4.936,-6.973,29083],[144,4.963,-7.381,29294],[145,4.991,-7.831,29510],[146,5.021,-8.186,29731],[147,5.054,-8.711,29959],[148,5.087,-9.335,30194],[149,5.122,-10.07,30441],[150,5.162,-10.66,30701],[151,5.207,-11.278,30976],[152,5.259,-11.882,31272],[153,5.319,-12.475,31595],[154,5.39,-13.088,31955],[155,5.477,-13.63,32364],[156,5.589,-14.055,32842],[157,5.737,-14.202,33420],[158,6.108,-13.264,34610],[159,6.761,-8.158,36409],[160,7.251,-5.877,38213],[161,7.777,-6.956,40474],[162,8.676,-6.897,44212],[163,11.291,-24.722,53631],[164,24.227,-80.214,79160],[165,50.524,-80.214,102498],[165.7,68.77,-80.214,114499]],"wildingMin":70,"water40":11642,"noise":[["CdBreach +1 ulp",-3.25],["aDown +1 ulp",-1.5],["GM0 +1 ulp",-2],["the opening x 1.001",-6.75],["the opening x 0.999",5]]},"four":{"label":"Four forward compartments (Wilding: floats)","foundered":false,"founderMin":null,"endMin":480,"trim":2.04,"list":0,"water":9180,"events":[],"margin":{"bulkhead":"D","m":0.98}},"five":{"label":"Five forward compartments (Wilding: sinks)","foundered":true,"founderMin":174.8,"endMin":174.8,"trim":68.85,"list":-8.04,"water":105991,"events":[{"t":39,"label":"Centre propeller breaks the surface"},{"t":48.9,"label":"Water flows over bulkhead C at E deck"},{"t":53.2,"label":"Water flows over bulkhead D at E deck"},{"t":58.9,"label":"Water flows over bulkhead E at E deck"},{"t":74.7,"label":"Water flows over bulkhead F at E deck"},{"t":98,"label":"Water flows over bulkhead B at D deck"},{"t":99.3,"label":"Water flows over bulkhead A at D deck"},{"t":101.3,"label":"Water flows over bulkhead G at E deck"},{"t":126.3,"label":"Water flows over bulkhead H at E deck"},{"t":143.4,"label":"Forward well deck awash"},{"t":144.1,"label":"Second row of ports under the forecastle submerges"},{"t":155.7,"label":"Forecastle head goes under"},{"t":169.1,"label":"The sea breaks in at the windows of B deck"},{"t":171,"label":"Water reaches the bridge"},{"t":171.2,"label":"The sea breaks in at the windows of A deck"},{"t":171.8,"label":"The sea breaks in at the windows of the Boat deck's houses"},{"t":172.3,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (port door)"},{"t":172.3,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (starboard door)"},{"t":172.4,"label":"The dome over the forward grand staircase gives way"},{"t":172.7,"label":"Water flows over bulkhead J at E deck"},{"t":173.5,"label":"Water flows over bulkhead K at D deck"},{"t":173.8,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (port door)"},{"t":173.8,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (starboard door)"},{"t":173.8,"label":"The dome over the aft grand staircase gives way"},{"t":174.1,"label":"Water flows over bulkhead L at D deck"},{"t":174.8,"label":"Foundered"}]},"hawke":{"label":"Olympic-Hawke 1911 (returned to port)","foundered":false,"founderMin":null,"endMin":480,"trim":-0.74,"list":0,"water":1911,"events":[],"margin":{"bulkhead":"O","m":6.26}},"britannic":{"label":"Britannic 1916, approx. (sank in ~55 min)","foundered":true,"founderMin":59.3,"endMin":59.3,"trim":68.83,"list":80.21,"water":117534,"events":[{"t":13.9,"label":"Water flows over bulkhead C at E deck"},{"t":15.5,"label":"Centre propeller breaks the surface"},{"t":34.4,"label":"Second row of ports under the forecastle submerges"},{"t":36.9,"label":"Water flows over bulkhead B at D deck"},{"t":45.6,"label":"Forward well deck awash"},{"t":49.3,"label":"Forecastle head goes under"},{"t":51.3,"label":"The sea breaks in at the windows of B deck"},{"t":52.1,"label":"Water flows over bulkhead A at D deck"},{"t":52.2,"label":"Water flows over bulkhead D at B deck"},{"t":53.2,"label":"Water flows over bulkhead E at B deck"},{"t":53.7,"label":"The sea breaks in at the windows of A deck"},{"t":54.4,"label":"Water flows over bulkhead F at B deck"},{"t":55,"label":"Water reaches the bridge"},{"t":55.3,"label":"Water flows over bulkhead G at B deck"},{"t":55.5,"label":"The sea breaks in at the windows of the Boat deck's houses"},{"t":55.5,"label":"Water flows over bulkhead J at E deck"},{"t":55.5,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (starboard door)"},{"t":55.6,"label":"The dome over the forward grand staircase gives way"},{"t":55.8,"label":"Water flows over bulkhead H at B deck"},{"t":56.3,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (starboard door)"},{"t":56.3,"label":"The dome over the aft grand staircase gives way"},{"t":56.4,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (port door)"},{"t":56.4,"label":"Water flows over bulkhead K at B deck"},{"t":56.8,"label":"Water flows over bulkhead L at D deck"},{"t":57.3,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (port door)"},{"t":58.1,"label":"Water flows over bulkhead M at D deck"},{"t":59.2,"label":"Water flows over bulkhead N at D deck"},{"t":59.3,"label":"Foundered"}],"hist":[[0,-0.202,0,0],[1,0.115,4.717,1358],[2,0.403,3.216,2600],[3,0.662,1.53,3780],[4,0.898,-0.197,4897],[5,1.107,-0.022,5919],[6,1.295,0.017,6859],[7,1.464,0.021,7731],[8,1.617,0.022,8549],[9,1.763,0.02,9342],[10,1.909,0.018,10152],[11,2.052,0.016,10958],[12,2.191,0.015,11756],[13,2.328,0.014,12550],[14,2.451,0.01,13288],[15,2.565,0.013,13988],[16,2.677,0.013,14686],[17,2.786,0.013,15381],[18,2.888,0.012,16066],[19,2.989,0.012,16755],[20,3.093,0.012,17452],[21,3.197,0.011,18141],[22,3.279,-0.003,18688],[23,3.346,0,19139],[24,3.413,0,19573],[25,3.473,0,19960],[26,3.532,0,20329],[27,3.588,0,20672],[28,3.644,0.001,20998],[29,3.7,0.001,21325],[30,3.757,0.001,21657],[31,3.814,0.002,21992],[32,3.871,0.002,22332],[33,3.93,0.003,22679],[34,3.993,0.003,23032],[35,4.061,0.005,23395],[36,4.132,0.005,23772],[37,4.199,0.006,24161],[38,4.26,0.007,24554],[39,4.321,0.011,24949],[40,4.382,0.031,25347],[41,4.442,0.059,25751],[42,4.503,0.171,26158],[43,4.563,0.067,26570],[44,4.623,0.251,26984],[45,4.687,4.366,27406],[46,4.752,7.41,27910],[47,4.811,9.82,28480],[48,4.875,12.161,29110],[49,4.954,14.403,29787],[50,5.048,16.325,30507],[51,5.162,17.839,31284],[52,5.414,18.951,32533],[53,6.017,19.227,34980],[54,6.933,18.704,38398],[55,8.107,22.875,43475],[56,10.664,39.136,54371],[57,20.89,80.214,81056],[58,41.141,80.214,99398],[59,63.576,80.214,113726]]},"britannicClosed":{"label":"Britannic, same damage, portholes shut","foundered":false,"founderMin":null,"endMin":480,"trim":7.17,"list":0,"water":36024,"events":[{"t":14.5,"label":"Water flows over bulkhead C at E deck"},{"t":16.5,"label":"Centre propeller breaks the surface"},{"t":40.5,"label":"Second row of ports under the forecastle submerges"},{"t":41.6,"label":"Water flows over bulkhead B at D deck"},{"t":59.3,"label":"Forward well deck awash"},{"t":68.4,"label":"Forecastle head goes under"},{"t":72.5,"label":"Water flows over bulkhead A at D deck"},{"t":99.4,"label":"Water flows over bulkhead D at B deck"}],"margin":{"bulkhead":"F","m":1.95}},"titanicNoBR5":{"label":"Titanic damage without the BR5 seam","foundered":true,"founderMin":194.9,"endMin":194.9,"trim":68.76,"list":-80.21,"water":113480,"events":[{"t":45.6,"label":"Centre propeller breaks the surface"},{"t":52.8,"label":"Water flows over bulkhead C at E deck"},{"t":55.4,"label":"Water flows over bulkhead D at E deck"},{"t":60.5,"label":"Water flows over bulkhead E at E deck"},{"t":72,"label":"Water flows over bulkhead F at E deck"},{"t":91.8,"label":"Water flows over bulkhead G at E deck"},{"t":98.9,"label":"Water flows over bulkhead B at D deck"},{"t":105,"label":"Second row of ports under the forecastle submerges"},{"t":119.9,"label":"Water flows over bulkhead A at D deck"},{"t":131.6,"label":"Water flows over bulkhead H at E deck"},{"t":162,"label":"Forward well deck awash"},{"t":176.2,"label":"Forecastle head goes under"},{"t":189,"label":"The sea breaks in at the windows of B deck"},{"t":191.3,"label":"Water reaches the bridge"},{"t":191.4,"label":"The sea breaks in at the windows of A deck"},{"t":192,"label":"The sea breaks in at the windows of the Boat deck's houses"},{"t":192.4,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (port door)"},{"t":192.5,"label":"The dome over the forward grand staircase gives way"},{"t":192.6,"label":"The sea breaks in at the windows of the doors in her side on D deck"},{"t":192.6,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (starboard door)"},{"t":192.7,"label":"Water flows over bulkhead J at E deck"},{"t":193.3,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (port door)"},{"t":193.3,"label":"The dome over the aft grand staircase gives way"},{"t":193.7,"label":"Water flows over bulkhead L at D deck"},{"t":193.7,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (starboard door)"},{"t":193.8,"label":"Water flows over bulkhead K at D deck"},{"t":194.4,"label":"Water flows over bulkhead M at D deck"},{"t":194.9,"label":"Foundered"}]},"titanicFour":{"label":"Titanic damage stopping at hold 3","foundered":false,"founderMin":null,"endMin":480,"trim":2.04,"list":-1.17,"water":9180,"events":[],"margin":{"bulkhead":"D","m":0.98}},"titanicD":{"label":"Titanic damage, all bulkheads to D deck","foundered":true,"founderMin":184.3,"endMin":184.3,"trim":68.82,"list":-80.21,"water":114882,"events":[{"t":44.3,"label":"Centre propeller breaks the surface"},{"t":65.6,"label":"The bunker of the fire gives way: its water rushes into boiler room 5"},{"t":98.2,"label":"Water flows over bulkhead B at D deck"},{"t":100.6,"label":"Water flows over bulkhead A at D deck"},{"t":100.6,"label":"Water flows over bulkhead C at D deck"},{"t":106.1,"label":"Water flows over bulkhead D at D deck"},{"t":106.7,"label":"Second row of ports under the forecastle submerges"},{"t":116.9,"label":"Water flows over bulkhead E at D deck"},{"t":147.4,"label":"Forward well deck awash"},{"t":159.3,"label":"Forecastle head goes under"},{"t":162.2,"label":"Water flows over bulkhead F at D deck"},{"t":175.7,"label":"Water flows over bulkhead G at D deck"},{"t":176.9,"label":"The sea breaks in at the windows of B deck"},{"t":179.6,"label":"The sea breaks in at the windows of A deck"},{"t":180,"label":"Water reaches the bridge"},{"t":180.1,"label":"Water flows over bulkhead H at D deck"},{"t":180.6,"label":"The sea breaks in at the windows of the Boat deck's houses"},{"t":180.9,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (port door)"},{"t":181,"label":"The dome over the forward grand staircase gives way"},{"t":181.1,"label":"Water flows over bulkhead J at D deck"},{"t":181.6,"label":"Water flows over bulkhead K at D deck"},{"t":181.6,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (starboard door)"},{"t":181.7,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (port door)"},{"t":181.7,"label":"The dome over the aft grand staircase gives way"},{"t":182.1,"label":"Water flows over bulkhead L at D deck"},{"t":182.5,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (starboard door)"},{"t":183.4,"label":"Water flows over bulkhead M at D deck"},{"t":184.3,"label":"Foundered"}]},"titanicB":{"label":"Titanic damage, all bulkheads to B deck","foundered":false,"founderMin":null,"endMin":480,"trim":7.61,"list":-0.87,"water":37209,"events":[{"t":44.3,"label":"Centre propeller breaks the surface"},{"t":65.6,"label":"The bunker of the fire gives way: its water rushes into boiler room 5"},{"t":110.9,"label":"Second row of ports under the forecastle submerges"},{"t":163.9,"label":"Forward well deck awash"},{"t":191,"label":"Forecastle head goes under"},{"t":260.6,"label":"Water flows over bulkhead D at B deck"},{"t":358.7,"label":"Water flows over bulkhead E at B deck"}],"margin":{"bulkhead":"F","m":1.35}},"titanicDoors":{"label":"Titanic damage, watertight doors left open","foundered":true,"founderMin":170.6,"endMin":170.6,"trim":68.92,"list":-7.55,"water":143837,"events":[{"t":44.2,"label":"The bunker of the fire gives way: its water rushes into boiler room 5"},{"t":90.5,"label":"Water flows over bulkhead B at D deck"},{"t":91.1,"label":"Water flows over bulkhead C at E deck"},{"t":109.4,"label":"Second row of ports under the forecastle submerges"},{"t":114.9,"label":"Water flows over bulkhead D at E deck"},{"t":119,"label":"Water flows over bulkhead A at D deck"},{"t":120.6,"label":"Water flows over bulkhead E at E deck"},{"t":131.5,"label":"Water flows over bulkhead F at E deck"},{"t":131.6,"label":"Forward well deck awash"},{"t":146.1,"label":"Water flows over bulkhead G at E deck"},{"t":160.8,"label":"Forecastle head goes under"},{"t":161.1,"label":"Water flows over bulkhead H at E deck"},{"t":167.4,"label":"The sea breaks in at the windows of the doors in her side on D deck"},{"t":167.8,"label":"The sea breaks in at the windows of B deck"},{"t":168.7,"label":"Water reaches the bridge"},{"t":168.7,"label":"The sea breaks in at the windows of A deck"},{"t":169,"label":"Centre propeller breaks the surface"},{"t":169.1,"label":"The sea breaks in at the windows of the Boat deck's houses"},{"t":169.2,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (port door)"},{"t":169.2,"label":"The sea breaks in at the forward grand staircase's Boat-deck entrance (starboard door)"},{"t":169.3,"label":"The dome over the forward grand staircase gives way"},{"t":169.4,"label":"The sea breaks in at the doors in her side on D deck"},{"t":169.7,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (port door)"},{"t":169.7,"label":"The sea breaks in at the aft grand staircase's A-deck entrance (starboard door)"},{"t":169.7,"label":"The sea breaks in at the sidelights on D deck"},{"t":169.7,"label":"The dome over the aft grand staircase gives way"},{"t":169.8,"label":"Water flows over bulkhead J at E deck"},{"t":170,"label":"Water flows over bulkhead K at D deck"},{"t":170,"label":"Water flows over bulkhead L at D deck"},{"t":170.1,"label":"The sea breaks in at the doors in her side on E deck"},{"t":170.3,"label":"Water flows over bulkhead M at D deck"},{"t":170.5,"label":"Water flows over bulkhead N at D deck"},{"t":170.6,"label":"Foundered"}]}};
 window.TitanicWorkerURL = 'assets/forecast-worker.6b262eaf6d.js';
 window.TitanicRoomsURL = 'assets/rooms.94984e0466.json';
-window.TitanicSiteVersion = "0.3.0 (2026-11-24)";
+window.TitanicSiteVersion = "0.3.0 (2026-12-02)";
 /*
  * Titanic flooding core — headless, deterministic, no DOM.
  *
@@ -12747,6 +12747,992 @@ window.TitanicSiteVersion = "0.3.0 (2026-11-24)";
 
 window.TitanicEnsemble = {"what":"the 1912 preset and watch run by the landed member and the kept set's members: their bands (tools/ensemble.js, NH3)","core":"af03cd460fff","kept":"64e65defdc46","members":30,"every":5,"landed":{"preset":{"founder":165.7042,"onset":159.4083},"watch":{"founder":163.4679,"onset":156.4637,"fp":"0fdcf0ad","k":39473}},"founder":{"preset":{"lo":152.3125,"med":165.0167,"hi":177.5625,"n":30},"watch":{"lo":152.3804,"med":163.3991,"hi":169.2846,"n":30}},"onset":{"preset":{"lo":146.5667,"med":159.0041,"hi":172.3042,"n":30},"watch":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30}},"afloat":{"preset":0,"watch":0},"bands":{"preset":[{"T":0,"trim":{"lo":-0.2022,"med":-0.2021,"hi":-0.202,"n":30},"list":{"lo":-2.4633,"med":-1.4167,"hi":-0.5097,"n":30},"water":{"lo":0,"med":0,"hi":0,"n":30},"landed":{"trim":-0.2021,"list":-1.5955,"water":0}},{"T":5,"trim":{"lo":0.2126,"med":0.2472,"hi":0.2801,"n":30},"list":{"lo":-0.8714,"med":2.4555,"hi":5.3421,"n":30},"water":{"lo":1825.2817,"med":2005.0404,"hi":2176.2835,"n":30},"landed":{"trim":0.241,"list":3.8489,"water":1976.7423}},{"T":10,"trim":{"lo":0.596,"med":0.6663,"hi":0.7269,"n":30},"list":{"lo":-0.228,"med":0.8624,"hi":3.0692,"n":30},"water":{"lo":3520.382,"med":3887.4718,"hi":4201.8258,"n":30},"landed":{"trim":0.6492,"list":0.6411,"water":3797.3317}},{"T":15,"trim":{"lo":0.9563,"med":1.0401,"hi":1.1184,"n":30},"list":{"lo":-0.0718,"med":0.7694,"hi":1.9564,"n":30},"water":{"lo":5139.5619,"med":5597.5408,"hi":5990.103,"n":30},"landed":{"trim":1.0152,"list":0.7702,"water":5431.3169}},{"T":20,"trim":{"lo":1.2744,"med":1.3697,"hi":1.4614,"n":30},"list":{"lo":-0.0628,"med":0.8065,"hi":1.7345,"n":30},"water":{"lo":6634.158,"med":7132.4624,"hi":7597.6808,"n":30},"landed":{"trim":1.3365,"list":0.6586,"water":6909.279}},{"T":25,"trim":{"lo":1.5453,"med":1.655,"hi":1.7586,"n":30},"list":{"lo":-0.0513,"med":0.715,"hi":1.5282,"n":30},"water":{"lo":7916.4069,"med":8507.1879,"hi":9034.6207,"n":30},"landed":{"trim":1.618,"list":0.589,"water":8244.1462}},{"T":30,"trim":{"lo":1.7915,"med":1.914,"hi":2.0273,"n":30},"list":{"lo":-0.0453,"med":0.6718,"hi":1.4132,"n":30},"water":{"lo":9102.7567,"med":9763.1648,"hi":10341.0112,"n":30},"landed":{"trim":1.873,"list":0.553,"water":9474.4816}},{"T":35,"trim":{"lo":2.0167,"med":2.1496,"hi":2.269,"n":30},"list":{"lo":-0.0448,"med":0.6485,"hi":1.3775,"n":30},"water":{"lo":10200.088,"med":10918.0821,"hi":11529.8552,"n":30},"landed":{"trim":2.1045,"list":0.5168,"water":10603.7093}},{"T":40,"trim":{"lo":2.2217,"med":2.3603,"hi":2.4876,"n":30},"list":{"lo":-0.0457,"med":0.6449,"hi":1.3599,"n":30},"water":{"lo":11211.3716,"med":11972.5671,"hi":12609.177,"n":30},"landed":{"trim":2.3146,"list":0.517,"water":11641.8481}},{"T":45,"trim":{"lo":2.4094,"med":2.5515,"hi":2.6845,"n":30},"list":{"lo":-0.0391,"med":0.6478,"hi":1.3977,"n":30},"water":{"lo":12142.6358,"med":12928.0875,"hi":13586.0336,"n":30},"landed":{"trim":2.5061,"list":0.5264,"water":12591.0664}},{"T":50,"trim":{"lo":2.5798,"med":2.7263,"hi":2.8589,"n":30},"list":{"lo":-0.0514,"med":0.6436,"hi":1.3359,"n":30},"water":{"lo":12997.2534,"med":13793.0994,"hi":14458.8151,"n":30},"landed":{"trim":2.6796,"list":0.5094,"water":13456.0458}},{"T":55,"trim":{"lo":2.7314,"med":2.88,"hi":3.001,"n":30},"list":{"lo":-0.0553,"med":0.6177,"hi":1.4611,"n":30},"water":{"lo":13778.3872,"med":14554.7568,"hi":15162.7264,"n":30},"landed":{"trim":2.8307,"list":0.5063,"water":14228.5863}},{"T":60,"trim":{"lo":2.8631,"med":3.0092,"hi":3.1264,"n":30},"list":{"lo":-2.3041,"med":-0.7131,"hi":1.2492,"n":30},"water":{"lo":14475.0712,"med":15260.7563,"hi":15884.4384,"n":30},"landed":{"trim":2.9576,"list":0.7849,"water":14901.7797}},{"T":65,"trim":{"lo":2.9739,"med":3.1334,"hi":3.2504,"n":30},"list":{"lo":-3.0161,"med":-1.5309,"hi":0.6209,"n":30},"water":{"lo":15075.7185,"med":15926.8314,"hi":16674.7269,"n":30},"landed":{"trim":3.0713,"list":0.6568,"water":15517.44}},{"T":70,"trim":{"lo":3.0815,"med":3.243,"hi":3.3677,"n":30},"list":{"lo":-3.6276,"med":-2.1403,"hi":-0.844,"n":30},"water":{"lo":15686.7563,"med":16660.361,"hi":17460.0513,"n":30},"landed":{"trim":3.1884,"list":-2.211,"water":16266.179}},{"T":75,"trim":{"lo":3.1803,"med":3.3441,"hi":3.4796,"n":30},"list":{"lo":-4.8172,"med":-2.6199,"hi":-1.1199,"n":30},"water":{"lo":16304.4256,"med":17425.2564,"hi":18240.6571,"n":30},"landed":{"trim":3.3053,"list":-2.8019,"water":17047.4651}},{"T":80,"trim":{"lo":3.2723,"med":3.455,"hi":3.5981,"n":30},"list":{"lo":-6.0202,"med":-3.0236,"hi":-1.1878,"n":30},"water":{"lo":16937.8506,"med":18200.4491,"hi":19050.4208,"n":30},"landed":{"trim":3.416,"list":-3.2029,"water":17815.414}},{"T":85,"trim":{"lo":3.3583,"med":3.5633,"hi":3.7379,"n":30},"list":{"lo":-7.0166,"med":-3.519,"hi":-1.254,"n":30},"water":{"lo":17562.5133,"med":18959.9854,"hi":19906.4818,"n":30},"landed":{"trim":3.5247,"list":-3.6116,"water":18587.1427}},{"T":90,"trim":{"lo":3.4439,"med":3.6764,"hi":3.8584,"n":30},"list":{"lo":-6.7899,"med":-3.8182,"hi":-1.1055,"n":30},"water":{"lo":18210.7432,"med":19725.4367,"hi":20890.9799,"n":30},"landed":{"trim":3.6385,"list":-4.094,"water":19385.8121}},{"T":95,"trim":{"lo":3.5368,"med":3.8,"hi":3.9784,"n":30},"list":{"lo":-8.3485,"med":-3.5825,"hi":-1.0387,"n":30},"water":{"lo":18899.9653,"med":20567.816,"hi":21918.9057,"n":30},"landed":{"trim":3.7739,"list":-4.0441,"water":20221.3182}},{"T":100,"trim":{"lo":3.6394,"med":3.9252,"hi":4.1007,"n":30},"list":{"lo":-9.8356,"med":-3.7422,"hi":-0.9119,"n":30},"water":{"lo":19634.6293,"med":21408.5482,"hi":22965.8586,"n":30},"landed":{"trim":3.8956,"list":-4.3444,"water":21084.0916}},{"T":105,"trim":{"lo":3.7634,"med":4.0417,"hi":4.2309,"n":30},"list":{"lo":-11.1214,"med":-3.9586,"hi":-0.8874,"n":30},"water":{"lo":20417.9951,"med":22269.171,"hi":24042.5263,"n":30},"landed":{"trim":4.004,"list":-4.9099,"water":21960.8162}},{"T":110,"trim":{"lo":3.8791,"med":4.1592,"hi":4.3829,"n":30},"list":{"lo":-12.4318,"med":-4.1751,"hi":-0.4612,"n":30},"water":{"lo":21244.6539,"med":23159.815,"hi":25126.7532,"n":30},"landed":{"trim":4.1095,"list":-5.5026,"water":22855.1433}},{"T":115,"trim":{"lo":3.9855,"med":4.266,"hi":4.528,"n":30},"list":{"lo":-13.6831,"med":-2.9497,"hi":-0.4861,"n":30},"water":{"lo":22097.6819,"med":24085.3187,"hi":26191.9655,"n":30},"landed":{"trim":4.2168,"list":-5.9081,"water":23773.6769}},{"T":120,"trim":{"lo":4.0862,"med":4.3775,"hi":4.6695,"n":30},"list":{"lo":-14.9806,"med":-2.0194,"hi":-0.6705,"n":30},"water":{"lo":22983.9192,"med":25023.8465,"hi":27257.8426,"n":30},"landed":{"trim":4.3318,"list":-5.6503,"water":24716.7267}},{"T":125,"trim":{"lo":4.1696,"med":4.5081,"hi":4.8136,"n":30},"list":{"lo":-15.9327,"med":-1.846,"hi":-0.7113,"n":30},"water":{"lo":23895.5857,"med":25977.7664,"hi":28346.828,"n":30},"landed":{"trim":4.4649,"list":-1.8278,"water":25674.4704}},{"T":130,"trim":{"lo":4.2753,"med":4.6333,"hi":4.9594,"n":30},"list":{"lo":-16.0869,"med":-2.0163,"hi":-0.7787,"n":30},"water":{"lo":24830.7472,"med":26941.3206,"hi":29514.8616,"n":30},"landed":{"trim":4.595,"list":-2.0083,"water":26601.922}},{"T":135,"trim":{"lo":4.4001,"med":4.7614,"hi":5.1427,"n":30},"list":{"lo":-15.5668,"med":-3.447,"hi":-1.174,"n":30},"water":{"lo":25757.708,"med":27919.9419,"hi":30835.3687,"n":30},"landed":{"trim":4.7263,"list":-3.1703,"water":27526.4755}},{"T":140,"trim":{"lo":4.5409,"med":4.8937,"hi":5.4766,"n":30},"list":{"lo":-14.5645,"med":-6.0119,"hi":-2.0728,"n":30},"water":{"lo":26681.548,"med":28937.2545,"hi":32577.7575,"n":30},"landed":{"trim":4.8577,"list":-5.5686,"water":28477.0354}},{"T":145,"trim":{"lo":4.6947,"med":5.0492,"hi":6.7343,"n":30},"list":{"lo":-14.9736,"med":-7.5379,"hi":-2.6315,"n":30},"water":{"lo":27610.8093,"med":30035.495,"hi":36449.7449,"n":30},"landed":{"trim":4.9912,"list":-7.8309,"water":29509.8822}},{"T":150,"trim":{"lo":4.8213,"med":5.2506,"hi":14.2666,"n":30},"list":{"lo":-42.5962,"med":-7.8231,"hi":-1.0089,"n":30},"water":{"lo":28569.3312,"med":31266.503,"hi":61981.6633,"n":30},"landed":{"trim":5.1617,"list":-10.6604,"water":30700.5763}},{"T":155,"trim":{"lo":4.9538,"med":5.6565,"hi":52.9479,"n":28},"list":{"lo":-80.2141,"med":-10.4553,"hi":-1.4097,"n":28},"water":{"lo":29611.07,"med":33010.7015,"hi":104656.3559,"n":28},"landed":{"trim":5.4769,"list":-13.6305,"water":32363.8235}},{"T":160,"trim":{"lo":5.1108,"med":6.9729,"hi":36.508,"n":21},"list":{"lo":-80.2141,"med":-6.5469,"hi":-0.9556,"n":21},"water":{"lo":30803.4019,"med":37127.705,"hi":93217.1724,"n":21},"landed":{"trim":7.2512,"list":-5.8769,"water":38212.5332}},{"T":165,"trim":{"lo":5.408,"med":12.8385,"hi":63.9322,"n":15},"list":{"lo":-80.2141,"med":-8.894,"hi":-1.0049,"n":15},"water":{"lo":32385.2141,"med":56214.0031,"hi":112812.7842,"n":15},"landed":{"trim":50.5238,"list":-80.2141,"water":102498.3721}},{"T":170,"trim":{"lo":6.6597,"med":28.9588,"hi":51.2578,"n":2},"list":{"lo":-80.2141,"med":-42.2673,"hi":-4.3205,"n":2},"water":{"lo":36242.7055,"med":69142.2024,"hi":102041.6993,"n":2},"landed":null},{"T":175,"trim":{"lo":11.5151,"med":11.5151,"hi":11.5151,"n":1},"list":{"lo":-5.3335,"med":-5.3335,"hi":-5.3335,"n":1},"water":{"lo":53428.1368,"med":53428.1368,"hi":53428.1368,"n":1},"landed":null}],"watch":[{"T":0.0012,"trim":{"lo":-0.2012,"med":-0.1984,"hi":-0.194,"n":30},"list":{"lo":4.7624,"med":7.924,"hi":10.5387,"n":30},"water":{"lo":0,"med":0,"hi":0,"n":30},"landed":{"trim":-0.1989,"list":7.4259,"water":0}},{"T":5.0012,"trim":{"lo":0.2039,"med":0.2389,"hi":0.2812,"n":30},"list":{"lo":-1.2968,"med":2.3361,"hi":4.9967,"n":30},"water":{"lo":1802.1276,"med":1956.543,"hi":2126.8128,"n":30},"landed":{"trim":0.2333,"list":3.4456,"water":1927.9481}},{"T":10.0012,"trim":{"lo":0.5986,"med":0.6679,"hi":0.7447,"n":30},"list":{"lo":-0.7219,"med":0.4293,"hi":2.897,"n":30},"water":{"lo":3596.2218,"med":3861.9336,"hi":4195.9004,"n":30},"landed":{"trim":0.6542,"list":0.5928,"water":3804.8424}},{"T":15.0012,"trim":{"lo":0.9668,"med":1.0572,"hi":1.1579,"n":30},"list":{"lo":-0.4659,"med":0.6432,"hi":2.1144,"n":30},"water":{"lo":5272.836,"med":5656.2447,"hi":6084.5999,"n":30},"landed":{"trim":1.0434,"list":0.8492,"water":5574.8224}},{"T":20.0012,"trim":{"lo":1.295,"med":1.4028,"hi":1.5147,"n":30},"list":{"lo":-0.148,"med":0.672,"hi":1.9526,"n":30},"water":{"lo":6813.5453,"med":7281.3995,"hi":7778.5042,"n":30},"landed":{"trim":1.3791,"list":0.7062,"water":7133.6651}},{"T":25.0012,"trim":{"lo":1.5854,"med":1.7025,"hi":1.8242,"n":30},"list":{"lo":-0.1535,"med":0.7001,"hi":1.6911,"n":30},"water":{"lo":8157.1124,"med":8730.537,"hi":9293.158,"n":30},"landed":{"trim":1.671,"list":0.6031,"water":8531.8928}},{"T":30.0012,"trim":{"lo":1.8385,"med":1.972,"hi":2.098,"n":30},"list":{"lo":-0.1624,"med":0.6915,"hi":1.5396,"n":30},"water":{"lo":9393.373,"med":10060.2719,"hi":10647.0647,"n":30},"landed":{"trim":1.9352,"list":0.5463,"water":9818.9791}},{"T":35.0012,"trim":{"lo":2.0681,"med":2.2121,"hi":2.3399,"n":30},"list":{"lo":-0.1694,"med":0.6452,"hi":1.4213,"n":30},"water":{"lo":10523.735,"med":11247.7117,"hi":11848.0444,"n":30},"landed":{"trim":2.1735,"list":0.4885,"water":10992.0194}},{"T":40.0012,"trim":{"lo":2.276,"med":2.4288,"hi":2.5561,"n":30},"list":{"lo":-0.1808,"med":0.6388,"hi":1.4259,"n":30},"water":{"lo":11560.6806,"med":12322.5299,"hi":12924.6173,"n":30},"landed":{"trim":2.3894,"list":0.4675,"water":12065.1402}},{"T":45.0012,"trim":{"lo":2.4656,"med":2.6245,"hi":2.747,"n":30},"list":{"lo":-0.1952,"med":0.6322,"hi":1.4242,"n":30},"water":{"lo":12510.1386,"med":13296.1969,"hi":13883.9448,"n":30},"landed":{"trim":2.5858,"list":0.4737,"water":13045.148}},{"T":50.0012,"trim":{"lo":2.6375,"med":2.7934,"hi":2.9061,"n":30},"list":{"lo":-0.2491,"med":0.6045,"hi":1.4929,"n":30},"water":{"lo":13376.1909,"med":14164.9999,"hi":14710.2555,"n":30},"landed":{"trim":2.761,"list":0.4726,"water":13932.7022}},{"T":55.0012,"trim":{"lo":2.7903,"med":2.935,"hi":3.0386,"n":30},"list":{"lo":-2.2334,"med":0.5076,"hi":1.9019,"n":30},"water":{"lo":14157.2511,"med":14889.8985,"hi":15399.6003,"n":30},"landed":{"trim":2.9093,"list":0.5312,"water":14708.094}},{"T":60.0012,"trim":{"lo":2.9196,"med":3.0553,"hi":3.1585,"n":30},"list":{"lo":-2.6018,"med":-0.721,"hi":1.6869,"n":30},"water":{"lo":14840.5462,"med":15562.2857,"hi":16096.2646,"n":30},"landed":{"trim":3.0349,"list":0.4825,"water":15396.334}},{"T":65.0012,"trim":{"lo":3.0268,"med":3.1686,"hi":3.2779,"n":30},"list":{"lo":-3.359,"med":-1.7404,"hi":2.1928,"n":30},"water":{"lo":15433.8051,"med":16203.8743,"hi":16853.6599,"n":30},"landed":{"trim":3.1491,"list":-2.0308,"water":16056.8398}},{"T":70.0012,"trim":{"lo":3.1351,"med":3.2732,"hi":3.3891,"n":30},"list":{"lo":-4.7606,"med":-2.3075,"hi":0.8646,"n":30},"water":{"lo":16119.0921,"med":16899.4086,"hi":17619.4112,"n":30},"landed":{"trim":3.2666,"list":-2.5956,"water":16806.994}},{"T":75.0012,"trim":{"lo":3.2376,"med":3.3749,"hi":3.4971,"n":30},"list":{"lo":-6.4884,"med":-3.1403,"hi":-1.1872,"n":30},"water":{"lo":16748.7385,"med":17628.2056,"hi":18404.0656,"n":30},"landed":{"trim":3.377,"list":-3.2927,"water":17565.0378}},{"T":80.0012,"trim":{"lo":3.3324,"med":3.4793,"hi":3.6232,"n":30},"list":{"lo":-7.9756,"med":-4.2163,"hi":-1.3027,"n":30},"water":{"lo":17397.5628,"med":18370.5796,"hi":19233.9926,"n":30},"landed":{"trim":3.4829,"list":-4.3021,"water":18336.686}},{"T":85.0012,"trim":{"lo":3.4191,"med":3.5896,"hi":3.7465,"n":30},"list":{"lo":-7.9882,"med":-4.7129,"hi":-1.2293,"n":30},"water":{"lo":18085.869,"med":19165.4396,"hi":20111.4681,"n":30},"landed":{"trim":3.5954,"list":-5.108,"water":19139.7944}},{"T":90.0012,"trim":{"lo":3.5171,"med":3.7081,"hi":3.8569,"n":30},"list":{"lo":-9.6146,"med":-4.8145,"hi":-1.204,"n":30},"water":{"lo":18829.5042,"med":20018.8366,"hi":21109.5308,"n":30},"landed":{"trim":3.7349,"list":-5.2247,"water":19991.5199}},{"T":95.0012,"trim":{"lo":3.6392,"med":3.8319,"hi":3.9861,"n":30},"list":{"lo":-10.9277,"med":-4.9775,"hi":-1.1914,"n":30},"water":{"lo":19635.5914,"med":20897.7677,"hi":22123.0848,"n":30},"landed":{"trim":3.846,"list":-6.0637,"water":20872.2974}},{"T":100.0012,"trim":{"lo":3.7704,"med":3.9554,"hi":4.1124,"n":30},"list":{"lo":-11.8299,"med":-5.1484,"hi":-1.2037,"n":30},"water":{"lo":20497.0247,"med":21789.9011,"hi":23152.3891,"n":30},"landed":{"trim":3.9527,"list":-6.6892,"water":21763.4055}},{"T":105.0012,"trim":{"lo":3.8802,"med":4.0694,"hi":4.2387,"n":30},"list":{"lo":-12.7949,"med":-5.0753,"hi":-1.2139,"n":30},"water":{"lo":21370.8276,"med":22697.6375,"hi":24207.6071,"n":30},"landed":{"trim":4.0613,"list":-7.0152,"water":22663.4781}},{"T":110.0012,"trim":{"lo":3.9707,"med":4.1828,"hi":4.3835,"n":30},"list":{"lo":-13.7067,"med":-4.7748,"hi":-0.5929,"n":30},"water":{"lo":22264.1364,"med":23638.3054,"hi":25279.9831,"n":30},"landed":{"trim":4.1722,"list":-7.1976,"water":23581.6858}},{"T":115.0012,"trim":{"lo":4.0451,"med":4.2935,"hi":4.5302,"n":30},"list":{"lo":-14.9235,"med":-3.7786,"hi":-0.5646,"n":30},"water":{"lo":23186.0373,"med":24561.2274,"hi":26333.5891,"n":30},"landed":{"trim":4.2819,"list":-7.5882,"water":24509.4546}},{"T":120.0012,"trim":{"lo":4.1282,"med":4.4283,"hi":4.6718,"n":30},"list":{"lo":-15.8837,"med":-2.1203,"hi":-0.6294,"n":30},"water":{"lo":24138.4094,"med":25537.8188,"hi":27385.9013,"n":30},"landed":{"trim":4.402,"list":-6.9012,"water":25447.7259}},{"T":125.0012,"trim":{"lo":4.2226,"med":4.5666,"hi":4.8182,"n":30},"list":{"lo":-16.4579,"med":-1.6572,"hi":-0.7027,"n":30},"water":{"lo":25105.44,"med":26538.5639,"hi":28460.8893,"n":30},"landed":{"trim":4.5434,"list":-1.9186,"water":26407.3551}},{"T":130.0012,"trim":{"lo":4.3319,"med":4.6955,"hi":4.9673,"n":30},"list":{"lo":-16.5723,"med":-2.1261,"hi":-0.9037,"n":30},"water":{"lo":26020.0906,"med":27508.0514,"hi":29615.7684,"n":30},"landed":{"trim":4.6765,"list":-2.1933,"water":27353.0177}},{"T":135.0012,"trim":{"lo":4.4604,"med":4.8331,"hi":5.1516,"n":30},"list":{"lo":-16.0709,"med":-3.3856,"hi":-1.4832,"n":30},"water":{"lo":26944.3691,"med":28487.1845,"hi":30921.281,"n":30},"landed":{"trim":4.8177,"list":-3.7243,"water":28297.291}},{"T":140.0012,"trim":{"lo":4.6034,"med":4.975,"hi":5.5017,"n":30},"list":{"lo":-15.2338,"med":-5.004,"hi":-2.2632,"n":30},"water":{"lo":27879.7166,"med":29501.6068,"hi":32673.9732,"n":30},"landed":{"trim":4.9625,"list":-5.3276,"water":29280.2589}},{"T":145.0012,"trim":{"lo":4.7669,"med":5.1379,"hi":6.8032,"n":30},"list":{"lo":-14.0103,"med":-6.5907,"hi":-2.7021,"n":30},"water":{"lo":28813.1781,"med":30639.4317,"hi":36674.4974,"n":30},"landed":{"trim":5.1279,"list":-7.1971,"water":30381.9055}},{"T":150.0012,"trim":{"lo":4.966,"med":5.3975,"hi":12.5859,"n":30},"list":{"lo":-14.8484,"med":-8.0315,"hi":-2.3627,"n":30},"water":{"lo":29829.1768,"med":32023.2133,"hi":55723.3556,"n":30},"landed":{"trim":5.3895,"list":-10.5581,"water":31777.6716}},{"T":155.0012,"trim":{"lo":5.1471,"med":6.3098,"hi":12.6582,"n":27},"list":{"lo":-22.8526,"med":-8.3543,"hi":-0.993,"n":27},"water":{"lo":31020.3034,"med":34878.0832,"hi":56347.7311,"n":27},"landed":{"trim":6.2146,"list":-10.901,"water":34692.7454}},{"T":160.0012,"trim":{"lo":5.4803,"med":8.2682,"hi":63.515,"n":23},"list":{"lo":-80.2141,"med":-3.7959,"hi":-0.698,"n":23},"water":{"lo":32723.8979,"med":42347.1004,"hi":109731.8869,"n":23},"landed":{"trim":9.1268,"list":-7.3069,"water":45830.0486}},{"T":165.0012,"trim":{"lo":8.0435,"med":31.0542,"hi":54.4214,"n":8},"list":{"lo":-80.2141,"med":-76.9832,"hi":-1.2209,"n":8},"water":{"lo":41732.5649,"med":83475.6867,"hi":104554.1927,"n":8},"landed":null}]}};
 window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 1912 watch, each run by the landed member and the kept set's members, with its robustness table (tools/gallery.js, NH5)","core":"af03cd460fff","kept":"64e65defdc46","N":30,"members":"the kept set's 30 (out/kept_1912.json), which N counts, as NH3's bands do; the landed member (today's defaults) beside them, not counted: it is the history match's candidate C, one of the kept set's members, rounded and with its split held at 0, so counted it would be C twice","rule":"How to read a card: \"k of N\" is how many of the kept set's N members show an outcome, and a band is the middle value over them with the least and the most in brackets; the landed member's own value stands beside, not counted. No card says she could have been saved: each is this model's answer, member by member, and never one run's. T is minutes after the touch. A run ends where she breaks or founders, when she lies steady after 4 hours, or at 8 hours.","baseline":{"title":"The watch as recorded","how":"The 1912 watch on its own orders (Night.spec(1912), Night.scriptOf), member by member: what each card is set against. The readers are attached (core/readers/people.js and world.js): they change nothing in the model, so its founder and fingerprint are the watch's own.","table":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244}},"fp":"0ae90224","k":37792,"boats":{"N":30,"boats":{"lo":664,"med":723.5,"hi":750,"n":30},"water":{"lo":1451,"med":1477.5,"hi":1537,"n":30},"boatsAway":{"lo":16,"med":19,"hi":20,"n":30},"empty":{"lo":311,"med":408.5,"hi":453,"n":30},"landed":{"boats":724,"water":1477,"boatsAway":19,"empty":407,"lowered":677,"roof":47},"lowered":{"lo":631,"med":675,"hi":682,"n":30},"roof":{"lo":0,"med":47,"hi":78,"n":30}},"rescue":{"N":30,"alongside":30,"before":0,"after":30,"first":{"carpathia":30},"firstT":{"lo":264.8818,"med":265.1735,"hi":265.3288,"n":30},"gap":{"lo":101.4692,"med":108.3956,"hi":117.8681,"n":30},"boats":{"lo":664,"med":723.5,"hi":750,"n":30},"water":{"lo":1451,"med":1477.5,"hi":1537,"n":30},"alive":{"lo":1.7526,"med":3.0133,"hi":4.5584,"n":30},"heardT":{"lo":null,"med":null,"hi":null,"n":0},"calAlongT":{"lo":null,"med":null,"hi":null,"n":0},"landed":{"first":"carpathia","firstT":265.1465,"gap":108.6827,"boats":724,"water":1477,"alive":2.9663}},"say":"The watch as recorded: breaks T 157 (147 to 164) in 30 of 30; the landed member T 156. In the boats at her end: 724 (664 to 750). Of them, 675 (631 to 682) are in the 18 boats the record has lowered, where the night had about 671 (Wormstedt and Fitch's count), and 47 (0 to 78) in collapsible A or B, which the model gets away where on the night both floated off as she went; 712 were saved in all. The first ship alongside: Carpathia at T 265 (the same in every member)."},"cards":[{"id":"headOn","title":"Head-on, no helm","question":"What if the helm had not been put over, and she had met the berg head-on?","on":"the 1912 watch","how":"On the watch: its recorded orders without the helm's. Night.scriptOf with turn and around null (no hard-a-starboard 20.5 s after the bells, no port-around at the touch), and its helm entries left out (amidships with the stop, and at the clear), so that the log holds no helm order; the engines as recorded, stopped a minute after the touch.","table":{"N":30,"founders":0,"breaks":0,"afloat":30,"clear":0,"afloatSteady":0,"founder":{"lo":null,"med":null,"hi":null,"n":0},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":0.2073,"med":0.2078,"hi":0.2081,"n":30},"afloatWater":{"lo":1351.8004,"med":1352.595,"hi":1353.6891,"n":30},"damage":{"kind":{"holed":30},"zones":{"0,1":30},"area":{"lo":21.6846,"med":21.6942,"hi":21.7059,"n":30},"crush":{"lo":21.5962,"med":21.5966,"hi":21.5977,"n":30},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"later":{"lo":null,"med":null,"hi":null,"n":0},"landed":{"outcome":"afloat","kind":"holed","T":null,"endH":8}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"say":"Head-on, no helm: her stem crushed 22 m (the same in every member) into the ice in 30 of 30, and the forepeak and No. 1 hold open to the sea in 30 of 30, 22 m2 (the same in every member). Afloat at 8 h in 30 of 30, with 1,353 (1,352 to 1,354) t of water in her and her trim 0.2 deg by the head (the same in every member). The landed member is afloat. The members share the ice's guesses (the force at which her bow crushes, the berg's mass), which are among the least certain numbers in the model, so these figures do not vary. The model counts no one here: her firemen's and seamen's quarters were in her bow, where the blow would fall. As recorded: breaks T 157 (147 to 164) in 30 of 30, the landed member T 156."},{"id":"lookout","title":"The lookout 30 s sooner","question":"What if the lookout had seen the berg 30 seconds sooner?","on":"the 1912 watch","how":"On the watch: the same berg seen 30 s of her way further off, spec.sighting + 30 u (u her speed at spec.speedKn, Motion.create: 11.575 m/s at 22.5 knots). Night.create places the berg from the sighting, so the bells ring at the same moment with the berg 347.25 m farther ahead; the orders as recorded, from the bells.","table":{"N":30,"founders":0,"breaks":0,"afloat":0,"clear":30,"afloatSteady":0,"founder":{"lo":null,"med":null,"hi":null,"n":0},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"miss":30},"zones":{"":30},"area":{"lo":0,"med":0,"hi":0,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":145.8297,"med":145.8302,"hi":145.8308,"n":30},"clearanceExact":false},"later":{"lo":null,"med":null,"hi":null,"n":0},"landed":{"outcome":"clear","kind":"miss","T":null,"endH":4.0001}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"say":"The lookout 30 s sooner: no water let in, in 30 of 30 (she misses the ice in 30, passing more than 146 m (the same in every member) off her side). The landed member misses the ice. As recorded: breaks T 157 (147 to 164) in 30 of 30, the landed member T 156."},{"id":"doors","title":"The watertight doors left open","question":"What if the watertight doors had been left open?","on":"the 1912 watch","how":"On the watch: the order to raise the doors of every bulkhead that has them (C to O) at the start, one script entry of the watch's own 'door' order each (logged), and their floats disarmed before the first step (sim.doorFloat), as core/systems.js leaves unarmed a door that a scenario holds open. Night.create takes no doorsOpen, so that one write is outside the orders, as the Carpathia search's held doors are (tools/carpathia.js): a replay of the log alone would let the floats drop them. tools/validate.js's what-if is the same on the preset (scen.doorsOpen); the bridge's switch is not thrown, as on the recorded watch.","table":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.3096,"med":160.9387,"hi":180.9387,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"later":{"lo":-5.25,"med":6.6083,"hi":18.9667,"n":30},"landed":{"outcome":"breaks","kind":"holed","T":165.8721,"endH":2.7813}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"say":"The watertight doors left open: breaks T 161 (147 to 181) in 30 of 30; where both end, hers moves +7 min (-5 to +19) against the watch as recorded. The landed member breaks T 166. As recorded: breaks T 157 (147 to 164) in 30 of 30, the landed member T 156."},{"id":"bulkD","title":"The bulkheads to D deck","question":"What if the bulkheads C to J had been carried up to D deck?","on":"the 1912 watch","how":"On the watch: tools/validate.js's what-if (titanicD), bulkheads C to J topped at D deck, by C.setBulkheadTop after Night.create and before the first step (it rebuilds the connections); the orders as recorded.","table":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":160.4012,"med":176.1887,"hi":207.0387,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"later":{"lo":10.8375,"med":18.8292,"hi":43.1791,"n":30},"landed":{"outcome":"breaks","kind":"holed","T":169.8221,"endH":2.8471}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"say":"The bulkheads to D deck: breaks T 176 (160 to 207) in 30 of 30; where both end, hers moves +19 min (+11 to +43) against the watch as recorded. The landed member breaks T 170. As recorded: breaks T 157 (147 to 164) in 30 of 30, the landed member T 156."},{"id":"bulkB","title":"The bulkheads to B deck","question":"What if every bulkhead had been carried up to B deck?","on":"the 1912 watch","how":"On the watch: tools/validate.js's what-if (titanicB), every bulkhead topped at B deck, by C.setBulkheadTop after Night.create and before the first step (it rebuilds the connections); the orders as recorded.","table":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":211.6054,"med":278.4804,"hi":464.5137,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"later":{"lo":59.4708,"med":123.0459,"hi":309.675,"n":30},"landed":{"outcome":"breaks","kind":"holed","T":226.3179,"endH":3.7887}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"say":"The bulkheads to B deck: breaks T 278 (212 to 465) in 30 of 30; where both end, hers moves +123 min (+59 to +310) against the watch as recorded. The landed member breaks T 226. On this card \"breaks\" is the watch's rule and not a sinking: she is still afloat when her own loads first reach the model's hull strength, 3.5 to 7.7 hours after the touch, and the watch ends there. Run on with no break, as the damage card is, the model's defaults stay afloat, 7.6 degrees by the head (the Evidence tab's row). The model's break comes early and flat on the 1912 night itself, so read these hours with that in mind. As recorded: breaks T 157 (147 to 164) in 30 of 30, the landed member T 156."},{"id":"californian","title":"Californian answering","question":"What if Californian's operator had been at his set for the first CQD, and she had come?","on":"the 1912 watch","how":"On the watch, with the readers: Californian's operator listening when the first CQD goes out (T 47 on the 2:02 clock). World.SHIPS's Californian entry is made without its turning-in hour (offCal: 11:35 pm her time [read]), so that the reader takes her operator as listening throughout, as it takes the other ships' operators [bet]; it reads the table once, when Night.create attaches it, and the entry is set back at once. Her distance stays the reader's default, 18 nm (the 1992 reappraisal); her watch acts on no rocket (acts false), as on the night. She hears the call, then 10 min to rouse her master and ring her engines, 1.5 nm of ice in 30 min, 13 knots [the reader's bets and reads].","settable":"What core/readers/world.js lets one set: through spec.world, her distance (californian, 1 to 40 nm: 18 by default, 9 inside the Court's \"not more than eight to ten\"), whether her watch acts on Titanic's rockets and Morse lamp (acts), the clock (2:02 or 1:50) and the bridge's own conduct (conduct); through the orders, the call made at once (help:call), rockets and the lamp. Her operator's hours are not a setting of the night: they are the reader's table of ships (World.SHIPS, offCal), as every ship's are.","rescueRule":"Who is picked up and when, by the readers alone: the first ship alongside (world.js) takes up the boats, the people in them at her end, her hand-over (people.js's count). Of the people in the water when she founders, people.js's survival bet, exp(-t / 17.5 min) [bet: the boats note's 15 to 20; \"reported, never drawn\"], says how many are alive when that ship is alongside (at her founder, where the ship is there already). The readers take nobody off her and nobody out of the water: world.js's rule is that arrival is not rescue. The bet's figures are kept in this table (rescue.alive, and each run's world.alive), never added to the boats, and since RC2 said on no card: they are a bet about the cold, not a count of anyone saved.","table":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"later":{"lo":0,"med":0,"hi":0,"n":30},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"rescue":{"N":30,"alongside":30,"before":3,"after":27,"first":{"californian":30},"firstT":{"lo":163.0789,"med":163.1637,"hi":163.3493,"n":30},"gap":{"lo":-0.7737,"med":6.419,"hi":16.3355,"n":30},"boats":{"lo":664,"med":723.5,"hi":750,"n":30},"water":{"lo":1451,"med":1477.5,"hi":1537,"n":30},"alive":{"lo":579.957,"med":1022.7983,"hi":1521,"n":30},"heardT":{"lo":47.0012,"med":47.0012,"hi":47.0012,"n":30},"calAlongT":{"lo":163.0789,"med":163.1637,"hi":163.3493,"n":30},"landed":{"first":"californian","firstT":163.1821,"gap":6.7184,"boats":724,"water":1477,"alive":1006.1233}},"baselineRescue":{"N":30,"alongside":30,"before":0,"after":30,"first":{"carpathia":30},"firstT":{"lo":264.8818,"med":265.1735,"hi":265.3288,"n":30},"gap":{"lo":101.4692,"med":108.3956,"hi":117.8681,"n":30},"boats":{"lo":664,"med":723.5,"hi":750,"n":30},"water":{"lo":1451,"med":1477.5,"hi":1537,"n":30},"alive":{"lo":1.7526,"med":3.0133,"hi":4.5584,"n":30},"heardT":{"lo":null,"med":null,"hi":null,"n":0},"calAlongT":{"lo":null,"med":null,"hi":null,"n":0},"landed":{"first":"carpathia","firstT":265.1465,"gap":108.6827,"boats":724,"water":1477,"alive":2.9663}},"say":"Californian answering (her operator listening; at 18 nautical miles, the distance the 1992 reappraisal's Deputy Chief Inspector thought most likely, where its first inspector held she was within sight; the British Court of 1912 held she was \"not more than eight to ten miles\" off): she hears the first CQD at T 47 in 30 of 30 and is alongside at T 163 (the same in every member) in 30 of 30: before her end in 3 of 30 (by under a minute) and after it in 27 (by up to 17 min). The model counts as saved only the people in the boats: 724 (664 to 750), the same as with the 1912 calls, whose first ship alongside is Carpathia at T 265 (the same in every member): the boats do not wait on the ships. In the water at her end: 1,478 (1,451 to 1,537). How many of them a ship alongside could have saved is not modelled: nothing here takes anyone off her or out of the water, and the Court of 1912 and the reappraisal of 1992 disagree about what she could have done. Her end is the watch's own, member by member: breaks T 157 (147 to 164) in 30 of 30."},{"id":"boats","title":"The boats filled","question":"What if every boat had been filled before she was lowered?","on":"the 1912 watch","how":"On the watch, with the readers: core/readers/people.js's own orders at the start, as the page gives them (site/parts/50_boats.js, through TitanicApp.order): boats:rule 'fill' on the port side and on the starboard side (\"fill her\": all comers, and each boat lowered full) and boats:fill 1, script entries of the watch (logged). Everything else as recorded, the officers' order to uncover at T 20 included.","table":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"later":{"lo":0,"med":0,"hi":0,"n":30},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244}},"baseline":{"N":30,"founders":30,"breaks":30,"afloat":0,"clear":0,"afloatSteady":0,"founder":{"lo":147.0137,"med":156.7575,"hi":163.8596,"n":30},"steadyH":{"lo":null,"med":null,"hi":null,"n":0},"afloatTrim":{"lo":null,"med":null,"hi":null,"n":0},"afloatWater":{"lo":null,"med":null,"hi":null,"n":0},"damage":{"kind":{"holed":30},"zones":{"0,1,2,3,4,5":30},"area":{"lo":0.9096,"med":0.9838,"hi":1.055,"n":30},"crush":{"lo":null,"med":null,"hi":null,"n":0},"clearance":{"lo":null,"med":null,"hi":null,"n":0},"clearanceExact":true},"landed":{"outcome":"breaks","kind":"holed","T":156.4637,"endH":2.6244},"fp":"0ae90224","k":37792},"boats":{"N":30,"boats":{"lo":954,"med":1178,"hi":1178,"n":30},"water":{"lo":1023,"med":1023,"hi":1247,"n":30},"boatsAway":{"lo":16,"med":20,"hi":20,"n":30},"empty":{"lo":0,"med":0,"hi":43,"n":30},"more":{"lo":243,"med":451.5,"hi":480,"n":30},"landed":{"boats":1178,"water":1023,"boatsAway":19,"empty":0,"lowered":1084,"roof":94},"lowered":{"lo":954,"med":1084,"hi":1084,"n":30},"roof":{"lo":0,"med":94,"hi":94,"n":30}},"baselineBoats":{"N":30,"boats":{"lo":664,"med":723.5,"hi":750,"n":30},"water":{"lo":1451,"med":1477.5,"hi":1537,"n":30},"boatsAway":{"lo":16,"med":19,"hi":20,"n":30},"empty":{"lo":311,"med":408.5,"hi":453,"n":30},"landed":{"boats":724,"water":1477,"boatsAway":19,"empty":407,"lowered":677,"roof":47},"lowered":{"lo":631,"med":675,"hi":682,"n":30},"roof":{"lo":0,"med":47,"hi":78,"n":30}},"say":"The boats filled (\"fill her\" on both sides, each boat lowered full): 1,178 (954 to 1,178) in the boats at her end, in 30 of 30, against 724 (664 to 750) on the watch as recorded: +452 (+243 to +480), member by member. 20 (16 to 20) boats away with 0 (0 to 43) places empty in them, against 19 (16 to 20) with 409 (311 to 453); in the water 1,023 (1,023 to 1,247) against 1,478 (1,451 to 1,537). Of those in the boats on the watch as recorded, 675 (631 to 682) are in the 18 boats the record has lowered, where the night had about 671 (Wormstedt and Fitch's count), and 47 (0 to 78) in collapsible A or B, which the model gets away where on the night both floated off as she went; 712 were saved in all. The landed member: 1,178 in the boats against 724. The count is of places and minutes, fitted to the launches of 1912, and names nobody; her end is the watch's own, member by member: breaks T 157 (147 to 164) in 30 of 30."}]};
+/*
+ * The people aboard, first scaffold (docs/DESIGN_minds_at_scale_v1_2026-12-01.md). A library: it reads a RECORDED physical
+ * night and never a sim, so nothing it does can move the model. Headless, deterministic, plain data.
+ *
+ *   ground(ship, doorOpen)        the walking graph on the model's own deck slabs (core/readers/rooms.js: a deck's space in
+ *                                 one watertight compartment on one side; 250 of them)
+ *   record(sim, stepFn, tEnd, G, stations, watch)
+ *                                 the physical night as the people can perceive it, every DT seconds: water depth in each
+ *                                 slab, her trim and list, her lights, when she founders. stepFn(sim) is the caller's own.
+ *                                 watch: { over(sim), cues(sim) } for a night recorded from a watch (the model under way):
+ *                                 cues gives { rev, kn, jolt, joltZone, steam, orders, warned }, kept as W.cue. With it
+ *                                 the people also feel the engines' beat change and a shock, each by where they are; a
+ *                                 fright with nothing behind it dies down (they are told it is nothing, go below again,
+ *                                 turn in again); and the master, roused by his ship, comes to the bridge
+ *   recorder(sim, stepFn, tEnd, G, stations, watch)
+ *                                 the same recording made a row at a time: { W, need(k) }. create's opts.live takes it,
+ *                                 and the night is then recorded as it is lived. With opts.conn the bridge's seat has the
+ *                                 wheel and the engines: its answer may hold { ship: [{ type: 'helm' | 'telegraph', value }] },
+ *                                 each order kept in st.orders and handed to opts.port(order), the caller's, which gives
+ *                                 it to the watch through the watch's own log. The people's code holds no sim
+ *                                 opts.lookout ({ eyes }): the call of ice is the people's own lookout's, by a chance per
+ *                                 second that rises as the ice nears (sightStep), in place of the watch's sighting rule
+ *   population(G, seed, opts)     2,201 synthetic people: class or crew department, sex, child, party, berth, awake or not
+ *   create(G, W, pop, opts)       a night's state;  step(st);  run(st, tEnd). opts.boats: the boats reader
+ *                                 (core/readers/people.js), whose own handling of the boats then takes the people who
+ *                                 come forward on the boat deck, one by one ("the boats", below)
+ *                                 opts.bridgeMind(view): a mind in the bridge's seat. It is asked only when what the bridge
+ *                                 knows changes, and answers with standing orders until it changes again: a rate per
+ *                                 second for each order not yet given ({ hands, call, abandon, sound }; one left out is
+ *                                 the law's), and, with the boats, { rule: { S, P }, fill }. Null: the law's
+ *                                 opts.designer(zones, obs): a mind in the seat of the man who knows what she will bear. At the
+ *                                 first word of water the bridge sends for him; on the bridge he is told which
+ *                                 compartments are known to be open to the sea, and after his sums answers
+ *                                 { floats, minutes } (obs: how far she has settled, her slope, and the minutes since the first word of water). The bridge then holds or orders the boats on his word, not on its
+ *                                 own count of compartments. Any function may sit there; the scenarios give the model itself
+ *                                 opts.law(x, rates, st, i): a stand-in for the passengers' decision law (a table, a
+ *                                 fitted formula, a network), given the same five inputs and filling the same three rates
+ *   counts(st), fates(st)         what happened, as numbers
+ *   NET, netRates(x), lawRates(x) the decision law of a passenger twice: as weights written by hand, and in plain words
+ *
+ * How a person works. Evidence raises an alarm level A in [0, 4]: 1 uneasy, 2 concerned (tells others), 3 believes she is in
+ * danger, 4 has seen the water. It comes from what reaches THEM: water in their slab or the next, her slope, the lights,
+ * what someone in the same slab says, a knock, what the people round them are doing. With nothing new it fades.
+ * Each thing a person may do has a rate (per second of ship's time) that depends on that state; each rate runs a clock
+ * (an exponential threshold drawn once, keyed by the night's seed, the person, the purpose and how many times it has
+ * fired), and the clock fires when the rate's integral reaches the threshold. So a night is the same at any pace, and a
+ * person untouched by a change draws the same numbers in both nights (common random numbers).
+ * A few decisions are PIVOTAL and go through decide(): the place where a costlier mind (Jev, a language model) may be asked
+ * instead of the law, where the answer is recorded, and where a rerun may override one answer to measure what it was worth.
+ * Every event records its cause (the event that led to it), down to a physical cue: the leak test walks those chains.
+ *
+ * Every number in P is a [bet] until the research notes replace it. The arithmetic that must be the same in every engine
+ * uses the model's own exp and log (C.exp, C.log) and integer hashing.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../core/core.js'), require('../core/readers/rooms.js'));
+  else root.TitanicCrowd = factory(root.TitanicCore, root.TitanicRooms);
+})(typeof self !== 'undefined' ? self : this, function (C, R) {
+  'use strict';
+  const FL = ['below G', 'G', 'F', 'E', 'D', 'C', 'B', 'A', 'Boat'];
+  const DT = 5;                                   // s: the people's tick (cues are read this often)
+  const ROLE = { P1: 0, P2: 1, P3: 2, STEW: 3, DECK: 4, ENG: 5, OFF: 6 };
+  const ROLE_NAME = ['first class', 'second class', 'third class', 'steward', 'deck crew', 'engine crew', 'officer'];
+  // The packet. What passes between two people is a CLAIM: a subject, how sure, how many mouths it has passed through,
+  // who first saw it, when, and where. Subjects 0 to 15: "there is water in compartment z"; 16: the bridge's order to
+  // rouse the ship and go up; 17: the order to abandon her. A person keeps the best claim they hold on each subject.
+  const NS = 18, S_CALL = 16, S_ABAN = 17, HELD = 0.8;   // a crewman acts on an order he holds at 0.8 or more
+  const INT = { IDLE: 0, LOOK: 1, REGROUP: 2, UP: 3, ROUNDS: 4, REPORT: 5, MESSAGE: 6, HOME: 7, DONE: 8, INSPECT: 9, SUMMONED: 10 };
+
+  // ---------------------------------------------------------------- keyed numbers (integers only: the same everywhere)
+  function mix(h, x) { h = Math.imul(h ^ x, 0x9E3779B1); h ^= h >>> 15; h = Math.imul(h, 0x85EBCA77); h ^= h >>> 13; return h >>> 0; }
+  function u01(seed, a, b, c) { let h = mix(seed >>> 0, a | 0); h = mix(h, b | 0); h = mix(h, c | 0); h = mix(h, 0x27D4EB2F); return (h + 0.5) / 4294967296; }
+
+  // ---------------------------------------------------------------- the law's numbers [all bets]
+  const P = {
+    seeDepth: 0.05,          // m of water in a slab before anyone there calls it water
+    blockDepth: 1.0,         // m: nobody walks into a slab this deep
+    slowDepth: 0.3,          // m: wading
+    lostDepth: 1.5, lostAsleep: 0.8, lostGrace: 30,   // m, m, s
+    tiltSee: 1.0,            // deg from where she lay: a slope a person notices
+    tiltWake: 3.0,           // deg: a slope that can wake a sleeper
+    decayTau: 1200,          // s: alarm below 3.5 fades with nothing new
+    talk: 1 / 30,            // per s, per teller in earshot (at most 3 count)
+    kStranger: 0.7, kCrew: 0.9, kParty: 0.95,         // how much of a teller's alarm a listener takes
+    partyTalk: 1 / 10,       // per s: one's own people
+    wakeNoise: 1 / 180,      // per s, per alarmed person about (at most 5 count)
+    wakeParty: 1 / 20, wakeKnock: 1 / 15, wakeWater: 1 / 20, wakeTilt: 1 / 120,
+    crowdRate: 1 / 240,      // alarm per s when everyone round you is going up
+    lookDwell: 120,          // s spent looking before going back
+    patience: 1,             // scale on the "leave without them" rate
+    partP: 0.75,             // a woman whose man may not come with her: goes, or stays with him
+    boardBase: -9.0, boardSlope: 3.0, boardSeen: 1.5, boardGone: 1.0, boardDark: 1.0,   // ln of a rate per s: stepping forward to a boat (boardRate)
+    boardMen: 0.5,           // a man comes forward this much more slowly where women and children go first
+    otherSide: 1 / 600,      // per s: a man turned back where only women and children go tries the other side
+    beatSee: 0.3,            // a change in the engines' beat this strong, where a person is, is noticed (1: full ahead to stop, felt aft and low)
+    wakeBeat: 1 / 900, wakeShock: 1 / 10,   // per s, per unit of each: a sleeper woken by the engines' beat changing; by a shock
+    swingSee: 0.002,         // rad/s: her head swinging this fast, a seaman knows a heel for a turn
+    habit: 600,              // s: people get used to a new beat
+    reassure: 1 / 60,        // per s: someone uneasy, with a crewman by who knows of nothing, is told so
+    wakeBell: 1 / 45,        // per s, for 90 s: an engine order rings the telegraph on the bridge, heard there and in the officers' quarters
+    turnIn: 1 / 300,         // per s: someone woken in the night, calm again and in their berth, goes back to sleep
+    onHisWord: 1 / 60,       // per s: the order to the boats once the designer has said she is going
+    sightR: 494,             // m: the range at which half of all lookouts, as he was that night, have seen the ice, closing at sightV [the model's own 1912 sighting in the watch's measure of range: night.rangeBells 494.3]
+    sightV: 11.575,          // m/s: 22.5 knots
+    sightN: 4,               // the chance per second of seeing it rises as (1 / range) to this power [bet]: a tenth see it by 925 m, nine tenths by 330 m
+    connLag: 20,             // s: from the bridge's seat answering to its order reaching the wheel or the telegraph, where the answer names no time of its own
+    sustain: 180,            // s: on a watch a slope counts with people as it lasts (a heel that comes and goes convinces nobody)
+    reckon: 120,             // s: the designer's sums, once he is told what is flooded
+    waitDesigner: 900,       // s: how long the bridge holds the boats for his word before it goes by its own count
+    dutyReport: 0.5,         // a steward who has seen water and has no orders: report, or rouse
+    leaveP: 0.7,             // when the patience clock fires: leave, or wait again
+    callP: 0.85,             // when the bridge's clock fires: give the order, or hold
+    roundBase: 20, roundPer: 3,   // s at a section, s more for each sleeper
+    phone: 60,               // s for word from a machinery space to reach the bridge by telephone
+    capStair: 12, capDeck: 30,    // people through one way in one tick
+    crossT: 12, upT: 15, downT: 12, pace: 1.3,        // s, s, s, m/s
+    prep: 180,               // s, mean: dressing and a lifebelt before going up (a third of it for someone already up)
+    maxMessengers: 1e9, dropMessenger: -1,   // a study's knobs: how many men carry the bridge's order; one of them who never sets out
+    noParty: 0, flatTrust: 0, flatWhere: 0, noMood: 0, noCrowd: 0,   // a study's switches: 1 takes that mechanism away
+    safeAny: 2, safeBow: 4,  // compartments she is built to float with: any two, or the first four
+  };
+
+  // ---------------------------------------------------------------- the decision law of a passenger, as weights
+  // Inputs x: [A, order, w, crowd, tilt10]: alarm 0..4; an order to go up heard from the crew (0 or 1); the water in
+  // their own slab, m, cut at 1; the share of the people round them who are going up; her slope beyond rest, deg / 10.
+  // One hidden layer of hinges, each a named fact; outputs the natural log of a rate per second for three acts.
+  // Written by hand (weight-space programming in its plainest form): the law in words is lawRates below, and
+  // tools/crowd_tests.js holds the two equal. It is the starting point for a network fitted to a table later.
+  const NET = {
+    inputs: ['alarm', 'order', 'water', 'crowd', 'tilt10'],
+    hidden: ['alarm over 1', 'alarm over 2', 'alarm over 3', 'ordered', 'water here', 'others going', 'slope over 3 deg'],
+    outputs: ['look', 'go up', 'leave without them'],
+    W1: [[1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]],
+    b1: [-1, -2, -3, 0, 0, 0, -0.3],
+    W2: [[1.5, -4.0, 0, 0, 0, 0, 0], [0, 2.2, 3.0, 2.5, 7.0, 2.5, 3.0], [0, 0, 2.0, 0, 7.0, 0, 2.0]],
+    b2: [-5.0, -9.5, -7.5],
+  };
+  function netRates(x, out) {
+    out = out || [0, 0, 0];
+    const h = [0, 0, 0, 0, 0, 0, 0];
+    for (let j = 0; j < 7; j++) { let s = NET.b1[j]; const w = NET.W1[j]; for (let i = 0; i < 5; i++) s += w[i] * x[i]; h[j] = s > 0 ? s : 0; }
+    for (let k = 0; k < 3; k++) { let s = NET.b2[k]; const w = NET.W2[k]; for (let j = 0; j < 7; j++) s += w[j] * h[j]; out[k] = C.exp(s); }
+    return out;
+  }
+  // the same law in words
+  function lawRates(x) {
+    const A = x[0], order = x[1], w = x[2], crowd = x[3], tilt = x[4];
+    const over = (v, a) => (v > a ? v - a : 0);
+    const look = -5.0 + 1.5 * over(A, 1) - 4.0 * over(A, 2);                       // curiosity: most when uneasy, gone when sure
+    const up = -9.5 + 2.2 * over(A, 2) + 3.0 * over(A, 3) + 2.5 * over(order, 0) + 7.0 * over(w, 0) + 2.5 * over(crowd, 0) + 3.0 * over(tilt, 0.3);
+    const leave = -7.5 + 2.0 * over(A, 3) + 7.0 * over(w, 0) + 2.0 * over(tilt, 0.3);
+    return [C.exp(look), C.exp(up), C.exp(leave)];
+  }
+  // Stepping forward to a boat: what a person on the boat deck has to go on that she is really going. In words: hardly
+  // anyone leaves a great lit ship for a small boat on an order alone (the base: one in four within the hour); a slope
+  // plainly felt (from 2 degrees, full weight by 4), having seen the water oneself, a boat already gone from where one
+  // stands (full weight at two), and the dark each make it likelier. It stands where the boats reader has her trim.
+  function boardRate(Pm, tilt, seen, gone, dark) {
+    const sl = tilt > 2 ? (tilt > 4 ? 1 : (tilt - 2) / 2) : 0;
+    return C.exp(Pm.boardBase + Pm.boardSlope * sl + Pm.boardSeen * seen + Pm.boardGone * (gone > 2 ? 1 : gone / 2) + Pm.boardDark * dark);
+  }
+  const sigmoid = (v) => 1 / (1 + C.exp(-v));
+  // the bridge's law: what it knows (compartments reported wet, whether the count is growing, her slope on its own
+  // inclinometer) into a rate for each order. A style, not a timetable: it reads no clock.
+  function bridgeRates(S, past) {
+    return { hands: (1 / 180) * sigmoid(2 * (S - 1)), call: (1 / 240) * sigmoid(2 * (S - 2)), abandon: (1 / 300) * sigmoid(3 * past - 1.5) };
+  }
+
+  // ---------------------------------------------------------------- the ground
+  function ground(ship, doorOpen) {
+    const T = R.table(ship), n = T.list.length;
+    const zone = new Int32Array(n), side = new Int32Array(n), fl = new Int32Array(n), foot = new Float64Array(n), high = new Float64Array(n);
+    const at = new Int32Array(16 * 2 * 9).fill(-1);
+    for (const s of T.list) {
+      zone[s.id] = s.zone; side[s.id] = s.side; fl[s.id] = FL.indexOf(s.floor); foot[s.id] = s.foot; high[s.id] = s.foot > 0 ? s.vmax / s.foot : 2.5;
+      at[(s.zone * 2 + s.side) * 9 + fl[s.id]] = s.id;
+    }
+    const node = (k, sd, f) => (k < 0 || k > 15 || f < 0 || f > 8 ? -1 : at[(k * 2 + sd) * 9 + f]);
+    const nbr = Array.from({ length: n }, () => []), rev = Array.from({ length: n }, () => []);
+    const add = (a, b, cost, kind) => { nbr[a].push({ to: b, cost, kind }); rev[b].push({ to: a, cost, kind }); };
+    const len = ship.zones.map(z => z.len);
+    for (let a = 0; a < n; a++) {
+      const k = zone[a], sd = side[a], f = fl[a];
+      const x = node(k, 1 - sd, f); if (x >= 0) add(a, x, P.crossT, 0);
+      const up = node(k, sd, f + 1); if (up >= 0) add(a, up, P.upT, 1);
+      const dn = node(k, sd, f - 1); if (dn >= 0) add(a, dn, P.downT, 2);
+      for (const dk of [-1, 1]) {
+        const o = node(k + dk, sd, f); if (o < 0) continue;
+        const b = dk < 0 ? k - 1 : k, bh = C.BULKHEADS[b];        // the bulkhead between zones b and b + 1
+        let open = f >= FL.indexOf(bh.top);                        // at and above its top deck the way is open
+        if (!open && doorOpen && doorOpen[b]) for (const d of bh.doors) if ((d[0] === 'low' ? 0 : FL.indexOf(d[0])) === f) open = true;
+        if (open) add(a, o, 0.5 * (len[k] + len[k + dk]) / P.pace, 3);
+      }
+    }
+    const muster = []; for (let a = 0; a < n; a++) if (fl[a] === 8) muster.push(a);
+    return { n, zone, side, fl, foot, high, nbr, rev, node, muster, bridge: node(4, 0, 8), zones: ship.zones.map(z => z.short) };
+  }
+
+  // ---------------------------------------------------------------- the physical night, recorded
+  // The recording is made a row at a time, on demand: need(k) carries the model to tick k and writes every row up to it.
+  // The people's step reads only its own tick's row, never one ahead, so a night can be recorded as it is lived
+  // (create's opts.live), and an order the people's bridge gives at tick k reaches the ship before row k + 1 is written.
+  // W itself stays plain data. Until the night's end is met, W.rows is the room it was given and W.founderK is -1.
+  function recorder(sim, stepFn, tEnd, G, stations, watch) {
+    const rows = Math.floor(tEnd / DT) + 1, n = G.n;
+    const depth = new Float32Array(rows * n), trim = new Float32Array(rows), list = new Float32Array(rows), light = new Float32Array(rows);
+    const buf = new Float64Array(n), NB = stations ? stations.length : 0, drop = new Float32Array(rows * NB);
+    const cue = watch ? { rev: new Float32Array(rows), kn: new Float32Array(rows), jolt: new Float32Array(rows), swing: new Float32Array(rows), joltZone: new Int8Array(rows), steam: new Float32Array(rows), orders: new Int16Array(rows), warned: new Uint8Array(rows), tel: new Int8Array(rows), wheel: new Float32Array(rows), clear: new Uint8Array(rows), bells: new Float32Array(rows), range: new Float32Array(rows) } : null;
+    const done = () => sim.foundered || !!(watch && watch.over && watch.over(sim));
+    const W = { dt: DT, n, rows, depth, trim, list, light, drop, NB, cue, founderK: -1, tEnd: (rows - 1) * DT };
+    let k = 0;
+    // write(): the next row from the model as it stands, for a caller that steps the model itself (the page); false once
+    // her end is met or the room is used up. need(kTo): the model carried on by stepFn and every row up to kTo written
+    const write = () => {
+        if (k >= rows || W.founderK >= 0) return false;
+        if (done()) { W.founderK = k; W.rows = k; W.tEnd = k * DT; return false; }
+        if (cue) { const c = watch.cues(sim); cue.rev[k] = c.rev; cue.kn[k] = c.kn; cue.jolt[k] = c.jolt; cue.swing[k] = c.swing || 0; cue.joltZone[k] = c.joltZone; cue.steam[k] = c.steam; cue.orders[k] = c.orders; cue.warned[k] = c.warned ? 1 : 0; cue.tel[k] = c.tel || 0; cue.wheel[k] = c.wheel || 0; cue.clear[k] = c.clear ? 1 : 0; cue.bells[k] = c.bells || 0; cue.range[k] = c.range === undefined ? 1e9 : c.range; }
+        R.waterOf(sim, null, buf);
+        for (let a = 0; a < n; a++) { const d = G.foot[a] > 0 ? buf[a] / G.foot[a] : 0; depth[k * n + a] = d > G.high[a] ? G.high[a] : d; }
+        trim[k] = sim.pitch * 180 / Math.PI; list[k] = sim.roll * 180 / Math.PI;
+        light[k] = sim.plant ? sim.plant.lights : 1;
+        if (NB) { const F = C.frameOf(sim); for (let b = 0; b < NB; b++) drop[k * NB + b] = C.worldZ(F, stations[b].x, stations[b].y, stations[b].z); }
+        k++; return true;
+    };
+    const need = (kTo) => { while (k < rows && k <= kTo && W.founderK < 0) { while (sim.t < k * DT - 1e-9 && !done()) stepFn(sim); if (!write()) break; } };
+    // adopt(W0, k0): take the first k0 rows of another recording of the same ship (a night gone back to: the page's scrub)
+    const adopt = (W0, k0) => {
+      k0 = Math.min(k0, rows, W0.rows); depth.set(W0.depth.subarray(0, k0 * n)); drop.set(W0.drop.subarray(0, k0 * NB));
+      for (const key of ['trim', 'list', 'light']) W[key].set(W0[key].subarray(0, k0));
+      if (cue && W0.cue) for (const key of Object.keys(cue)) cue[key].set(W0.cue[key].subarray(0, k0));
+      k = k0;
+    };
+    return { W, need, write, adopt, get k() { return k; } };
+  }
+  // The lookout (opts.lookout: { eyes }). Seeing the ice is a chance per second that rises as it nears, a (eyes / r)^n, with
+  // a such that at Pm.sightV half have seen it by Pm.sightR; a keyed exponential threshold as every other clock, so the
+  // call comes at its own instant inside a tick, and a slower ship sees it farther off without being told to.
+  // sightStep carries L = { H, E, t, r } over one tick in which the range went from r0 to r1, ending at time t1.
+  function sightStep(L, r0, r1, t1, Pm, eyes) {
+    if (!(r0 > 0 && r1 > 0 && r0 < 1e8)) return false;
+    const n = Pm.sightN, a = Math.LN2 * (n - 1) * Pm.sightV * C.pow(Pm.sightR * eyes, n - 1), c = (r0 - r1) / DT;
+    const h = c > 1e-6 ? a / ((n - 1) * c) * (C.pow(r1, 1 - n) - C.pow(r0, 1 - n)) : a * C.pow(r1, -n) * DT;
+    if (L.H + h < L.E) { L.H += h; return false; }
+    L.r = c > 1e-6 ? C.pow(C.pow(r0, 1 - n) + (L.E - L.H) * (n - 1) * c / a, 1 / (1 - n)) : r1;
+    L.t = c > 1e-6 ? t1 - DT + (r0 - L.r) / c : t1;
+    return true;
+  }
+  // when and how far off a lookout with these dice calls the ice on a recorded night ({ t: -1 } if never)
+  function sight(W, seed, eyes, Pm) {
+    const L = { H: 0, E: -C.log(u01(seed >>> 0, 0, 5, 0)), t: -1, r: -1 }; Pm = Pm || P;
+    for (let k = 1; k < W.rows; k++) if (sightStep(L, W.cue.range[k - 1], W.cue.range[k], k * DT, Pm, eyes || 1)) break;
+    return L;
+  }
+  // what a watch gives the people beyond water (core/night.js's sim: her engines, her way, the ice, the orders in its log).
+  // n0: the revolutions she began with; KN: m/s in a knot, the caller's. The one place these are read off a watch
+  function watchCues(n0, KN) {
+    return (s) => {
+      const m = s.mo, e = s.enc, w = s.night; let orders = 0; for (const o of w.log) if (o.type === 'helm' || o.type === 'telegraph') orders++;
+      const hit = !!e && e.tLast >= 0 && s.t - e.tLast <= DT;                   // she is on the ice in this tick
+      const set = m.setP + m.setS;                                              // where the telegraph stands, and the wheel
+      return { rev: 0.5 * (m.nP + m.nS) / n0, kn: Math.sqrt(m.u * m.u + m.v * m.v) / KN, jolt: hit ? 1 : 0, swing: Math.abs(m.r), joltZone: s.openings.length ? C.zoneAt(s.openings[0].x) : 2, steam: s.plant ? s.plant.blow : 0, orders, warned: w.tBells >= 0, tel: set > 0 ? 1 : set < 0 ? -1 : 0, wheel: m.delCmd * 180 / Math.PI, clear: w.tClear >= 0, bells: w.tBells >= 0 ? s.t - w.tBells : 0, range: w.range };
+    };
+  }
+  // the whole night recorded at once: the recorder run to its end
+  function record(sim, stepFn, tEnd, G, stations, watch) { const r = recorder(sim, stepFn, tEnd, G, stations, watch); r.need(Infinity); return r.W; }
+
+  // ---------------------------------------------------------------- the people [every share and place a bet]
+  function population(G, seed, opts) {
+    opts = opts || {};
+    const evening = opts.hour === 'evening';
+    const role = [], sex = [], child = [], party = [], home = [], node = [], awake = [], sec = [];
+    const parties = [];
+    let draws = 0; const u = () => u01(seed, 0x504F50, draws++, 0);
+    const where = (floors, z0, z1, sides) => { const out = []; for (let a = 0; a < G.n; a++) if (floors.includes(G.fl[a]) && G.zone[a] >= z0 && G.zone[a] <= z1 && (!sides || sides.includes(G.side[a]))) out.push(a); return out; };
+    const pick = (ids) => { let tot = 0; for (const a of ids) tot += G.foot[a]; let r = u() * tot; for (const a of ids) { r -= G.foot[a]; if (r <= 0) return a; } return ids[ids.length - 1]; };
+    const sizeOf = (r) => { const v = u(); const T = r === 0 ? [[1, .30], [2, .45], [3, .15], [4, .10]] : r === 1 ? [[1, .35], [2, .35], [3, .15], [4, .15]] : [[1, .45], [2, .20], [3, .10], [4, .10], [6, .10], [8, .05]]; let c = 0; for (const [s, p] of T) { c += p; if (v < c) return s; } return 1; };
+    const lounge = { 0: where([7], 9, 10), 1: where([6], 11, 12), 2: where([4], 2, 2).concat(where([5], 13, 13)) };
+    const pax = (r, count, homes) => {
+      let left = count;
+      while (left > 0) {
+        let s = sizeOf(r); if (s > left) s = left; left -= s;
+        const h = pick(homes), pid = parties.length, mem = [];
+        for (let m = 0; m < s; m++) {
+          const i = role.length, kid = s >= 3 && m >= 2 && u() < 0.7, male = kid ? u() < 0.5 : (m === 0 ? u() < (r === 2 ? 0.75 : 0.6) : u() < 0.25);
+          role.push(r); sex.push(male ? 1 : 0); child.push(kid ? 1 : 0); party.push(pid); home.push(h); sec.push(null);
+          const up = evening ? u() < 0.85 : (!kid && male && u() < 0.25) || u() < 0.06;
+          awake.push(up ? 1 : 0);
+          node.push(up && !kid && lounge[r].length && u() < (evening ? 0.5 : 0.7) ? pick(lounge[r]) : h);
+          mem.push(i);
+        }
+        parties.push({ home: h, mem });
+      }
+    };
+    pax(ROLE.P1, 325, where([7, 6, 5, 4], 4, 10));
+    pax(ROLE.P2, 285, where([4, 3, 2], 10, 13));
+    pax(ROLE.P3, 247, where([4, 3, 2, 1], 1, 3));
+    pax(ROLE.P3, 459, where([4, 3, 2, 1], 12, 15));
+    const paxHomes = Array.from(new Set(home)).sort((a, b) => G.zone[a] - G.zone[b] || G.fl[a] - G.fl[b] || G.side[a] - G.side[b]);
+    const crew = (r, count, homes, upShare, posts) => {
+      for (let j = 0; j < count; j++) {
+        const i = role.length, up = u() < upShare, h = pick(homes);
+        role.push(r); sex.push(1); child.push(0); party.push(parties.length); home.push(h); awake.push(up ? 1 : 0);
+        node.push(up && posts ? pick(posts) : h); sec.push(null);
+        parties.push({ home: h, mem: [i] });
+      }
+    };
+    const firstStew = role.length;
+    crew(ROLE.STEW, 494, where([3], 5, 11, [0]), 0.3, null);
+    for (let j = 0; j < 494; j++) { const s0 = Math.floor(j * paxHomes.length / 494); sec[firstStew + j] = [paxHomes[s0], paxHomes[(s0 + 1) % paxHomes.length]]; if (awake[firstStew + j]) node[firstStew + j] = paxHomes[s0]; }
+    crew(ROLE.ENG, 325, where([4, 3, 2, 1], 1, 2), 1 / 3, where([0], 4, 12));
+    crew(ROLE.DECK, 58, where([5, 4], 1, 2), 0.2, [G.bridge].concat(where([8], 5, 8)));
+    crew(ROLE.OFF, 8, [G.node(4, 1, 8)], 0, null);
+    for (let j = 0, i = role.length - 8; j < 2; j++, i++) { awake[i] = 1; node[i] = G.bridge; }
+    const N = role.length;
+    return { N, seed, role: Int8Array.from(role), sex: Int8Array.from(sex), child: Int8Array.from(child), party: Int32Array.from(party), home: Int32Array.from(home), node0: Int32Array.from(node), awake0: Int8Array.from(awake), sec, parties, paxHomes, master: N - 1, designer: role.findIndex((r, i) => r === ROLE.P1 && sex[i] === 1 && !child[i]) };   // the master: the last officer, asleep in his cabin by the bridge
+  }
+
+  // ---------------------------------------------------------------- a night
+  function create(G, W, pop, opts) {
+    opts = opts || {};
+    const N = pop.N;
+    const st = {
+      G, W, pop, N, seed: pop.seed, k: 0, t: 0, P: Object.assign({}, P, opts.P || {}), sd: null, keys: opts.keys ? new Map() : null, coarse: opts.keys ? new Map() : null,
+      node: Int32Array.from(pop.node0), next: new Int32Array(N).fill(-1), arr: new Float64Array(N), moving: new Uint8Array(N),
+      awake: Uint8Array.from(pop.awake0), A: new Float64Array(N), conf: new Float32Array(N * NS), hops: new Uint8Array(N * NS), org: new Int32Array(N * NS).fill(-1), tob: new Float32Array(N * NS), tgot: new Float32Array(N * NS).fill(-1), onode: new Int16Array(N * NS).fill(-1), gnode: new Int16Array(N * NS).fill(-1), intent: new Uint8Array(N), target: new Int32Array(N).fill(-1),
+      status: new Uint8Array(N),                  // 0 aboard, 1 lost below, 2 went down with her, 3 in a boat
+      first: new Uint8Array(N), looks: new Uint8Array(N), peak: new Uint8Array(N),   // has seen water themselves; times gone to look
+      tWake: new Float64Array(N).fill(-1), tSure: new Float64Array(N).fill(-1), tUp: new Float64Array(N).fill(-1), tLost: new Float64Array(N).fill(-1),
+      H: new Float64Array(N * 12), cnt: new Uint16Array(N * 12), lastEv: new Int32Array(N).fill(-1), wet: new Float64Array(N),
+      dwell: new Float64Array(N), prep: new Float64Array(N), ready: new Uint8Array(N), idx: new Int32Array(N), due: new Float64Array(N).fill(-1), leftAlone: new Uint8Array(N), route: new Array(N).fill(null),
+      events: [], decisions: [], overrides: opts.overrides || null, law: opts.law || null, minds: opts.minds || null, budget: opts.budget || 0, asked: 0,
+      bridge: { known: new Float64Array(16).fill(-1), cf: new Float64Array(16), S: 0, hands: -1, call: -1, abandon: -1, grew: -1, H: [0, 0, 0, 0], cnt: [0, 0, 0, 0], lastEv: -1, sound: -1, soundBack: -1, master: -1, dz: 0, dCall: -1, dSent: -1, dKey: null, dDue: -1, verdict: null, verdicts: [], asks: 0, vkey: '', pol: null },
+      rec: opts.live || null, conn: !!opts.conn, port: opts.port || null, orders: [],
+      designer: opts.designer || null, bridgeMind: opts.bridgeMind || null, bridgeAnswers: [], inspected: new Uint8Array(N), tFelt: new Float64Array(N).fill(-1e9), told: new Float64Array(N).fill(-1e9), ordersSeen: 0, orderT: -1e9,
+      version: 0, blocked: new Uint8Array(G.n), fields: new Map(), dcount: new Map(), edgeUse: new Map(),
+      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
+    };
+    // whose dice: by default everyone draws from the night's seed; a study may give the passengers, the stewards, the
+    // other crew and the bridge seeds of their own, to see whose chances the night's outcome hangs on
+    // the boats: the boats reader's own state and step, with nobody in its pools but those the people's engine puts
+    // there, and none of its own clocks (it is never told of a touch, nor that the sea is in her: its two orders come
+    // from the people's bridge)
+    if (opts.boats && W.NB) {
+      const PB = opts.boats, Pb = PB.fresh();
+      for (const g of Pb.groups) { g.R[0] = g.R[1] = g.Q[0] = g.Q[1] = 0; }
+      st.PB = PB; st.boats = Pb; st.bq = [0, 1, 2, 3].map(() => [[], []]); st.hp = [[], [], [], []]; st.boatErr = 0; st.near = new Int32Array(4); st.btar = {};
+      st.boatOf = new Int8Array(N).fill(-1); st.queued = new Uint8Array(N); st.qg = new Int8Array(N); st.stay = new Uint8Array(N); st.wants = new Uint8Array(N); st.tBoat = new Float64Array(N).fill(-1);
+      st.bobs = Pb.obs; st.bobs.dt = DT;
+      st.bfit = { kLo: 0, kHi: 0, pace: PB.FIT.pace };
+    }
+    const sx = opts.seeds || {}, sd = new Uint32Array(N + 1);
+    for (let i = 0; i < N; i++) { const r = pop.role[i]; sd[i] = (r <= ROLE.P3 ? sx.pax : r === ROLE.STEW ? sx.stew : sx.crew) >>> 0 || pop.seed >>> 0; }
+    sd[N] = sx.bridge >>> 0 || pop.seed >>> 0; st.sd = sd;
+    if (opts.lookout) { st.lookout = { eyes: opts.lookout.eyes || 1 }; st.look = { H: 0, E: -C.log(u01(sx.lookout >>> 0 || sd[N], 0, 5, 0)), t: -1, r: -1, ev: -1 }; }
+    return st;
+  }
+  const depthAt = (st, a) => st.W.depth[(st.k < st.W.rows ? st.k : st.W.rows - 1) * st.W.n + a];
+  // A person's situation as a mind would be given it, cut coarse: who they are, where, how alarmed, what they hold and at
+  // what remove, their own people, what those round them do, what the ship herself shows. Two people with one key are
+  // asked the same question, so one answer (a distribution) serves both and each draws their own act from it.
+  const CHOICES = new Set(['goes to look', 'goes up', 'goes for their own', 'leaves without them', 'follows', 'starts his rounds', 'goes to report', 'hears', 'gets the order', 'wakes', 'telephones', 'goes to the boats', 'stays with him', 'tries the other side']);
+  function seatKey(st, i, coarse) {
+    const G = st.G, pop = st.pop, a = st.node[i], q = i * NS, r = pop.role[i], mz = G.zone[a];
+    let n = 0, near = 3, rem = 2;
+    for (let z = 0; z < 16; z++) { const c = st.conf[q + z]; if (c < 0.5) continue; n++; const d = z > mz ? z - mz : mz - z, b = d === 0 ? 0 : d <= 2 ? 1 : 2; if (b < near) near = b; const h = st.hops[q + z] > 1 ? 2 : st.hops[q + z]; if (h < rem) rem = h; }
+    const pt = pop.parties[pop.party[i]], party = pt.mem.length === 1 ? 0 : together(st, i) ? 1 : 2;
+    const fl = G.fl[a], deck = fl < 3 ? 0 : fl < 5 ? 1 : fl < 8 ? 2 : 3, A = st.A[i] >= 4 ? 4 : Math.floor(st.A[i]);
+    const o = st.conf[q + S_CALL], ord = o >= HELD ? 2 : o > 0 ? 1 : 0;
+    const key = [r <= 2 ? r : r === ROLE.STEW ? 3 : r === ROLE.OFF ? 5 : 4, deck, A, near, ord, party];
+    if (coarse) return key.join('.');
+    const d = depthAt(st, a), up = st.agg.awake[a] > 1 ? st.agg.up[a] / st.agg.awake[a] : 0, tl = st.tilt || 0;
+    key.push(d > st.P.seeDepth ? 1 : 0, st.conf[q + S_ABAN] >= HELD ? 1 : 0, n > 3 ? 3 : n, rem, pop.child[i], up < 0.1 ? 0 : up < 0.5 ? 1 : 2, tl < 1 ? 0 : tl < 3 ? 1 : tl < 8 ? 2 : 3, st.dark ? 1 : 0, st.intent[i]);
+    return key.join('.');
+  }
+  function ev(st, kind, i, cause, x) {
+    if (st.keys && i >= 0 && i < st.N && CHOICES.has(kind)) { const k = seatKey(st, i, false), c = seatKey(st, i, true); st.keys.set(k, (st.keys.get(k) || 0) + 1); st.coarse.set(c, (st.coarse.get(c) || 0) + 1); } st.events.push({ t: st.t, kind, i, node: i >= 0 && i < st.N ? st.node[i] : -1, cause: cause === undefined ? -1 : cause, x: x === undefined ? null : x }); return st.events.length - 1; }
+
+  // one keyed exponential threshold per person, purpose and firing
+  function clock(st, i, purpose, rate) {
+    const q = i * 12 + purpose;
+    st.H[q] += rate * DT;
+    const E = -C.log(u01(st.sd[i], i, purpose, st.cnt[q]));
+    if (st.H[q] < E) return false;
+    st.H[q] = 0; st.cnt[q]++;
+    return true;
+  }
+
+  // a pivotal decision: the law's own draw, or an override (a rerun's what-if, or a recorded answer), or a costlier mind
+  function decide(st, kind, i, options, probs, feats) {
+    const c = st.dcount.get(kind + ':' + i) || 0; st.dcount.set(kind + ':' + i, c + 1);
+    const key = kind + ':' + i + ':' + c;
+    const margin = 1 - Math.abs(probs[0] - probs[1]), score = margin * C.log(1 + (feats.reach || 0));
+    let choice, tier = 0;
+    if (st.overrides && key in st.overrides) { choice = st.overrides[key]; tier = -1; }
+    else if (st.minds && st.asked < st.budget && score >= (st.minds.threshold || 0)) { choice = st.minds.ask({ key, kind, i, options, probs, feats, t: st.t }); tier = st.minds.tier || 1; st.asked++; }
+    else choice = u01(st.sd[i], i, 0x444543 + c, kind.length + kind.charCodeAt(0)) < probs[0] ? 0 : 1;
+    st.decisions.push({ key, t: st.t, kind, i, options, probs, choice, tier, score, feats });
+    return choice;
+  }
+
+  // cheapest time from every slab to a set of slabs, over the ways open now (kept until the flooding changes them)
+  function field(st, key, targets) {
+    const full = key + '@' + st.version;
+    let f = st.fields.get(full); if (f) return f;
+    const G = st.G; f = new Float64Array(G.n).fill(Infinity);
+    const q = [];
+    for (const a of targets) if (!st.blocked[a]) { f[a] = 0; q.push(a); }
+    for (let h = 0; h < q.length; h++) {
+      const w = q[h];
+      if (st.blocked[w]) continue;                // nobody walks on through a slab the water has shut
+      for (const e of G.rev[w]) { const v = e.to, d = f[w] + e.cost; if (d < f[v] - 1e-9) { f[v] = d; q.push(v); } }   // v -> w
+    }
+    if (st.fields.size > 4000) st.fields.clear();
+    st.fields.set(full, f);
+    return f;
+  }
+  function hop(st, i, f) {
+    const G = st.G, a = st.node[i]; let best = -1, bd = Infinity, be = null;
+    for (const e of G.nbr[a]) { if (st.blocked[e.to]) continue; const d = e.cost + f[e.to]; if (d < bd - 1e-9) { bd = d; best = e.to; be = e; } }
+    if (best < 0 || !(bd < Infinity)) return false;
+    const ek = a * 512 + best, used = st.edgeUse.get(ek) || 0, cap = be.kind === 1 || be.kind === 2 ? st.P.capStair : st.P.capDeck;
+    if (used >= cap) return true;                 // a queue: wait a tick
+    st.edgeUse.set(ek, used + 1);
+    let slow = 1; const d = depthAt(st, best);
+    if (d > st.P.slowDepth) slow *= 2;
+    if (st.W.light[st.k < st.W.rows ? st.k : st.W.rows - 1] < 0.2) slow *= 1.6;
+    if (st.tilt > 10) slow *= 1.5;
+    const rho = st.agg.cnt[best] / (G.foot[best] || 1); if (rho > 1) slow *= rho > 4 ? 4 : rho;
+    st.moving[i] = 1; st.next[i] = best; st.arr[i] = st.t + be.cost * slow;
+    return true;
+  }
+  function goTo(st, i, target) { return st.node[i] === target ? true : hop(st, i, field(st, 'n' + target, [target])); }
+  function together(st, i) {
+    if (st.P.noParty) return true;
+    const pt = st.pop.parties[st.pop.party[i]], a = st.node[i];
+    for (const j of pt.mem) { if (j === i || st.status[j] || st.intent[j] === INT.DONE || st.leftAlone[j]) continue; if (st.moving[j] || st.node[j] !== a || !st.awake[j]) return false; }
+    return true;
+  }
+  // a claim taken up: kept only if surer than the one held (so hearing a thing twice from one mouth changes nothing)
+  function learn(st, i, s, c, hops, org, tob, onode) {
+    const q = i * NS + s;
+    c = Math.fround(c);                         // the table keeps single precision: compare what will be kept
+    if (!(c > st.conf[q] + 1e-6)) return false;
+    st.conf[q] = c; st.hops[q] = hops > 255 ? 255 : hops; st.org[q] = org; st.tob[q] = tob; st.tgot[q] = st.t; st.onode[q] = onode; st.gnode[q] = i < st.N ? st.node[i] : -1;
+    return true;
+  }
+  // i takes what b holds, each claim worth less by passing through one more mouth: kap by who b is to i
+  function merge(st, i, b, kap, kOrder) {
+    let got = 0; const qb = b * NS;
+    for (let s = 0; s < NS; s++) { const c = st.conf[qb + s]; if (c > 0 && learn(st, i, s, c * (s >= 16 ? kOrder : kap), st.hops[qb + s] + 1, st.org[qb + s], st.tob[qb + s], st.onode[qb + s])) got++; }
+    return got;
+  }
+  // what a person's claims amount to, as alarm: water told of counts for more the nearer it is to where they stand;
+  // several compartments more than one; an order from the bridge more than any rumour
+  function alarmOf(st, i) {
+    const q = i * NS, mz = st.G.zone[st.node[i]]; let best = 0, sum = 0;
+    for (let z = 0; z < 16; z++) { const c = st.conf[q + z]; if (c <= 0) continue; sum += c; const d = st.P.flatWhere ? 0 : z > mz ? z - mz : mz - z, a = c * (2.2 + 1.3 * (d >= 3 ? 0 : 1 - d / 3)); if (a > best) best = a; }
+    if (sum > 1) best += 0.4 * (sum - 1);
+    if (best > 3.4) best = 3.4;
+    const o = Math.max(Math.min(3.2, 3.4 * st.conf[q + S_CALL]), Math.min(3.8, 3.8 * st.conf[q + S_ABAN]));
+    return o > best ? o : best;
+  }
+  const carries = (st, i) => st.conf[i * NS + S_CALL] >= HELD;
+  function raise(st, i, to, cause, kind, x) {
+    if (to <= st.A[i] + 1e-9) return false;
+    const was = st.A[i]; st.A[i] = to > 4 ? 4 : to;
+    if (was < 3 && st.A[i] >= 3 && st.tSure[i] < 0) st.tSure[i] = st.t;
+    const lvl = st.A[i] >= 3 ? 3 : st.A[i] >= 2 ? 2 : 0;       // an event the first time a person is concerned, and the first time sure
+    if (lvl > st.peak[i] || (kind === 'sees water' && st.peak[i] < 4)) { st.peak[i] = kind === 'sees water' ? 4 : lvl; st.lastEv[i] = ev(st, kind, i, cause, x); }
+    return true;
+  }
+
+  function step(st) {
+    const G = st.G, W = st.W, Pm = st.P, N = st.N, pop = st.pop, g = st.agg;
+    if (st.rec) st.rec.need(st.k);                  // a night recorded as it is lived: this tick's row is written now
+    const row = st.k < W.rows ? st.k : W.rows - 1;
+    st.t = st.k * DT;
+    const gone = W.founderK >= 0 && st.k >= W.founderK;
+    const tilt = Math.max(Math.abs(W.trim[row] - W.trim[0]), Math.abs(W.list[row] - W.list[0])); st.tilt = tilt;
+    const dark = W.light[row] < 0.2; st.dark = dark;
+    // what else the ship herself tells them, on a night recorded from a watch: the engines' beat against the one they are
+    // used to (engines astern with way on shake her), and a shock, felt most near where it struck and low down
+    let beat = 0, shock = 0, shockZ = 0;
+    if (W.cue) {
+      const rev = W.cue.rev[row];
+      if (st.revRef === undefined) st.revRef = rev;
+      beat = Math.abs(rev - st.revRef) + (rev < -0.2 && W.cue.kn[row] > 3 ? 0.5 : 0);
+      st.revRef += (rev - st.revRef) * DT / Pm.habit;
+      if (st.tiltS === undefined) st.tiltS = 0;
+      st.tiltS += (tilt - st.tiltS) * DT / Pm.sustain;
+      shock = W.cue.jolt[row]; shockZ = W.cue.joltZone[row]; st.beat = beat; st.rev = rev;
+      if (shock && st.conn && st.struck === undefined) st.struck = st.t;   // the bridge feels her strike
+      if (st.lookout && st.look.t < 0 && row > 0 && st.k < W.rows && sightStep(st.look, W.cue.range[row - 1], W.cue.range[row], st.t, Pm, st.lookout.eyes)) st.look.ev = ev(st, 'the lookout: three bells', -1, -1, Math.round(st.look.r));
+      if (W.cue.orders[row] !== st.ordersSeen) { st.ordersSeen = W.cue.orders[row]; st.orderT = st.t; }   // the telegraph rings, or the wheel goes over
+    }
+    // the beat is felt most aft and low, over the engines and the shafts, and soonest by a seaman [bets]; a shock by how
+    // many compartments off it struck
+    const turning = !!W.cue && W.cue.swing[row] > Pm.swingSee;   // her head is swinging: to a seaman, and to the bridge that ordered it, her heel is the turn's
+    const feel = (i, a) => (G.zone[a] >= 10 ? 1 : G.zone[a] >= 7 ? 0.6 : 0.35) * (G.fl[a] <= 3 ? 1 : G.fl[a] <= 6 ? 0.7 : 0.5) * (pop.role[i] >= ROLE.DECK ? 1.5 : 1);
+    const shockAt = (a) => { const dz = Math.abs(G.zone[a] - shockZ); return (dz >= 7 ? 0.15 : 1 - dz / 8) * (G.fl[a] <= 3 ? 1 : G.fl[a] <= 6 ? 0.6 : 0.4); };
+    if (gone) {
+      if (st.boats && !st.boats.over) {             // a boat still at her davits goes with her, and those in it
+        st.bobs.t = st.t; st.bobs.foundered = true; st.PB.tick(st.boats, st.bobs, st.bfit);
+        for (let i = 0; i < N; i++) if (st.status[i] === 3 && st.boats.boats[st.boatOf[i]].state === 'lost') { st.status[i] = 2; st.tLost[i] = st.t; }
+      }
+      for (let i = 0; i < N; i++) if (!st.status[i]) { st.status[i] = 2; st.tLost[i] = st.t; }
+      st.k++; return;
+    }
+    if (st.boats) st.near.fill(0);
+    // the ways the water has shut
+    let changed = false;
+    for (let a = 0; a < G.n; a++) { const b = W.depth[row * W.n + a] >= Pm.blockDepth ? 1 : 0; if (b !== st.blocked[a]) { st.blocked[a] = b; changed = true; } }
+    if (changed) st.version++;
+    st.edgeUse.clear();
+    // arrivals
+    for (let i = 0; i < N; i++) if (st.moving[i] && st.arr[i] <= st.t && !st.status[i]) { st.node[i] = st.next[i]; st.moving[i] = 0; }
+    // what each slab holds, as this tick began
+    g.cnt.fill(0); g.awake.fill(0); g.tellers.fill(0); g.best.fill(-1); g.up.fill(0); g.knock.fill(-1); g.asleep.fill(0); g.calm.fill(0);
+    for (let i = 0; i < N; i++) {
+      if (st.status[i]) continue; const a = st.node[i];
+      g.cnt[a]++;
+      if (!st.awake[i]) { g.asleep[a]++; continue; }
+      g.awake[a]++;
+      if (pop.role[i] >= ROLE.STEW && st.A[i] < 1.5) g.calm[a] = 1;   // a crewman here who knows of nothing wrong
+      if (st.intent[i] === INT.UP) g.up[a]++;
+      { const ci = carries(st, i) ? 1 : 0; if (st.A[i] >= 2 || ci) { g.tellers[a]++; const b = g.best[a]; if (b < 0 || st.A[i] + 2 * ci > st.A[b] + 2 * (carries(st, b) ? 1 : 0)) g.best[a] = i; } }
+      if ((st.intent[i] === INT.ROUNDS || st.intent[i] === INT.MESSAGE) && !st.moving[i] && st.dwell[i] > st.t && g.knock[a] < 0) g.knock[a] = i;
+    }
+    const x5 = [0, 0, 0, 0, 0], rates = [0, 0, 0];
+    for (let i = 0; i < N; i++) {
+      if (st.status[i]) continue;
+      const a = st.node[i], d = W.depth[row * W.n + a], r = pop.role[i];
+      const tl = turning && r >= ROLE.STEW ? 0 : W.cue ? Math.min(tilt, st.tiltS) : tilt;
+      // what her slope tells them: nothing new to someone lately told it is nothing, while it stays small (a watch only)
+      const slope = tl > Pm.tiltSee && !(W.cue && tl < 5 && st.t - st.told[i] < Pm.habit) ? Math.min(3, 1 + 0.3 * tl) : 0;
+      // lost: caught by the water
+      if ((d >= Pm.lostDepth && !st.moving[i]) || (!st.awake[i] && d >= Pm.lostAsleep) || d >= 0.9 * G.high[a]) { st.wet[i] += DT; if (st.wet[i] >= Pm.lostGrace) { st.status[i] = G.fl[a] === 8 ? 2 : 1; st.tLost[i] = st.t; ev(st, G.fl[a] === 8 ? 'washed from the boat deck' : 'caught below', i, st.lastEv[i]); continue; } } else st.wet[i] = 0;
+      if (st.moving[i]) continue;
+      // ---- asleep: what can wake them
+      if (!st.awake[i]) {
+        let rate = 0, cause = -1, why = '';
+        if (d > Pm.seeDepth) { rate += d > 0.4 ? 1 : Pm.wakeWater; why = 'water'; }
+        if (tl > Pm.tiltWake) { rate += Pm.wakeTilt * (tl - Pm.tiltWake + 1); if (!why) why = 'slope'; }
+        if (W.cue) { const c = beat * feel(i, a); if (c > Pm.beatSee) { rate += Pm.wakeBeat * c; if (!why) why = 'engines'; } if (shock) { rate += Pm.wakeShock * shock * shockAt(a); if (!why) why = 'shock'; } if (st.t - st.orderT < 90 && pop.role[i] >= ROLE.DECK && (a === G.bridge || a === G.node(4, 1, 8))) { rate += Pm.wakeBell; if (!why) why = 'the telegraph'; } }
+        if (g.knock[a] >= 0) { rate += Pm.wakeKnock; if (!why) { why = 'knock'; cause = st.lastEv[g.knock[a]]; } }
+        const pt = pop.parties[pop.party[i]];
+        if (!Pm.noParty) for (const j of pt.mem) if (j !== i && !st.status[j] && st.awake[j] && st.node[j] === a && !st.moving[j] && st.A[j] >= 2) { rate += Pm.wakeParty; if (!why) { why = 'kin'; cause = st.lastEv[j]; } break; }
+        if (g.tellers[a] > 0) { rate += Pm.wakeNoise * (g.tellers[a] > 5 ? 5 : g.tellers[a]); if (!why) { why = 'noise'; cause = st.lastEv[g.best[a]]; } }
+        if (rate > 0 && clock(st, i, 1, rate)) { st.awake[i] = 1; st.tWake[i] = st.t; st.lastEv[i] = ev(st, 'wakes', i, cause, why); if (st.A[i] < 1) st.A[i] = 1; }
+        continue;
+      }
+      // ---- awake: what they perceive themselves
+      if (d > Pm.seeDepth) { if (st.A[i] < 4) { st.first[i] = 1; learn(st, i, G.zone[a], 1, 0, i, st.t, a); raise(st, i, 4, -1, 'sees water', a); } }
+      else if (st.A[i] < 3.5) {
+        for (const e of G.nbr[a]) if (e.kind !== 1 && W.depth[row * W.n + e.to] > Pm.seeDepth) { st.first[i] = 1; learn(st, i, G.zone[e.to], 1, 0, i, st.t, a); raise(st, i, 3.5, -1, 'sees water', e.to); break; }
+      }
+      if (slope) raise(st, i, slope, -1, 'feels the slope', tl);
+      if (dark) raise(st, i, 2.5, -1, 'lights out', a);
+      if (W.cue) {
+        const c = beat * feel(i, a), was = st.A[i];
+        if (c > Pm.beatSee && (c >= 2 || st.t - st.told[i] > Pm.habit) && raise(st, i, c >= 2 ? 2.1 : Math.min(1.9, 1 + 0.4 * c), -1, 'feels the engines change', a) && was < 1 && st.A[i] < 2 && st.t - st.tFelt[i] > Pm.habit) { st.tFelt[i] = st.t; st.lastEv[i] = ev(st, 'feels the engines change', i, -1, a); }
+        if (shock) { const c2 = shock * shockAt(a), w2 = st.A[i]; if (c2 > 0.1 && raise(st, i, Math.min(2.2, 1 + 1.5 * c2), -1, 'feels a shock', a) && w2 < 1 && st.A[i] < 2) st.lastEv[i] = ev(st, 'feels a shock', i, -1, a); }
+        // someone uneasy asks a crewman who knows of nothing wrong, and is told so
+        if (st.A[i] >= 1 && st.A[i] < 2.5 && r <= ROLE.P3 && g.calm[a] && clock(st, i, 8, Pm.reassure)) { st.A[i] *= 0.5; st.told[i] = st.t; st.lastEv[i] = ev(st, 'is told it is nothing', i, st.lastEv[i]); }
+      }
+      // ---- what others give them
+      const T = g.tellers[a] - (st.A[i] >= 2 || carries(st, i) ? 1 : 0), b = g.best[a];
+      if (T > 0 && b >= 0 && b !== i && clock(st, i, 5, Pm.talk * (T > 3 ? 3 : T))) {
+        const crewTold = pop.role[b] >= ROLE.STEW, kap = Pm.flatTrust ? Pm.kCrew : pop.party[b] === pop.party[i] ? Pm.kParty : crewTold ? Pm.kCrew : Pm.kStranger;
+        const had = carries(st, i);
+        merge(st, i, b, kap, crewTold ? 0.95 : kap);                 // facts: the claims b holds
+        if (!had && carries(st, i)) st.lastEv[i] = ev(st, 'gets the order', i, st.lastEv[b], b);
+        raise(st, i, Math.max(alarmOf(st, i), Pm.noMood ? 0 : Math.min(2.4, 0.6 * kap * st.A[b])), st.lastEv[b], 'hears', b);   // and mood, which alone never makes anyone sure
+      }
+      { const pt = pop.parties[pop.party[i]]; if (pt.mem.length > 1 && !Pm.noParty) for (const j of pt.mem) if (j !== i && !st.status[j] && st.awake[j] && !st.moving[j] && st.node[j] === a && st.A[j] > st.A[i] + 0.3) { if (clock(st, i, 6, Pm.partyTalk)) { merge(st, i, j, Pm.kParty, Pm.kParty); raise(st, i, Math.max(alarmOf(st, i), Pm.kParty * st.A[j]), st.lastEv[j], 'hears', j); } break; } }
+      const upShare = Pm.noCrowd ? 0 : g.awake[a] > 1 ? g.up[a] / g.awake[a] : 0;
+      if (upShare > 0.3 && st.A[i] < 3) st.A[i] += Pm.crowdRate * upShare * DT;
+      { const held = Math.max(slope, dark ? 2.5 : 0);    // what the ship herself still tells them
+        if (st.A[i] < 3.5 && st.A[i] > held) { st.A[i] -= (st.A[i] - held) * DT / Pm.decayTau; } }
+      // up on deck with nothing to keep them there (no order held, calm again): below again
+      if (W.cue && st.intent[i] === INT.DONE && st.A[i] < 1 && st.conf[i * NS + S_CALL] <= 0 && st.conf[i * NS + S_ABAN] <= 0 && !(st.queued && st.queued[i])) { st.intent[i] = INT.HOME; st.lastEv[i] = ev(st, 'goes below again', i, st.lastEv[i]); }
+      if (st.intent[i] === INT.DONE) { if (st.boats) onBoatDeck(st, i, a); continue; }
+      // calm again: anyone woken in the night and in their own berth turns in again
+      if (W.cue && st.A[i] < 0.5 && st.tWake[i] >= 0 && st.intent[i] === INT.IDLE && a === pop.home[i] && i !== pop.master && clock(st, i, 9, Pm.turnIn)) { st.awake[i] = 0; st.lastEv[i] = ev(st, 'turns in again', i, st.lastEv[i]); continue; }
+      // the master, roused by his ship (her engines, a shock, the telegraph, the call for all hands), comes to the bridge
+      if (W.cue && i === pop.master && st.bridge.master < 0 && st.A[i] >= 1) {
+        if (st.node[i] !== G.bridge) { goTo(st, i, G.bridge); continue; }
+        const B = st.bridge; B.master = st.t;
+        B.lastEv = st.lastEv[i] = ev(st, 'the master comes to the bridge', i, st.lastEv[i], W.cue.orders[row] > 0 && !W.cue.warned[row] ? 'an order he was not told of' : 'roused');
+        continue;
+      }
+      // ---- the crew's duties
+      if (r === ROLE.OFF && st.intent[i] !== INT.MESSAGE && st.intent[i] !== INT.INSPECT && st.intent[i] !== INT.REPORT) continue;    // the officers are the bridge (below), unless one carries its order
+      if (r === ROLE.ENG && st.first[i] && st.due[i] < 0 && st.intent[i] !== INT.REPORT) {
+        if (!dark) { st.due[i] = st.t + Pm.phone; ev(st, 'telephones', i, st.lastEv[i]); } else st.intent[i] = INT.REPORT;
+      }
+      if (r === ROLE.DECK && st.first[i] && st.intent[i] === INT.IDLE && st.due[i] < 0) { st.intent[i] = INT.REPORT; st.due[i] = 0; st.lastEv[i] = ev(st, 'goes to report', i, st.lastEv[i]); }
+      if (r === ROLE.STEW && st.intent[i] !== INT.ROUNDS && st.intent[i] !== INT.REPORT && st.idx[i] === 0) {
+        if (carries(st, i)) { st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'ordered'); }
+        else if (st.first[i] && st.due[i] < 0) {
+          st.due[i] = 0;
+          const sleepers = st.agg.asleep[pop.sec[i][0]] + st.agg.asleep[pop.sec[i][1]], unknown = st.bridge.known[G.zone[a]] < 0 ? 1 : 0;
+          const c = decide(st, 'duty', i, ['report', 'rouse'], [Pm.dutyReport, 1 - Pm.dutyReport], { reach: sleepers + 200 * unknown, sleepers, unknown, A: st.A[i] });
+          if (c === 0) { st.intent[i] = INT.REPORT; st.lastEv[i] = ev(st, 'goes to report', i, st.lastEv[i]); }
+          else { st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'his own'); }
+        } else if (st.A[i] >= 3 && st.due[i] < 0) { st.due[i] = 0; st.intent[i] = INT.ROUNDS; st.lastEv[i] = ev(st, 'starts his rounds', i, st.lastEv[i], 'on word'); }
+      }
+      // ---- carrying out what they are about
+      const it = st.intent[i];
+      if (it === INT.REPORT) { if (goTo(st, i, G.bridge) && st.node[i] === G.bridge) deliver(st, i, 'reports'); else if (!st.moving[i]) st.intent[i] = INT.UP; continue; }
+      if (it === INT.SUMMONED) {                  // sent for by the bridge: he goes to it, and stays
+        if (st.node[i] !== G.bridge) { if (!goTo(st, i, G.bridge)) st.intent[i] = INT.UP; continue; }
+        const B = st.bridge; if (B.dz < 2) { B.dz = 2; B.lastEv = st.lastEv[i] = ev(st, 'the designer is on the bridge', i, st.lastEv[i]); }
+        continue;
+      }
+      if (it === INT.INSPECT) {                   // sent to sound her: along E deck, looking down into each compartment he passes
+        const rt = st.route[i];
+        if (st.idx[i] >= rt.length) { st.intent[i] = INT.REPORT; continue; }
+        if (st.node[i] === rt[st.idx[i]]) {
+          const z = G.zone[a]; let wet = false;     // [bet: water anywhere below E deck in the compartment he stands over is found]
+          for (let fl = 0; fl <= 3 && !wet; fl++) for (let sd = 0; sd < 2; sd++) { const b = G.node(z, sd, fl); if (b >= 0 && W.depth[row * W.n + b] > Pm.seeDepth) { wet = true; break; } }
+          if (wet) { st.first[i] = 1; if (learn(st, i, z, 1, 0, i, st.t, a)) raise(st, i, 4, -1, 'sees water', a); }
+          st.idx[i]++;
+        } else if (!goTo(st, i, rt[st.idx[i]])) st.idx[i]++;
+        continue;
+      }
+      if (it === INT.MESSAGE) {
+        const rt = st.route[i];
+        if (st.idx[i] >= rt.length) { st.intent[i] = INT.UP; continue; }
+        if (st.node[i] === rt[st.idx[i]]) { if (st.dwell[i] <= 0) st.dwell[i] = st.t + 60; else if (st.dwell[i] <= st.t) { st.idx[i]++; st.dwell[i] = 0; } }
+        else if (!goTo(st, i, rt[st.idx[i]])) st.idx[i]++;
+        continue;
+      }
+      if (it === INT.ROUNDS) {
+        const sc = pop.sec[i];
+        if (st.idx[i] >= sc.length) { st.intent[i] = INT.UP; st.idx[i] = 99; continue; }
+        if (st.node[i] === sc[st.idx[i]]) { if (st.dwell[i] <= 0) st.dwell[i] = st.t + Pm.roundBase + Pm.roundPer * g.asleep[st.node[i]]; else if (st.dwell[i] <= st.t && g.asleep[st.node[i]] === 0) { st.idx[i]++; st.dwell[i] = 0; } else if (st.dwell[i] <= st.t) st.dwell[i] = st.t + 30; }
+        else if (!goTo(st, i, sc[st.idx[i]])) st.idx[i]++;
+        continue;
+      }
+      if (it === INT.UP) {
+        if (G.fl[a] === 8) { st.intent[i] = INT.DONE; st.tUp[i] = st.t; ev(st, 'on the boat deck', i, st.lastEv[i]); continue; }
+        if (!st.ready[i]) {                       // dressing, a lifebelt: unless the water is at their feet
+          if (st.prep[i] === 0) st.prep[i] = st.t - C.log(u01(st.sd[i], i, 0x50524550, 0)) * Pm.prep * (st.tWake[i] >= 0 && r <= ROLE.P3 ? 1 : 0.33);
+          if (st.prep[i] > st.t && d <= Pm.slowDepth) continue;
+          st.ready[i] = 1;
+        }
+        hop(st, i, field(st, 'up', G.muster));
+        continue;
+      }
+      if (it === INT.LOOK) { if (st.node[i] !== st.target[i]) { if (!goTo(st, i, st.target[i])) st.intent[i] = INT.HOME; } else if (st.dwell[i] <= 0) st.dwell[i] = st.t + Pm.lookDwell; else if (st.dwell[i] <= st.t) { st.dwell[i] = 0; st.intent[i] = st.A[i] >= 2.5 ? INT.IDLE : INT.HOME; } if (st.intent[i] === INT.LOOK) continue; }
+      if (it === INT.HOME) { if (goTo(st, i, pop.home[i]) && st.node[i] === pop.home[i]) st.intent[i] = INT.IDLE; if (st.A[i] < 2.5) continue; }
+      if (r >= ROLE.STEW && r !== ROLE.STEW && !carries(st, i) && st.A[i] < 3.5 && d <= Pm.slowDepth) continue;   // a man at his post stays till told or driven
+      if (st.A[i] < 1) continue;
+      // ---- a passenger's (or a freed man's) own choice: the law
+      x5[0] = st.A[i]; x5[1] = Math.max(st.conf[i * NS + S_CALL], st.conf[i * NS + S_ABAN]); x5[2] = d > 1 ? 1 : d; x5[3] = upShare; x5[4] = tilt / 10;
+      if (st.law) st.law(x5, rates, st, i); else netRates(x5, rates);   // the crowd's mind: the law, or whatever stands in its seat
+      const pt = pop.parties[pop.party[i]], kid = pop.child[i] === 1 && !Pm.noParty;
+      // those of one's own who are going: follow
+      if (pt.mem.length > 1 && !Pm.noParty && st.intent[i] !== INT.REGROUP) for (const j of pt.mem) if (j !== i && !st.status[j] && st.node[j] === a && st.intent[j] === INT.UP) { st.intent[i] = INT.UP; st.lastEv[i] = ev(st, 'follows', i, st.lastEv[j], j); break; }
+      if (st.intent[i] === INT.UP) continue;
+      if (st.intent[i] === INT.REGROUP) {
+        if (st.node[i] !== pop.home[i]) { if (!goTo(st, i, pop.home[i])) st.intent[i] = INT.UP; continue; }
+        if (together(st, i)) { st.intent[i] = INT.UP; st.lastEv[i] = ev(st, 'goes up', i, st.lastEv[i], 'together'); continue; }
+        if (!kid && clock(st, i, 4, Pm.patience * rates[2])) {
+          const c = decide(st, 'leave', i, ['leave', 'wait'], [Pm.leaveP, 1 - Pm.leaveP], { reach: pt.mem.length, A: st.A[i], water: d });
+          if (c === 0) { st.leftAlone[i] = 1; st.intent[i] = INT.UP; st.lastEv[i] = ev(st, 'leaves without them', i, st.lastEv[i]); }
+        }
+        continue;
+      }
+      if (kid && pt.mem.some(j => j !== i && !st.status[j] && !pop.child[j] && st.intent[j] !== INT.DONE)) continue;   // a child waits for its own
+      if (st.intent[i] === INT.IDLE && st.A[i] < 2.5 && clock(st, i, 2, rates[0] / (1 << (st.looks[i] > 6 ? 6 : st.looks[i])))) {
+        st.looks[i]++;                            // each look that finds nothing halves the wish to look again
+        const opts = G.nbr[a].filter(e => (e.kind === 0 || e.kind === 3 || e.kind === 1) && !st.blocked[e.to]);
+        if (opts.length) { st.target[i] = opts[Math.floor(u01(st.sd[i], i, 0x4C4F4F, st.cnt[i * 12 + 2]) * opts.length)].to; st.intent[i] = INT.LOOK; st.dwell[i] = 0; ev(st, 'goes to look', i, st.lastEv[i], st.target[i]); }
+        continue;
+      }
+      if (clock(st, i, 3, rates[1])) {
+        if (pt.mem.length > 1 && !together(st, i)) { st.intent[i] = INT.REGROUP; st.lastEv[i] = ev(st, 'goes for their own', i, st.lastEv[i]); }
+        else { st.intent[i] = INT.UP; st.lastEv[i] = ev(st, 'goes up', i, st.lastEv[i], carries(st, i) ? 'ordered' : 'own'); }
+      }
+    }
+    // ---- telephones
+    for (let i = 0; i < N; i++) if (st.due[i] > 0 && st.due[i] <= st.t && pop.role[i] === ROLE.ENG && !st.status[i]) { st.due[i] = 0; deliver(st, i, 'telephone'); }
+    if (st.boats) boatsStep(st, row);
+    bridge(st, turning ? 0 : tilt);
+    st.k++;
+  }
+
+  // ---------------------------------------------------------------- the boats
+  // The boats reader counts places and minutes and names nobody. Here it is given, each tick, how many stand in each
+  // line on each quarter of the boat deck, and its own step does the rest: the hands uncover and swing out, its two
+  // parties load and lower by its rates, a boat goes by its officer's rule. Whoever its counts took are then the people
+  // at the head of those lines. What it had from a fit (a person comes forward as her trim grows) is the people's own
+  // here: each comes forward on what has reached them (boardRate). Stand-ins, named: the two parties are the reader's
+  // (they are not people of this engine, and hear the bridge's order at once: they are its officers); the hands uncover
+  // every boat at the reader's pace whoever is there; anyone on the boat deck can see which quarters still have boats.
+  // which quarter of the boat deck a slab is: starboard forward, starboard after, port forward, port after (the reader's)
+  const quarter = (G, a) => (G.side[a] === 1 ? 0 : 2) + (G.zone[a] >= 9 ? 1 : 0);
+  const boatLeft = (st, g) => { for (const bi of st.PB.WORK[g]) { const s = st.boats.boats[bi].state; if (s === 'covered' || s === 'cleared' || s === 'swungOut' || s === 'loading') return true; } return false; };
+  const isMan = (pop, i) => pop.sex[i] === 1 && !pop.child[i];
+  function enqueue(st, i, g, j) { st.queued[i] = 1; st.qg[i] = g; st.bq[g][j].push(i); }
+  function unqueue(st, i) { const g = st.qg[i], L = st.queued[i] === 2 ? st.hp[g] : st.bq[g][isMan(st.pop, i) ? 1 : 0], k = L.indexOf(i); if (k >= 0) L.splice(k, 1); st.queued[i] = 0; }
+  function toQuarters(st, i, mask) { const G = st.G; return hop(st, i, field(st, 'boats' + mask, st.btar[mask] || (st.btar[mask] = G.muster.filter(m => (mask >> quarter(G, m)) & 1)))); }
+  function onBoatDeck(st, i, a) {
+    const G = st.G, pop = st.pop, Pb = st.boats, PB = st.PB, Pm = st.P, g = quarter(G, a), r = pop.role[i], man = isMan(pop, i);
+    if (G.fl[a] !== 8) {                            // below again, on the way between the forward boats and the after ones
+      let mask = 0; for (let q = 0; q < 4; q++) if (boatLeft(st, q)) mask |= 1 << q;
+      if (mask) toQuarters(st, i, mask); else hop(st, i, field(st, 'up', G.muster));
+      return;
+    }
+    let loading = false, gone = 0;
+    for (const bi of PB.WORK[g]) { const s = Pb.boats[bi].state; if (s === 'loading') loading = true; else if (s === 'lowering' || s === 'away' || s === 'floated') gone++; }
+    // a boat being filled where they stand is the order to the boats, seen
+    if (loading && st.conf[i * NS + S_ABAN] < 0.9) { learn(st, i, S_ABAN, 0.9, 1, st.N, st.t, a); raise(st, i, alarmOf(st, i), st.bridge.lastEv, 'sees the boats filling', g); }
+    if (!boatLeft(st, g)) {                         // no boat left on this quarter: leave its line and go where one is
+      if (st.queued[i]) unqueue(st, i);
+      let mask = 0; for (let q = 0; q < 4; q++) if (boatLeft(st, q)) mask |= 1 << q;
+      if (mask) toQuarters(st, i, mask);
+      return;
+    }
+    const rule = Pb.rule[PB.GROUPS[g].side], pt = pop.parties[pop.party[i]];
+    if (st.queued[i] === 1 && man && rule === 'only' && boatLeft(st, g ^ 2) && clock(st, i, 0, Pm.otherSide)) {   // turned back here: he tries the other side
+      unqueue(st, i); st.lastEv[i] = ev(st, 'tries the other side', i, st.lastEv[i], g ^ 2); toQuarters(st, i, 1 << (g ^ 2)); return;
+    }
+    if (st.stay[i] && !pt.mem.some(m => m !== i && !st.status[m] && isMan(pop, m) && st.node[m] === a)) st.stay[i] = 0;   // he is no longer by her
+    if (st.queued[i] || st.stay[i]) return;
+    if (r === ROLE.DECK || r === ROLE.OFF) { st.queued[i] = 2; st.qg[i] = g; st.hp[g].push(i); return; }   // a seaman on deck is a hand for the boats
+    if (!man) st.near[g]++;                         // women and children standing by: the officer at a boat can see them
+    if (Pb.callT < 0) return;                       // no order to the boats yet
+    if (pop.child[i] && pt.mem.some(m => m !== i && !st.status[m] && !pop.child[m] && st.node[m] === a)) return;   // a child goes with its own, while one of them is by
+    if (st.conf[i * NS + S_ABAN] < 0.5) return;
+    if (!st.wants[i]) {
+      if (!clock(st, i, 7, boardRate(Pm, st.tilt, st.first[i], gone, st.dark ? 1 : 0) * (man && rule !== 'fill' ? Pm.boardMen : 1))) return;
+      st.wants[i] = 1;
+      const from = st.lastEv[i] >= 0 ? st.lastEv[i] : st.bridge.lastEv;
+      if (!man && !pop.child[i] && rule === 'only' && !Pm.noParty && pt.mem.some(m => m !== i && !st.status[m] && isMan(pop, m) && st.node[m] === a) && !pt.mem.some(m => pop.child[m] && !st.status[m] && st.node[m] === a)) {
+        if (decide(st, 'part', i, ['board', 'stay'], [Pm.partP, 1 - Pm.partP], { reach: pt.mem.length, A: st.A[i] }) === 1) { st.wants[i] = 0; st.stay[i] = 1; st.lastEv[i] = ev(st, 'stays with him', i, from); return; }
+      }
+      st.lastEv[i] = ev(st, 'goes to the boats', i, from, g);
+    }
+    enqueue(st, i, g, man ? 1 : 0);
+    if (!Pm.noParty) for (const m of pt.mem) if (m !== i && !st.status[m] && pop.child[m] && st.node[m] === a && !st.queued[m] && !st.moving[m]) enqueue(st, m, g, 0);
+  }
+  function board(st, i, bi) { if (i === undefined) { st.boatErr++; return; } st.queued[i] = 0; st.boatOf[i] = bi; st.status[i] = 3; st.tBoat[i] = st.t; ev(st, 'into a boat', i, st.lastEv[i] >= 0 ? st.lastEv[i] : st.bridge.lastEv, bi); }
+  function boatsStep(st, row) {
+    const Pb = st.boats, PB = st.PB, W = st.W, o = st.bobs, NB = W.NB;
+    if (Pb.uncoverT < 0 && st.bridge.call >= 0) { Pb.uncoverT = st.t; Pb.uncoverBy = 'officers'; ev(st, 'the boats are uncovered', -1, st.bridge.lastEv); }
+    if (Pb.callT < 0 && st.bridge.abandon >= 0) Pb.callT = st.t;
+    o.t = st.t; o.trim = W.trim[row]; o.list = W.list[row]; o.light = W.light[row] > 0;
+    for (let b = 0; b < NB; b++) o.drop[b] = W.drop[row * NB + b];
+    for (let g = 0; g < 4; g++) {
+      for (const L of [st.bq[g][0], st.bq[g][1], st.hp[g]]) for (let k = L.length - 1; k >= 0; k--) if (st.status[L[k]]) { st.queued[L[k]] = 0; L.splice(k, 1); }   // washed from where they stood
+      const Gp = Pb.groups[g]; Gp.Q[0] = st.bq[g][0].length; Gp.Q[1] = st.bq[g][1].length; Gp.R[0] = st.near[g]; Gp.R[1] = st.hp[g].length; Gp.credit[0] = Gp.credit[1] = 0;
+    }
+    const was = Pb.boats.map(b => [b.wc, b.men, b.state]);
+    PB.tick(Pb, o, st.bfit);
+    // who it was that the reader's counts took: in its own order (boat by boat; those loaded first, then her hands)
+    for (let bi = 0; bi < NB; bi++) {
+      const b = Pb.boats[bi], dd = PB.BOATS[bi], g = dd.g, dw = b.wc - was[bi][0], dm = b.men - was[bi][1];
+      for (let k = 0; k < dw; k++) board(st, st.bq[g][0].shift(), bi);
+      if (was[bi][2] === 'loading' && b.state === 'lowering') {
+        const walk = (guess) => { let need = dd.man; const parts = []; for (let k = 0; k < 4 && need > 0; k++) { const q = (g + k) % 4, rr = Math.min(need, st.hp[q].length); need -= rr; const qq = Math.min(need, st.bq[q][1].length - (k === 0 ? guess : 0)); need -= qq; parts.push([q, rr, qq]); } return { n: dd.man - need, parts }; };
+        let mload = dm, hands = null;
+        for (let guess = 0; guess <= dm; guess++) { const w = walk(guess); if (w.n + guess === dm) { mload = guess; hands = w; break; } }
+        for (let k = 0; k < mload; k++) board(st, st.bq[g][1].shift(), bi);
+        if (hands) for (const [q, rr, qq] of hands.parts) { for (let k = 0; k < rr; k++) board(st, st.hp[q].shift(), bi); for (let k = 0; k < qq; k++) board(st, st.bq[q][1].shift(), bi); } else st.boatErr++;
+        ev(st, 'boat lowered', -1, st.bridge.lastEv, bi);
+      } else for (let k = 0; k < dm; k++) board(st, st.bq[g][1].shift(), bi);
+    }
+  }
+
+  function deliver(st, i, how) {
+    const B = st.bridge; let fresh = 0;
+    for (let z = 0; z < 16; z++) { const c = st.conf[i * NS + z]; if (c > B.cf[z]) B.cf[z] = c; if (c >= 0.5 && B.known[z] < 0) { B.known[z] = st.t; fresh++; } }
+    if (how === 'reports') { st.intent[i] = INT.IDLE; st.due[i] = 0; if (B.call >= 0) learn(st, i, S_CALL, 1, 0, st.N, B.call, st.G.bridge); if (B.abandon >= 0) learn(st, i, S_ABAN, 1, 0, st.N, B.abandon, st.G.bridge); }
+    if (fresh) { B.grew = st.t; B.lastEv = ev(st, 'the bridge learns', i, st.lastEv[i], how); }
+    if (st.inspected[i]) { st.inspected[i] = 0; if (B.soundBack < 0) B.soundBack = st.t; B.lastEv = ev(st, 'a sounding is back', i, st.lastEv[i] >= 0 ? st.lastEv[i] : B.lastEv, fresh); }
+  }
+
+  function bridge(st, tilt) {
+    const B = st.bridge, G = st.G, Pm = st.P; let nz = 0, run = 0, best = 0, bow = true;
+    for (let z = 0; z < 16; z++) { if (B.known[z] >= 0) { nz++; run++; if (run > best) best = run; if (z > 3) bow = false; } else run = 0; }
+    if (tilt > 2 && B.tiltEv === undefined) B.tiltEv = B.lastEv = ev(st, 'the bridge reads her slope', -1, -1, tilt);
+    const S = nz + (B.grew >= 0 && st.t - B.grew < 600 && nz > 1 ? 0.5 : 0) + (tilt > 5 ? 2 : tilt > 2 ? 1 : 0);
+    B.S = S;
+    const rowB = st.k < st.W.rows ? st.k : st.W.rows - 1, odd = !!st.W.cue && st.W.cue.orders[rowB] > 0 && !st.W.cue.warned[rowB] && nz === 0;   // the wheel or the engines ordered, with no ice called and no water known
+    const ice = st.conn && !!st.W.cue && (st.lookout ? st.look.t >= 0 : !!st.W.cue.warned[rowB]);
+    if (ice && st.lookout && B.iceEv === undefined) B.iceEv = B.lastEv = st.look.ev;   // with the conn, the lookout's call of ice is something the bridge knows
+    const clr = ice && !!st.W.cue.clear[rowB];       // and that it is passed, or that she lies stopped by it
+    if (S <= 0 && !odd && B.master < 0 && !ice) return;
+    let past = (nz > 0 && bow ? nz - Pm.safeBow : best - Pm.safeAny) + (tilt > 10 ? 1 : 0);   // how far past what she is built to bear, by the bridge's own count
+    let vtag = '';
+    if (st.designer && st.pop.designer >= 0) {
+      const d = st.pop.designer, alive = !st.status[d];
+      if (B.dz === 0 && nz >= 1 && alive) {         // the first word of water: send for him. [stand-in: nobody walks; the word reaches him no sooner than a man could]
+        const way = field(st, 'n' + st.node[d], [st.node[d]])[G.bridge];
+        if (way < Infinity) { B.dz = 1; B.dSent = st.t; B.dCall = st.t + way; B.lastEv = ev(st, 'the bridge: send for the designer', -1, B.lastEv); }
+      }
+      if (B.dz === 1 && B.dCall >= 0 && st.t >= B.dCall && alive && !st.moving[d]) {
+        B.dCall = -1; if (!st.awake[d]) { st.awake[d] = 1; st.tWake[d] = st.t; }
+        if (st.A[d] < 2) st.A[d] = 2; st.intent[d] = INT.SUMMONED; st.lastEv[d] = ev(st, 'is sent for by the bridge', d, B.lastEv);
+      }
+      let key = ''; const zs = []; for (let z = 0; z < 16; z++) if (B.known[z] >= 0) { zs.push(z); key += z + ','; }
+      if (B.dz === 2 && alive && st.node[d] === G.bridge && nz >= 1) {
+        if (key !== B.dKey) { B.dKey = key; B.dDue = st.t + Pm.reckon; }             // told of a compartment he had not counted: his sums again
+        else if (st.t >= B.dDue && (!B.verdict || B.verdict.key !== key)) {
+          let first = Infinity; for (const z of zs) if (B.known[z] < first) first = B.known[z];
+          let sink; if (st.W.NB) { const NB = st.W.NB, dr = st.W.drop, r1 = (st.k < st.W.rows ? st.k : st.W.rows - 1) * NB; sink = 0; for (let b = 0; b < NB; b++) sink += (dr[b] - dr[r1 + b]) / NB; }
+          const v = st.designer(zs, { sink, tilt, minutes: (st.t - first) / 60, damage: B.verdict ? B.verdict.damage : undefined });   // and how far she has settled (the sea against her side), and how long since the first word
+          B.verdict = { key, zones: zs, damage: v.damage || zs, floats: !!v.floats, minutes: v.minutes == null ? null : v.minutes, t: st.t }; B.verdicts.push(B.verdict);
+          B.lastEv = st.lastEv[d] = ev(st, 'the designer gives his word', d, st.lastEv[d], v.floats ? 'she will float' : 'she is going' + (v.minutes == null ? '' : ', in about ' + Math.round(v.minutes / 10) * 10 + ' minutes'));
+        }
+      }
+      const V = B.verdict && B.verdict.key === key ? B.verdict : null;
+      if (V) { past = V.floats ? -1 : 2; vtag = V.floats ? '.vf' : '.vg'; }
+      else if (B.dz >= 1 && alive && st.t - Math.max(B.dSent, B.grew) < Pm.waitDesigner) { if (past > 0) past = 0; vtag = '.vw'; }   // the boats wait for his word
+    }
+    // The bridge's seat is asked only when what it knows changes (a new report, the count growing or settled, her slope
+    // passing a mark, an order given, a sounding out or back), and answers with standing orders: how urgently to give
+    // each order not yet given, until its view changes again. With no mind in the seat the law answers.
+    const grow = B.grew >= 0 && st.t - B.grew < 600 && nz > 1 ? 1 : 0, band = tilt > 10 ? 3 : tilt > 5 ? 2 : tilt > 2 ? 1 : 0;
+    const vkey = nz + '.' + best + '.' + (bow ? 1 : 0) + '.' + grow + '.' + band + '.' + (B.hands >= 0 ? 1 : 0) + (B.call >= 0 ? 1 : 0) + (B.abandon >= 0 ? 1 : 0) + '.' + (B.sound < 0 ? 0 : B.soundBack < 0 ? 1 : 2) + (odd ? '.odd' : '') + (B.master >= 0 ? '.m' : '') + vtag + (ice ? '.ice' : '') + (clr ? '.clr' : '') + (st.conn && st.struck !== undefined ? '.hit' : '');
+    if (vkey !== B.vkey) {
+      B.vkey = vkey; B.asks++;
+      if (st.bridgeMind) {
+        const cq = st.W.cue, conn = st.conn && cq ? { iceCalled: ice, iceCalledAgo: ice ? (st.lookout ? st.t - st.look.t : cq.bells[rowB]) : null, icePassed: clr, struck: st.struck !== undefined, engines: cq.tel[rowB] > 0 ? 'ahead' : cq.tel[rowB] < 0 ? 'astern' : 'stopped', wheel: cq.wheel[rowB], making: cq.kn[rowB] } : null;   // what the bridge's own telegraph and wheel stand at, and her speed
+        B.pol = st.bridgeMind({ conn, nz, run: best, bowOnly: bow && nz > 0, growing: grow === 1, tilt, S, past, hands: B.hands >= 0, call: B.call >= 0, abandon: B.abandon >= 0, sounding: B.sound < 0 ? 'none' : B.soundBack < 0 ? 'out' : 'back', unexplainedOrder: odd, masterOnBridge: B.master >= 0, designer: !st.designer ? 'none' : B.dz === 0 ? 'not sent for' : B.dz === 1 ? 'sent for' : 'on the bridge', verdict: vtag === '.vf' ? { floats: true } : vtag === '.vg' ? { floats: false, minutes: B.verdict.minutes } : null, view: bridgeView(st) }) || null;
+        st.bridgeAnswers.push({ t: st.t, key: vkey, answer: B.pol });
+        // The conn: the seat's orders to the wheel and the engines ({ ship: [{ type: 'helm' | 'telegraph', value, arg }] }),
+        // each due Pm.connLag seconds on, or after its own { after }; one to the wheel or to the engines while another is
+        // still on its way is not given. They leave here as plain data; the port (the caller's, which holds the watch) gives each to the
+        // ship through the watch's own log, so that the ship answers and the night is still its seed and its log
+        if (B.pol && B.pol.ship && st.conn) for (const o of B.pol.ship) if (o && (o.type === 'helm' || o.type === 'telegraph')) {
+          const wh = o.when === 'touch' ? 'touch' : null, af = o.after === undefined ? (wh ? 0 : Pm.connLag) : Math.max(0, o.after);   // { when: 'touch' }: a standing order for the moment she strikes
+          if (st.orders.some(q => q.type === o.type && (wh ? q.when === wh && q.value === o.value && q.after === af : !q.when && q.at > st.t))) continue;
+          const ord = { t: st.t, k: st.k, at: wh ? null : st.t + af, when: wh, after: af, type: o.type, value: o.value, arg: o.arg };
+          st.orders.push(ord);
+          B.lastEv = ev(st, o.type === 'helm' ? 'the bridge: the wheel' : 'the bridge: to the engines', -1, B.lastEv, o.value);
+          if (st.port) st.port(ord);
+        }
+        if (B.pol && st.boats) {
+          const Pb = st.boats; let ch = false;
+          if (B.pol.rule) for (const sd of ['S', 'P']) if (B.pol.rule[sd] && Pb.rule[sd] !== B.pol.rule[sd]) { Pb.rule[sd] = B.pol.rule[sd]; ch = true; }
+          if (B.pol.fill && Pb.fill !== B.pol.fill) { Pb.fill = B.pol.fill; ch = true; }
+          if (ch) B.lastEv = ev(st, 'the bridge: the rule at the boats', -1, B.lastEv, Pb.rule.S + '/' + Pb.rule.P);
+        }
+      }
+    }
+    if (S <= 0 && !B.pol) return;                   // with nothing reported and her slope as it was, the law gives no order
+    const law = bridgeRates(S, past), pol = B.pol, own = (k) => pol && pol[k] !== undefined;
+    const rt = pol ? { hands: own('hands') ? pol.hands : law.hands, call: own('call') ? pol.call : law.call, abandon: own('abandon') ? pol.abandon : law.abandon } : law, id = st.N;
+    const fire = (j, rate) => { B.H[j] += rate * DT; const E = -C.log(u01(st.sd[id], id, j, B.cnt[j])); if (B.H[j] < E) return false; B.H[j] = 0; B.cnt[j]++; return true; };
+    if (B.hands < 0 && fire(0, rt.hands)) { B.hands = st.t; ev(st, 'the bridge: all hands', -1, B.lastEv, S); turnOut(st); }
+    if (B.call < 0 && fire(1, rt.call)) {
+      let asleep = 0; for (let i = 0; i < st.N; i++) if (!st.status[i] && !st.awake[i]) asleep++;
+      if (decide(st, 'bridge:call', id, ['call', 'hold'], [Pm.callP, 1 - Pm.callP], { reach: asleep, S, nz, tilt }) === 0) { B.call = st.t; if (B.hands < 0) { B.hands = st.t; turnOut(st); } B.lastEv = ev(st, 'the bridge: call the passengers', -1, B.lastEv, S); send(st); }
+    }
+    if (vtag === '.vg' && !own('abandon') && rt.abandon < Pm.onHisWord) rt.abandon = Pm.onHisWord;   // his word is acted on
+    if (B.sound < 0 && own('sound') && pol.sound > 0 && fire(3, pol.sound)) sound(st);
+    if (B.abandon < 0 && (past > 0 || own('abandon')) && fire(2, rt.abandon)) {
+      if (decide(st, 'bridge:abandon', id, ['abandon', 'hold'], [Pm.callP, 1 - Pm.callP], { reach: st.N, S, past, tilt }) === 0) { B.abandon = st.t; B.lastEv = ev(st, 'the bridge: abandon ship', -1, B.lastEv, past); if (B.call < 0) { B.call = st.t; send(st); } else { for (let i = 0; i < st.N; i++) if (!st.status[i] && st.awake[i] && !st.moving[i] && st.node[i] === G.bridge) learn(st, i, S_ABAN, 1, 0, st.N, st.t, G.bridge); if (st.boats) send(st); } }
+    }
+  }
+  // "Go below and see what she has taken": up to two men at hand go along E deck, one forward and one aft, look down
+  // into each compartment as they pass over it, and come back to say what they saw with their own eyes
+  function sound(st) {
+    const G = st.G, pop = st.pop, here = [], next = G.node(4, 1, 8); let kept = 0;
+    for (let i = 0; i < st.N; i++) if (!st.status[i] && st.awake[i] && !st.moving[i] && (st.node[i] === G.bridge || st.node[i] === next) && pop.role[i] >= ROLE.DECK && st.intent[i] !== INT.MESSAGE && st.intent[i] !== INT.INSPECT && !(st.queued && st.queued[i])) {
+      if (pop.role[i] === ROLE.OFF && st.node[i] === G.bridge && kept < 2) { kept++; continue; }   // two stay on the bridge
+      here.push(i);
+    }
+    if (!here.length) return false;
+    const B = st.bridge, ways = [[4, 3, 2, 1, 0], [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]].map(l => l.map(k => G.node(k, 0, 3)).filter(a => a >= 0));
+    B.sound = st.t; B.lastEv = ev(st, 'the bridge: sound the ship', -1, B.lastEv);
+    for (let m = 0; m < 2 && m < here.length; m++) {
+      const i = here[m];
+      st.intent[i] = INT.INSPECT; st.idx[i] = 0; st.dwell[i] = 0; st.inspected[i] = 1; st.route[i] = here.length === 1 ? ways[0].concat(ways[1]) : ways[m];
+      st.lastEv[i] = ev(st, 'goes to sound her', i, B.lastEv, here.length === 1 ? 'her whole length' : m ? 'aft' : 'forward');
+    }
+    return true;
+  }
+  // "All hands": the officers off watch, asleep next door to the bridge, are called (the next slab: a shout away)
+  function turnOut(st) {
+    const G = st.G, q = G.node(4, 1, 8);
+    for (let i = 0; i < st.N; i++) if (!st.status[i] && st.node[i] === q && !st.moving[i] && st.pop.role[i] >= ROLE.DECK) { if (!st.awake[i]) { st.awake[i] = 1; st.tWake[i] = st.t; st.lastEv[i] = ev(st, 'wakes', i, st.bridge.lastEv, 'called'); } if (st.A[i] < 2) st.A[i] = 2; }
+  }
+  // the order leaves the bridge on foot: whoever is there carries it to the stewards' and the passengers' decks
+  function send(st) {
+    const G = st.G, pop = st.pop, here = [];
+    const next = G.node(4, 1, 8);
+    for (let i = 0; i < st.N; i++) if (!st.status[i] && st.awake[i] && !st.moving[i] && (st.node[i] === G.bridge || st.node[i] === next) && pop.role[i] >= ROLE.STEW && st.intent[i] !== INT.MESSAGE && !(st.queued && st.queued[i])) here.push(i);
+    const posts = [];
+    for (const f of [3, 4]) for (const k of [6, 9, 12, 2, 7, 10, 13, 5, 11, 1, 8, 14]) { const a = G.node(k, 0, f); if (a >= 0) posts.push(a); }
+    let m = 0, kept = 0;
+    for (const i of here) {
+      learn(st, i, S_CALL, 1, 0, st.N, st.t, st.node[i]); if (st.bridge.abandon >= 0) learn(st, i, S_ABAN, 1, 0, st.N, st.bridge.abandon, st.node[i]); st.lastEv[i] = st.bridge.lastEv;   // given by voice where he stands
+      if (pop.role[i] === ROLE.OFF && st.node[i] === G.bridge && kept < 2) { kept++; continue; }   // two stay on the bridge
+      if (m >= st.P.maxMessengers) continue;
+      if (m === st.P.dropMessenger) { m++; continue; }
+      st.intent[i] = INT.MESSAGE; st.idx[i] = 0; st.dwell[i] = 0;
+      st.route[i] = [posts[(3 * m) % posts.length], posts[(3 * m + 1) % posts.length], posts[(3 * m + 2) % posts.length]];
+      ev(st, 'carries the order', i, st.bridge.lastEv, st.route[i][0]); m++;
+    }
+  }
+
+  // ---------------------------------------------------------------- words with no key [appearance]
+  // A claim said aloud by rule: what was seen, or how it was come by, and how sure. A language model, where there is
+  // one, writes the sentence instead; the claim underneath is the same either way.
+  const PLACE = ['the forepeak', 'number 1 hold', 'number 2 hold', 'number 3 hold', 'number 6 boiler room', 'number 5 boiler room', 'number 4 boiler room', 'number 3 boiler room', 'number 2 boiler room', 'number 1 boiler room', 'the engine room', 'the turbine room', 'the dynamo room', 'the after tunnel', 'the after hold', 'the after peak'];
+  function say(st, i, s) {
+    const q = i * NS + s, c = st.conf[q], h = st.hops[q], crew = st.pop.role[i] >= ROLE.STEW;
+    if (!(c > 0)) return '';
+    if (s === S_CALL) return h === 0 ? 'All passengers on deck with lifebelts on. Rouse them out.' : crew ? "Captain's orders: lifebelts on, and everyone up on deck." : c >= 0.6 ? 'A steward says we are to put on lifebelts and go up on deck.' : 'People are saying we should go up on deck.';
+    if (s === S_ABAN) return h === 0 ? 'Women and children into the boats.' : crew ? 'The order is to the boats.' : 'They are putting people into the boats.';
+    const where = PLACE[s];
+    if (h === 0) return crew ? 'Water in ' + where + ', sir. I have seen it.' : 'There is water in ' + where + '. I saw it myself.';
+    if (h === 1) return (crew ? 'A man who was there says there is water in ' : 'Someone who saw it says there is water in ') + where + '.';
+    return c >= 0.4 ? 'They say she is making water in ' + where + '.' : 'There is talk of water ' + (s < 5 ? 'forward' : s > 10 ? 'aft' : 'amidships') + '. Nobody seems to know.';
+  }
+
+  // ---------------------------------------------------------------- the seat
+  // What any mind is given when it sits in a person's place: who they are, where, what they perceive now, what they hold
+  // and how they came by it, their own people, those round them. Nothing else: not the ship's name, not the hour of any
+  // night, not where the water really is. The law, a table, Jev, a language model and the player all sit in the same
+  // seat and answer from the same view, so one can take over from another at any tick and nothing shows.
+  const DECK_WORD = ['the tank top', 'G deck', 'F deck', 'E deck', 'D deck', 'C deck', 'B deck', 'A deck', 'the boat deck'];
+  function seatView(st, i) {
+    const G = st.G, pop = st.pop, a = st.node[i], q = i * NS, r = pop.role[i], d = depthAt(st, a), tl = st.tilt || 0;
+    const pt = pop.parties[pop.party[i]], withMe = pt.mem.filter(j => j !== i && !st.status[j] && st.node[j] === a && !st.moving[j]).length, alive = pt.mem.filter(j => j !== i && !st.status[j]).length;
+    const sees = [];
+    if (d > st.P.seeDepth) sees.push('water on the deck where they stand, about ' + (d < 0.3 ? 'ankle' : d < 0.8 ? 'knee' : 'waist') + ' deep');
+    if (tl > st.P.tiltSee) sees.push('the deck slopes underfoot' + (tl > 5 ? ', steeply' : tl > 2.5 ? ', plainly' : ', a little'));
+    if (st.dark) sees.push('the lights have gone out');
+    if (st.beat > 0.5) sees.push(st.rev < -0.2 ? 'the engines are running astern and she shakes with it' : Math.abs(st.rev) < 0.05 ? 'the engines have stopped' : 'the beat of the engines has changed');
+    const g = st.agg, up = g.awake[a] > 1 ? g.up[a] / g.awake[a] : 0;
+    sees.push(g.cnt[a] <= 1 ? 'nobody else is about' : g.cnt[a] + ' people are here, ' + g.asleep[a] + ' of them asleep' + (up > 0.5 ? '; most of those awake are leaving for the upper decks' : up > 0.1 ? '; some are leaving for the upper decks' : ''));
+    const holds = [];
+    for (let s = 0; s < NS; s++) if (st.conf[q + s] > 0) holds.push({ subject: s < 16 ? 'water in ' + PLACE[s] : s === S_CALL ? 'order: everyone up' : 'order: abandon', words: say(st, i, s), sure: +st.conf[q + s].toFixed(2), removes: st.hops[q + s], minutesAgo: +((st.t - st.tgot[q + s]) / 60).toFixed(1) });
+    const who = (pop.child[i] ? 'a child' : pop.sex[i] ? 'a man' : 'a woman') + ', ' + (r <= ROLE.P3 ? ROLE_NAME[r] + ' passenger' : r === ROLE.STEW ? 'a steward' : r === ROLE.OFF ? 'a ship\'s officer' : ROLE_NAME[r]);
+    return {
+      who, where: DECK_WORD[G.fl[a]] + ', near ' + PLACE[G.zone[a]], awake: !!st.awake[i],
+      state: st.A[i] >= 4 ? 'has seen the water' : st.A[i] >= 3 ? 'believes the ship is in danger' : st.A[i] >= 2 ? 'is worried' : st.A[i] >= 1 ? 'is uneasy' : 'has no reason to think anything is wrong',
+      sees, holds, own: alive === 0 ? 'travelling alone' : withMe === alive ? 'their party of ' + (alive + 1) + ' is together here' : (alive - withMe) + ' of their party of ' + (alive + 1) + ' are elsewhere',
+      doing: ['nothing in particular', 'gone to look', 'gone to find their own people', 'going up', 'on his rounds, rousing passengers', 'on his way to the bridge to report', 'carrying an order', 'going back to their berth', 'on the boat deck', 'gone below to sound the ship', 'sent for by the bridge'][st.intent[i]],
+    };
+  }
+  // the same as a block of plain words, third person, for a model's state
+  function seatText(v, doing) {
+    return [v.who + '. ' + (v.awake ? 'Awake' : 'Asleep') + ' on ' + v.where + '. ' + v.own.charAt(0).toUpperCase() + v.own.slice(1) + '.', 'Now: ' + v.sees.join('; ') + '.', v.holds.length ? 'What they have been told or have seen: ' + v.holds.map(h => '"' + h.words + '" (' + (h.removes === 0 ? 'own eyes' : h.removes === 1 ? 'from one who saw' : 'hearsay') + ', ' + h.minutesAgo + ' min ago)').join(' ') : 'They have been told nothing.', 'State of mind: ' + v.state + '. At the moment: ' + (doing || v.doing) + '.'].join('\n');
+  }
+  // the bridge's seat: what has been reported, by what, how long ago; her slope on its own instrument; orders given
+  function bridgeView(st) {
+    const B = st.bridge, known = [];
+    for (let z = 0; z < 16; z++) if (B.known[z] >= 0) known.push('water reported in ' + PLACE[z] + ', ' + ((st.t - B.known[z]) / 60).toFixed(0) + ' min ago');
+    let at = 0; for (let i = 0; i < st.N; i++) if (!st.status[i] && st.awake[i] && !st.moving[i] && st.node[i] === st.G.bridge && st.pop.role[i] >= ROLE.STEW) at++;
+    return { who: 'the officer in command, on the bridge of a large passenger steamer at night', reports: known, slope: (st.tilt || 0) > 1 ? 'the inclinometer shows ' + st.tilt.toFixed(0) + ' degrees from where she lay' : 'she lies as she did', menAtHand: at, given: [B.hands >= 0 ? 'all hands called' : null, B.call >= 0 ? 'passengers called to the boat deck' : null, B.abandon >= 0 ? 'abandon ship ordered' : null].filter(Boolean) };
+  }
+
+  // a night recorded as it is lived ends one tick after her end is met, as a recorded night run to W.tEnd + DT does
+  function run(st, tEnd) { const kEnd = Math.floor(tEnd / DT); while (st.k <= kEnd && !(st.rec && st.W.founderK >= 0 && st.k > st.W.founderK + 1)) step(st); return st; }
+
+  // ---------------------------------------------------------------- readouts
+  function counts(st) {
+    const c = { aboard: 0, asleep: 0, uneasy: 0, concerned: 0, sure: 0, moving: 0, up: 0, lost: 0, down: 0, boats: 0 };
+    for (let i = 0; i < st.N; i++) {
+      if (st.status[i] === 1) { c.lost++; continue; } if (st.status[i] === 2) { c.down++; continue; } if (st.status[i] === 3) { c.boats++; continue; }
+      c.aboard++; if (!st.awake[i]) { c.asleep++; continue; }
+      if (st.intent[i] === INT.DONE) c.up++; if (st.moving[i]) c.moving++;
+      if (st.A[i] >= 3) c.sure++; else if (st.A[i] >= 2) c.concerned++; else if (st.A[i] >= 1) c.uneasy++;
+    }
+    return c;
+  }
+  function fingerprint(st) {
+    let h = 0x811C9DC5;
+    for (const e of st.events) { h = mix(h, Math.round(e.t)); h = mix(h, e.i); h = mix(h, e.kind.length * 131 + e.kind.charCodeAt(0)); h = mix(h, e.node); }
+    for (let i = 0; i < st.N; i++) { h = mix(h, st.node[i]); h = mix(h, st.status[i] * 16 + st.intent[i]); }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+  // each person's fate as one number, for comparing two nights: where they ended and when
+  function fates(st) { const f = new Float64Array(st.N * 2); for (let i = 0; i < st.N; i++) { f[2 * i] = st.status[i] === 1 ? 1 : st.status[i] === 3 ? 3 : st.tUp[i] >= 0 ? 2 : 0; f[2 * i + 1] = st.status[i] === 1 ? st.tLost[i] : st.status[i] === 3 ? st.tBoat[i] : st.tUp[i] >= 0 ? st.tUp[i] : 0; } return f; }
+  function differ(a, b, slack) { let n = 0; for (let i = 0; i < a.length / 2; i++) if (a[2 * i] !== b[2 * i] || Math.abs(a[2 * i + 1] - b[2 * i + 1]) > (slack || 300)) n++; return n; }
+
+  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, watchCues, sight, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
+});
+
 /*
  * Her topsides as the viewer draws them: the Boat deck and its houses, A and B decks, the wells, the forecastle and the
  * poop, the funnels, the masts and their rigging, the davits and the dome covers. Plain numbers in the ship's frame
@@ -27766,4 +28752,114 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   };
   listenTo(earsT());
   paintAll();
+})();
+
+// The people aboard, the far view (docs/DESIGN_minds_at_scale_v11_2026-12-01.md, section 4): 2,201 points of light through
+// her hull, one a person, each on their own deck in their own compartment, coloured by how sure they are of danger.
+// A part of the viewer (site/app.js, "parts"). It runs the crowd lane's engine (crowd/crowd.js, window.TitanicCrowd)
+// beside the model: every five seconds of her time it writes one row of what her people can perceive (the recorder's
+// write()), and the people take one tick on it. It reads the model's state and feeds nothing back: the people's bridge
+// has no wheel here, and a watch has the same fingerprint with this part as without (tools/people_site_test.js).
+// What is the engine's: who is in which deck slab, awake or asleep, how alarmed, aboard or gone. What is [appearance]:
+// where in the slab a point stands (a hash of the person and the slab), its colour and size, the glide between places.
+(function () {
+  'use strict';
+  const A = window.TitanicApp, X = window.TitanicCrowd, C = window.TitanicCore, PB = window.TitanicPeople, T3 = window.THREE;
+  if (!A || !X || !C || !T3 || !A.state || !A.shipGroup || typeof A.on !== 'function') return;
+  const S = A.state, DT = X.DT, SEED = 1912, ROOM = 6 * 3600, KN = (window.TitanicMotion && window.TitanicMotion.KN) || 1852 / 3600;
+  // [appearance] the colours: asleep, awake and calm, uneasy, concerned, sure of danger
+  const COL = [[0.07, 0.11, 0.24], [0.42, 0.56, 0.78], [0.95, 0.84, 0.42], [1.0, 0.56, 0.12], [1.0, 0.2, 0.1]];
+  const SIZE = 1.7, GLIDE = 1.2, GAIN = 0.62;                    // [appearance] a point's size, m; how fast it glides to its place, 1/s; its light, so that a crowd reads as a crowd and not as a flare
+
+  let P = null, shown = false, pts = null, pos = null, col = null, tgt = null, key = null;
+
+  // ---------------------------------------------------------------- the engine beside the model
+  function make(sim, from) {
+    if (!sim || !sim.ship) { P = null; return; }
+    // the ground is her ways as the night began (her doors as they stood then): a night gone back to keeps its own
+    const ship = sim.ship, G = from ? from.G : X.ground(ship, sim.doorOpen), onWatch = !!(sim.night && sim.mo);
+    const n0 = from ? from.n0 : (onWatch ? Math.abs(sim.mo.nP) || 1 : 1);
+    const watch = onWatch ? { over: (s) => window.TitanicNight.over(s), cues: X.watchCues(n0, KN) } : undefined;
+    const rec = X.recorder(sim, null, ROOM, G, PB ? PB.STATION : null, watch);
+    const pop = from ? from.pop : X.population(G, SEED, {}), st = X.create(G, rec.W, pop, PB ? { boats: PB } : {});
+    P = { sim, ship, G, rec, pop, st, n0, ended: false, late: false };
+    if (from) {                                     // a night gone back to: the rows already lived, and the people brought up to now on them
+      const k0 = Math.min(Math.floor(sim.t / DT + 1e-9) + 1, from.rec.k);
+      rec.adopt(from.rec.W, k0); while (st.k < k0) X.step(st);
+    } else if (sim.t > 1e-9) P.late = true;         // a run met part way: the people begin as she is now, not as she was
+    catchUp(sim);
+    place(true);
+  }
+  // a row and a tick for every five seconds of her time the model has reached
+  function catchUp(sim) {
+    if (!P || P.ended || sim !== P.sim) return;
+    const end = () => { P.ended = true; const W = P.rec.W; if (W.founderK >= 0) while (P.st.k <= W.founderK + 1) X.step(P.st); };
+    while (sim.t >= P.rec.k * DT - 1e-9) { if (!P.rec.write()) { end(); return; } X.step(P.st); }
+    // her end is met between two rows (the model then stands still): the recorder marks it on the next row, as it does headless
+    if (sim.foundered || (sim.night && window.TitanicNight.over(sim))) { P.rec.write(); end(); }
+  }
+
+  // ---------------------------------------------------------------- where a point stands [appearance]
+  function spot(i, a, out, j) {
+    const G = P.G, zn = P.ship.zones[G.zone[a]], f = G.fl[a], u = X.u01(SEED, i, 40, a), v = X.u01(SEED, i, 41, a);
+    const x = zn.xa + 1 + u * Math.max(0.5, zn.len - 2);
+    let z = f === 0 ? zn.floor : C.deckZ(X.FL[f], x); if (!(z > -50 && z < 80)) z = 8.763 + (f - 1) * 2.8;
+    const hb = C.halfBreadth(x, z + 1, P.ship.hull), y = (G.side[a] === 0 ? 1 : -1) * (0.5 + v * Math.max(0.3, hb - 1.6));
+    out[j] = x; out[j + 1] = z + (P.st.awake[i] ? 1.6 : 0.5); out[j + 2] = -y;   // three's local frame: (x, z, -y)
+  }
+  function build() {
+    const N = 2201, geo = new T3.BufferGeometry();
+    pos = new Float32Array(N * 3); col = new Float32Array(N * 3); tgt = new Float32Array(N * 3); key = new Int32Array(N).fill(-1);
+    geo.setAttribute('position', new T3.BufferAttribute(pos, 3)); geo.setAttribute('color', new T3.BufferAttribute(col, 3));
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+    const g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const mat = new T3.PointsMaterial({ size: SIZE, sizeAttenuation: true, map: new T3.CanvasTexture(cv), vertexColors: true, transparent: true, blending: T3.AdditiveBlending, depthTest: false, depthWrite: false });
+    pts = new T3.Points(geo, mat); pts.renderOrder = 12; pts.frustumCulled = false; pts.visible = false; A.shipGroup.add(pts);
+  }
+  // each point's place and colour from the people's state; snap: no glide (a new run, a night gone back to)
+  function place(snap) {
+    if (!P || !pts) return;
+    const st = P.st, N = Math.min(st.N, key.length);
+    for (let i = 0; i < N; i++) {
+      const j = 3 * i, aboard = st.status[i] === 0, k = aboard ? st.node[i] * 2 + st.awake[i] : -2;
+      if (k !== key[i]) { key[i] = k; if (aboard) { spot(i, st.node[i], tgt, j); if (snap) { pos[j] = tgt[j]; pos[j + 1] = tgt[j + 1]; pos[j + 2] = tgt[j + 2]; } } }
+      const c = !aboard ? null : COL[!st.awake[i] ? 0 : st.A[i] >= 3 ? 4 : st.A[i] >= 2 ? 3 : st.A[i] >= 1 ? 2 : 1];
+      col[j] = c ? c[0] * GAIN : 0; col[j + 1] = c ? c[1] * GAIN : 0; col[j + 2] = c ? c[2] * GAIN : 0;      // gone from her: no light
+    }
+    pts.geometry.attributes.color.needsUpdate = true; if (snap) pts.geometry.attributes.position.needsUpdate = true;
+  }
+
+  // ---------------------------------------------------------------- the hooks
+  let placedK = -1;
+  A.on('reset', (sim) => { if (A.scrubbing && A.scrubbing()) return; if (!pts && A.renderer) build(); make(sim || S.sim, null); placedK = -1; });
+  A.on('step', (sim) => catchUp(sim));
+  A.on('event', (name) => { if (name === 'scrub' && P && S.sim) { if (!pts && A.renderer) build(); make(S.sim, P); placedK = -1; } });
+  A.on('frame', (t, dt) => {
+    if (!pts) return;
+    const want = shown && !!P && P.sim === S.sim; if (pts.visible !== want) pts.visible = want;
+    if (!want) return;
+    if (P.st.k !== placedK) { placedK = P.st.k; place(false); }
+    const f = Math.min(1, Math.max(0, (dt || 0.016) * GLIDE * (S.speed > 60 ? 8 : 1))), N = key.length; let moved = false;
+    for (let j = 0; j < 3 * N; j++) { const d = tgt[j] - pos[j]; if (d > 0.01 || d < -0.01) { pos[j] += d * f; moved = true; } else if (d !== 0) { pos[j] = tgt[j]; moved = true; } }
+    if (moved) pts.geometry.attributes.position.needsUpdate = true;
+  });
+
+  // ---------------------------------------------------------------- the button, in the display row
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'bPeople'; b.textContent = 'People'; b.setAttribute('aria-pressed', 'false');
+  b.title = 'Her 2,201 people as points of light, each on their own deck: dim asleep, pale awake, straw uneasy, amber concerned, red sure of danger. Invented people on the model\'s own night: a first scaffold, nothing fitted';
+  const anchor = document.getElementById('bLights');
+  if (!(A.addButton && A.addButton('display', b, { after: '#bLights' })) && anchor) anchor.insertAdjacentElement('afterend', b);   // C-4: the bar's
+  function show(v) { shown = !!v; b.setAttribute('aria-pressed', shown ? 'true' : 'false'); b.classList.toggle('on', shown); if (shown && !pts && A.renderer) { build(); place(true); } placedK = -1; }
+  b.addEventListener('click', () => show(!shown));
+  try { if (new URLSearchParams(location.search).get('people') === '1') show(true); } catch (e) { /* no address to read */ }
+
+  // for the suites and the console
+  A.crowd = {
+    show, get shown() { return shown; },
+    state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
+    at: (i) => (P && pos ? { node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
+  };
+  if (S.sim) { if (A.renderer) build(); make(S.sim, null); }
 })();

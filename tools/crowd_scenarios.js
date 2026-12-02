@@ -96,12 +96,7 @@ function open(name, opts) {
   const sc = WATCH[name], ship = C.buildShip();
   const sim = N.create(ship, sc.spec(opts), opts.log ? { script: opts.log.map(o => ({ k: o.k, type: o.type, value: o.value, arg: o.arg })), readers: false } : sc.auto ? { auto: true, readers: false } : { script: sc.script(), readers: false });
   const G = X.ground(ship, sim.doorOpen), n0 = Math.abs(sim.mo.nP) || 1, KN = Mo.KN || 1852 / 3600;
-  const cues = (s) => {
-    const m = s.mo, e = s.enc, w = s.night; let orders = 0; for (const o of w.log) if (o.type === 'helm' || o.type === 'telegraph') orders++;
-    const hit = !!e && e.tLast >= 0 && s.t - e.tLast <= X.DT;                 // she is on the ice in this tick
-    const set = m.setP + m.setS;                                              // where the telegraph stands, and the wheel
-    return { rev: 0.5 * (m.nP + m.nS) / n0, kn: Math.sqrt(m.u * m.u + m.v * m.v) / KN, jolt: hit ? 1 : 0, swing: Math.abs(m.r), joltZone: s.openings.length ? C.zoneAt(s.openings[0].x) : 2, steam: s.plant ? s.plant.blow : 0, orders, warned: w.tBells >= 0, tel: set > 0 ? 1 : set < 0 ? -1 : 0, wheel: m.delCmd * 180 / Math.PI, clear: w.tClear >= 0, bells: w.tBells >= 0 ? s.t - w.tBells : 0, range: w.range };
-  };
+  const cues = X.watchCues(n0, KN);
   const rec = X.recorder(sim, N.step, opts.tEnd || (sc.auto || sc.long ? 4 * 3600 : 5400), G, PB.STATION, { over: (s) => N.over(s), cues });
   // an order due now is given now; one due later joins the watch's scripted orders still to come, and is given on the
   // model's own step at its time (to the quarter second, where the people's tick is five); so does a standing order for
