@@ -254,6 +254,16 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
     `called at ${L.t.toFixed(3)} s, ${L.r.toFixed(0)} m off (the model's rule: 120 s, 494 m); the wheel over at ${o ? o.t : '-'} s; ${N.verdict(lw.sim).split('.')[0]}`);
 }
 
+// 9h. the time scale: the bridge's night against the record's times, by two rules of cause and one fitted number
+{
+  const TL = require('./crowd_timeline.js'), R = TL.RECORD, tT = TL.w.tHole, m = (t) => (t - tT) / 60, seeds = [1912, 7, 42];
+  const fit = seeds.map(s => TL.timeline(s, S.FIT1912, true)), was = TL.timeline(1912, {}, false);
+  const ok = fit.every(r => Math.abs(m(r.uncover) - R.uncover) < 3 && Math.abs(m(r.B.abandon) - R.boats) < 6 && r.lowered === 20 && Math.abs(m(r.lastLow) - R.last) < 6);
+  must('the time scale: with the designer aboard, the call waiting for his word and the boats ordered once there are boats to go to, the bridge\'s night on the 1912 watch keeps the record\'s times on every seed', ok,
+    seeds.map((s, j) => `seed ${s}: uncover ${m(fit[j].uncover).toFixed(1)}, to the boats ${m(fit[j].B.abandon).toFixed(1)}, the last boat away ${m(fit[j].lastLow).toFixed(1)}, ${fit[j].lowered} lowered`).join('; ') + `; the record: ${R.uncover}, ${R.boats}, about ${R.last}; before, seed 1912: ${m(was.uncover).toFixed(1)}, ${m(was.B.abandon).toFixed(1)}, ${m(was.lastLow).toFixed(1)}`);
+  note('what the time scale leaves wrong (the people\'s own pace is not fitted)', seeds.map((s, j) => `seed ${s}: the first boat away ${m(fit[j].firstLow).toFixed(1)} min (the record: about 60 to 65), ${fit[j].c.boats} leave in boats (about 710), ${fit[j].up[0]} on the boat deck and ${fit[j].asleep[0]} asleep 20 min after the touch`).join('; '));
+}
+
 // 9e. words by a writer and a picker: the line may not say more than the claim holds
 {
   const Wd = require('../crowd/words.js'), stew = { crew: true, cls: 3, man: true, child: false }, lady = { crew: false, cls: 0, man: false, child: false };

@@ -103,6 +103,8 @@
     sightR: 494,             // m: the range at which half of all lookouts, as he was that night, have seen the ice, closing at sightV [the model's own 1912 sighting in the watch's measure of range: night.rangeBells 494.3]
     sightV: 11.575,          // m/s: 22.5 knots
     sightN: 4,               // the chance per second of seeing it rises as (1 / range) to this power [bet]: a tenth see it by 925 m, nine tenths by 330 m
+    callOnWord: 0,           // 1: while the designer is sent for and has not spoken, the bridge holds the call to the passengers as it holds the boats, and gives it on his word that she is going (0: the law's own rate, as before)
+    boatsFirst: 0,           // the order to the boats is not given before this many boats are swung out: there must be boats to go to (0: as before)
     connLag: 20,             // s: from the bridge's seat answering to its order reaching the wheel or the telegraph, where the answer names no time of its own
     sustain: 180,            // s: on a watch a slope counts with people as it lasts (a heel that comes and goes convinces nobody)
     reckon: 120,             // s: the designer's sums, once he is told what is flooded
@@ -852,13 +854,15 @@
     const rt = pol ? { hands: own('hands') ? pol.hands : law.hands, call: own('call') ? pol.call : law.call, abandon: own('abandon') ? pol.abandon : law.abandon } : law, id = st.N;
     const fire = (j, rate) => { B.H[j] += rate * DT; const E = -C.log(u01(st.sd[id], id, j, B.cnt[j])); if (B.H[j] < E) return false; B.H[j] = 0; B.cnt[j]++; return true; };
     if (B.hands < 0 && fire(0, rt.hands)) { B.hands = st.t; ev(st, 'the bridge: all hands', -1, B.lastEv, S); turnOut(st); }
-    if (B.call < 0 && fire(1, rt.call)) {
+    if (Pm.callOnWord && vtag === '.vg' && !own('call') && rt.call < Pm.onHisWord) rt.call = Pm.onHisWord;
+    if (B.call < 0 && !(Pm.callOnWord && vtag === '.vw') && fire(1, rt.call)) {
       let asleep = 0; for (let i = 0; i < st.N; i++) if (!st.status[i] && !st.awake[i]) asleep++;
       if (decide(st, 'bridge:call', id, ['call', 'hold'], [Pm.callP, 1 - Pm.callP], { reach: asleep, S, nz, tilt }) === 0) { B.call = st.t; if (B.hands < 0) { B.hands = st.t; turnOut(st); } B.lastEv = ev(st, 'the bridge: call the passengers', -1, B.lastEv, S); send(st); }
     }
     if (vtag === '.vg' && !own('abandon') && rt.abandon < Pm.onHisWord) rt.abandon = Pm.onHisWord;   // his word is acted on
     if (B.sound < 0 && own('sound') && pol.sound > 0 && fire(3, pol.sound)) sound(st);
-    if (B.abandon < 0 && (past > 0 || own('abandon')) && fire(2, rt.abandon)) {
+    const ready = !Pm.boatsFirst || !st.boats || st.boats.boats.filter(x => x.state !== 'covered' && x.state !== 'cleared').length >= Pm.boatsFirst;
+    if (B.abandon < 0 && ready && (past > 0 || own('abandon')) && fire(2, rt.abandon)) {
       if (decide(st, 'bridge:abandon', id, ['abandon', 'hold'], [Pm.callP, 1 - Pm.callP], { reach: st.N, S, past, tilt }) === 0) { B.abandon = st.t; B.lastEv = ev(st, 'the bridge: abandon ship', -1, B.lastEv, past); if (B.call < 0) { B.call = st.t; send(st); } else { for (let i = 0; i < st.N; i++) if (!st.status[i] && st.awake[i] && !st.moving[i] && st.node[i] === G.bridge) learn(st, i, S_ABAN, 1, 0, st.N, st.t, G.bridge); if (st.boats) send(st); } }
     }
   }

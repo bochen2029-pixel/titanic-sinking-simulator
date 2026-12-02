@@ -117,4 +117,13 @@ function watch(name, opts) {
 // the watch recorded as the people live it, the bridge's seat having the wheel and the engines: pass conn(w) to X.create
 function live(name, opts) { return open(name, opts); }
 const conn = (w, more) => Object.assign({ live: w.rec, conn: true, port: w.port }, more || {});
-module.exports = { SCEN, T0, world, hole, C, SC, X, PB, WATCH, watch, live, conn, designer };
+// The bridge's night as the record has it (docs/DESIGN_minds_at_scale_v13_2026-12-01.md): the designer aboard, two rules of
+// cause and one fitted number. The rules (crowd/crowd.js, off by default): the call to the passengers waits for the
+// designer's word (callOnWord); the order to the boats waits for boats to go to (boatsFirst: any number from 3 to 14 gives
+// the same night, since the fourteen lifeboats are worked side by side). The number: his tour of inspection (reckon), set
+// so that on the 1912 watch the boats are uncovered 20 min after the touch, the record's time (core/readers/people.js).
+// waitDesigner only has to outlast it. When the boats are ordered and when the last is away then follow, unfitted.
+// It lives here and not in the engine: the people's code names no night.
+const FIT1912 = { callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000 };
+const fitted = (more) => Object.assign({ designer, P: Object.assign({}, FIT1912) }, more || {});
+module.exports = { SCEN, T0, world, hole, C, SC, X, PB, WATCH, watch, live, conn, FIT1912, fitted, designer };
