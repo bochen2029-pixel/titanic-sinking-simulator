@@ -213,6 +213,35 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
   note('the watch of 14 April 1912 itself, its own orders, the people and the boats on it (nothing fitted)', `shock felt: ${n12.events.filter(e => e.kind === 'feels a shock').length} events; the master on the bridge ${m(n12.bridge.master)}; call ${m(n12.bridge.call)}; to the boats ${m(n12.bridge.abandon)}; ${X.counts(n12).boats} leave in boats; she is handed to the fall at ${m(w12.W.founderK * X.DT)}`);
 }
 
+// 9f. the ship answers the bridge: a watch recorded as it is lived, the bridge's seat having the wheel and the engines
+{
+  const { CONN } = require('./crowd_personas.js'), N = require('../core/night.js');
+  const eq = (x, y, m) => { for (let i = 0; i < m; i++) if (x[i] !== y[i]) return false; return true; };
+  const rowSame = (a, b, k) => { const n = a.n, NB = a.NB; for (let j = 0; j < n; j++) if (a.depth[k * n + j] !== b.depth[k * n + j]) return false; for (let j = 0; j < NB; j++) if (a.drop[k * NB + j] !== b.drop[k * NB + j]) return false; for (const key of ['trim', 'list', 'light']) if (a[key][k] !== b[key][k]) return false; if (a.cue) for (const key of Object.keys(a.cue)) if (a.cue[key][k] !== b.cue[key][k]) return false; return true; };
+  const firstDiff = (a, b) => { const m = Math.min(a.rows, b.rows); for (let k = 0; k < m; k++) if (!rowSame(a, b, k)) return k; return a.rows === b.rows ? -1 : m; };
+  const lived = (name, mind, more) => { const w = S.live(name, more), st = night(w, 1912, S.conn(w, { bridgeMind: CONN[mind] })); return { w, st }; };
+  // 1. with no order given, living the watch is the watch recorded whole
+  const names = ['quiet', 'astern', 'stop', 'hardover'], got = names.map(nm => { const whole = S.watch(nm), a = night(whole, 1912), b = lived(nm, 'gives no order'); return { nm, a: X.fingerprint(a), b: X.fingerprint(b.st), rec: firstDiff(whole.W, b.w.W), whole, none: b }; });
+  must('a watch recorded as the people live it, no order given from their bridge, is the watch recorded whole', got.every(g => g.a === g.b && g.rec === -1), got.map(g => `${g.nm} ${g.a} against ${g.b}`).join('; ') + '; every row of each recording the same');
+  // 2. the people's bridge giving the 1912 orders itself: the model's own 1912 watch
+  const w12 = S.watch('night1912'), ice = lived('ice', 'the 1912 orders'), lg = (s) => JSON.stringify(s.night.log.map(o => [o.k, o.type, o.value]));
+  must('  ... and a bridge that gives the 1912 orders itself, on the lookout\'s call, has the model\'s own 1912 watch, to the bit', N.fingerprint(ice.w.sim) === N.fingerprint(w12.sim) && ice.w.sim.night.k === w12.sim.night.k && lg(ice.w.sim) === lg(w12.sim) && firstDiff(ice.w.W, w12.W) === -1 && ice.st.orders.length === 4,
+    `the watch ${N.fingerprint(ice.w.sim)} at step ${ice.w.sim.night.k} against ${N.fingerprint(w12.sim)} at ${w12.sim.night.k}; ${ice.st.orders.length} orders from the seat, asked ${ice.st.bridge.asks} times in the night; the same log, the same ${w12.W.rows} rows`);
+  // 3. the order nobody can account for, countermanded by the master when he comes
+  const base = got[1], cm = lived('astern', 'the master countermands'), o1 = cm.st.orders[0], kOrd = o1 ? Math.floor(o1.at / X.DT) : -1, dRec = firstDiff(base.whole.W, cm.w.W);
+  const evKey = (e) => e.t + '|' + e.kind + '|' + e.i + '|' + e.node, before = (st, t) => st.events.filter(e => e.t < t).map(evKey).join('\n');
+  const astern = (W) => { let n = 0; for (let k = 0; k < W.rows; k++) if (W.cue.tel[k] < 0) n++; return n * X.DT / 60; }, wokenFwd = (st) => { let n = 0, k = 0; for (let i = 0; i < st.N; i++) if (st.pop.role[i] <= 2 && !st.pop.awake0[i] && st.G.zone[st.pop.home[i]] <= 4) { n++; if (st.tWake[i] >= 0) k++; } return k / n; };
+  must('the ship answers the bridge: the master, come to it on an order he was not told of, puts her ahead again, and she goes ahead', !!o1 && cm.st.orders.length === 1 && o1.type === 'telegraph' && cm.w.sim.night.log.some(o => o.type === 'telegraph' && o.value === 'full ahead' && Math.abs(o.t - o1.at) < 0.26) && astern(cm.w.W) < 0.5 * astern(base.whole.W) && wokenFwd(cm.st) < wokenFwd(base.none.st),
+    o1 ? `his order ${((o1.t - S.T0)).toFixed(0)} s after the telegraph rang, at the engines ${((o1.at - S.T0)).toFixed(0)} s after; astern ${astern(cm.w.W).toFixed(1)} min where the script alone left her ${astern(base.whole.W).toFixed(1)}; passengers berthed forward woken ${(100 * wokenFwd(cm.st)).toFixed(0)} % against ${(100 * wokenFwd(base.none.st)).toFixed(0)} %` : 'no order was given');
+  must('  ... and nothing in the ship or the people differs before his order reaches the engines', !!o1 && dRec > kOrd && before(cm.st, o1.t) === before(base.none.st, o1.t), `the recordings first differ at row ${dRec} (his order is due in row ${kOrd}); events before his order: ${cm.st.events.filter(e => e.t < (o1 ? o1.t : 0)).length}, the same in both nights`);
+  // 4. an ordered night is its seed and its log
+  const again = S.watch('astern', { log: cm.w.sim.night.log }), re = night(again, 1912, { conn: true, bridgeMind: CONN['the master countermands'] });
+  must('  ... and the ordered night is its seed and its log: the watch replayed from its log alone gives the same recording and the same people', firstDiff(again.W, cm.w.W) === -1 && X.fingerprint(re) === X.fingerprint(cm.st) && N.fingerprint(again.sim) === N.fingerprint(cm.w.sim), `${cm.w.sim.night.log.length} orders in the watch's log; the people ${X.fingerprint(re)} against ${X.fingerprint(cm.st)}; the watch ${N.fingerprint(again.sim)} against ${N.fingerprint(cm.w.sim)}`);
+  // 5. the ice: what twenty seconds are worth (one seed, stand-ins, nothing fitted)
+  const quick = lived('ice', 'her head to port, at once'), slow = lived('ice', 'her head to port');
+  note('the same wheel order at the lookout\'s call and 20.5 s after it', `at once: ${N.verdict(quick.w.sim)}, ${X.counts(quick.st).boats} leave in boats; after 20.5 s: ${N.verdict(slow.w.sim).split(',')[0]}, ${X.counts(slow.st).boats} leave in boats, ${X.counts(slow.st).down + X.counts(slow.st).lost} lost`);
+}
+
 // 9e. words by a writer and a picker: the line may not say more than the claim holds
 {
   const Wd = require('../crowd/words.js'), stew = { crew: true, cls: 3, man: true, child: false }, lady = { crew: false, cls: 0, man: false, child: false };

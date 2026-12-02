@@ -12,6 +12,12 @@
  *                                 the people also feel the engines' beat change and a shock, each by where they are; a
  *                                 fright with nothing behind it dies down (they are told it is nothing, go below again,
  *                                 turn in again); and the master, roused by his ship, comes to the bridge
+ *   recorder(sim, stepFn, tEnd, G, stations, watch)
+ *                                 the same recording made a row at a time: { W, need(k) }. create's opts.live takes it,
+ *                                 and the night is then recorded as it is lived. With opts.conn the bridge's seat has the
+ *                                 wheel and the engines: its answer may hold { ship: [{ type: 'helm' | 'telegraph', value }] },
+ *                                 each order kept in st.orders and handed to opts.port(order), the caller's, which gives
+ *                                 it to the watch through the watch's own log. The people's code holds no sim
  *   population(G, seed, opts)     2,201 synthetic people: class or crew department, sex, child, party, berth, awake or not
  *   create(G, W, pop, opts)       a night's state;  step(st);  run(st, tEnd). opts.boats: the boats reader
  *                                 (core/readers/people.js), whose own handling of the boats then takes the people who
@@ -92,6 +98,7 @@
     wakeBell: 1 / 45,        // per s, for 90 s: an engine order rings the telegraph on the bridge, heard there and in the officers' quarters
     turnIn: 1 / 300,         // per s: someone woken in the night, calm again and in their berth, goes back to sleep
     onHisWord: 1 / 60,       // per s: the order to the boats once the designer has said she is going
+    connLag: 20,             // s: from the bridge's seat answering to its order reaching the wheel or the telegraph, where the answer names no time of its own
     sustain: 180,            // s: on a watch a slope counts with people as it lasts (a heel that comes and goes convinces nobody)
     reckon: 120,             // s: the designer's sums, once he is told what is flooded
     waitDesigner: 900,       // s: how long the bridge holds the boats for his word before it goes by its own count
@@ -185,25 +192,34 @@
   }
 
   // ---------------------------------------------------------------- the physical night, recorded
-  function record(sim, stepFn, tEnd, G, stations, watch) {
+  // The recording is made a row at a time, on demand: need(k) carries the model to tick k and writes every row up to it.
+  // The people's step reads only its own tick's row, never one ahead, so a night can be recorded as it is lived
+  // (create's opts.live), and an order the people's bridge gives at tick k reaches the ship before row k + 1 is written.
+  // W itself stays plain data. Until the night's end is met, W.rows is the room it was given and W.founderK is -1.
+  function recorder(sim, stepFn, tEnd, G, stations, watch) {
     const rows = Math.floor(tEnd / DT) + 1, n = G.n;
     const depth = new Float32Array(rows * n), trim = new Float32Array(rows), list = new Float32Array(rows), light = new Float32Array(rows);
     const buf = new Float64Array(n), NB = stations ? stations.length : 0, drop = new Float32Array(rows * NB);
-    const cue = watch ? { rev: new Float32Array(rows), kn: new Float32Array(rows), jolt: new Float32Array(rows), swing: new Float32Array(rows), joltZone: new Int8Array(rows), steam: new Float32Array(rows), orders: new Int16Array(rows), warned: new Uint8Array(rows) } : null;
+    const cue = watch ? { rev: new Float32Array(rows), kn: new Float32Array(rows), jolt: new Float32Array(rows), swing: new Float32Array(rows), joltZone: new Int8Array(rows), steam: new Float32Array(rows), orders: new Int16Array(rows), warned: new Uint8Array(rows), tel: new Int8Array(rows), wheel: new Float32Array(rows), clear: new Uint8Array(rows), bells: new Float32Array(rows) } : null;
     const done = () => sim.foundered || !!(watch && watch.over && watch.over(sim));
-    let founderK = -1, k = 0;
-    for (; k < rows; k++) {
-      while (sim.t < k * DT - 1e-9 && !done()) stepFn(sim);
-      if (done()) { founderK = k; break; }
-      if (cue) { const c = watch.cues(sim); cue.rev[k] = c.rev; cue.kn[k] = c.kn; cue.jolt[k] = c.jolt; cue.swing[k] = c.swing || 0; cue.joltZone[k] = c.joltZone; cue.steam[k] = c.steam; cue.orders[k] = c.orders; cue.warned[k] = c.warned ? 1 : 0; }
-      R.waterOf(sim, null, buf);
-      for (let a = 0; a < n; a++) { const d = G.foot[a] > 0 ? buf[a] / G.foot[a] : 0; depth[k * n + a] = d > G.high[a] ? G.high[a] : d; }
-      trim[k] = sim.pitch * 180 / Math.PI; list[k] = sim.roll * 180 / Math.PI;
-      light[k] = sim.plant ? sim.plant.lights : 1;
-      if (NB) { const F = C.frameOf(sim); for (let b = 0; b < NB; b++) drop[k * NB + b] = C.worldZ(F, stations[b].x, stations[b].y, stations[b].z); }
-    }
-    return { dt: DT, n, rows: founderK >= 0 ? founderK : rows, depth, trim, list, light, drop, NB, cue, founderK, tEnd: (founderK >= 0 ? founderK : rows - 1) * DT };
+    const W = { dt: DT, n, rows, depth, trim, list, light, drop, NB, cue, founderK: -1, tEnd: (rows - 1) * DT };
+    let k = 0;
+    const need = (kTo) => {
+      for (; k < rows && k <= kTo && W.founderK < 0; k++) {
+        while (sim.t < k * DT - 1e-9 && !done()) stepFn(sim);
+        if (done()) { W.founderK = k; W.rows = k; W.tEnd = k * DT; break; }
+        if (cue) { const c = watch.cues(sim); cue.rev[k] = c.rev; cue.kn[k] = c.kn; cue.jolt[k] = c.jolt; cue.swing[k] = c.swing || 0; cue.joltZone[k] = c.joltZone; cue.steam[k] = c.steam; cue.orders[k] = c.orders; cue.warned[k] = c.warned ? 1 : 0; cue.tel[k] = c.tel || 0; cue.wheel[k] = c.wheel || 0; cue.clear[k] = c.clear ? 1 : 0; cue.bells[k] = c.bells || 0; }
+        R.waterOf(sim, null, buf);
+        for (let a = 0; a < n; a++) { const d = G.foot[a] > 0 ? buf[a] / G.foot[a] : 0; depth[k * n + a] = d > G.high[a] ? G.high[a] : d; }
+        trim[k] = sim.pitch * 180 / Math.PI; list[k] = sim.roll * 180 / Math.PI;
+        light[k] = sim.plant ? sim.plant.lights : 1;
+        if (NB) { const F = C.frameOf(sim); for (let b = 0; b < NB; b++) drop[k * NB + b] = C.worldZ(F, stations[b].x, stations[b].y, stations[b].z); }
+      }
+    };
+    return { W, need };
   }
+  // the whole night recorded at once: the recorder run to its end
+  function record(sim, stepFn, tEnd, G, stations, watch) { const r = recorder(sim, stepFn, tEnd, G, stations, watch); r.need(Infinity); return r.W; }
 
   // ---------------------------------------------------------------- the people [every share and place a bet]
   function population(G, seed, opts) {
@@ -271,6 +287,7 @@
       dwell: new Float64Array(N), prep: new Float64Array(N), ready: new Uint8Array(N), idx: new Int32Array(N), due: new Float64Array(N).fill(-1), leftAlone: new Uint8Array(N), route: new Array(N).fill(null),
       events: [], decisions: [], overrides: opts.overrides || null, law: opts.law || null, minds: opts.minds || null, budget: opts.budget || 0, asked: 0,
       bridge: { known: new Float64Array(16).fill(-1), cf: new Float64Array(16), S: 0, hands: -1, call: -1, abandon: -1, grew: -1, H: [0, 0, 0, 0], cnt: [0, 0, 0, 0], lastEv: -1, sound: -1, soundBack: -1, master: -1, dz: 0, dCall: -1, dSent: -1, dKey: null, dDue: -1, verdict: null, verdicts: [], asks: 0, vkey: '', pol: null },
+      rec: opts.live || null, conn: !!opts.conn, port: opts.port || null, orders: [],
       designer: opts.designer || null, bridgeMind: opts.bridgeMind || null, bridgeAnswers: [], inspected: new Uint8Array(N), tFelt: new Float64Array(N).fill(-1e9), told: new Float64Array(N).fill(-1e9), ordersSeen: 0, orderT: -1e9,
       version: 0, blocked: new Uint8Array(G.n), fields: new Map(), dcount: new Map(), edgeUse: new Map(),
       agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
@@ -411,6 +428,7 @@
 
   function step(st) {
     const G = st.G, W = st.W, Pm = st.P, N = st.N, pop = st.pop, g = st.agg;
+    if (st.rec) st.rec.need(st.k);                  // a night recorded as it is lived: this tick's row is written now
     const row = st.k < W.rows ? st.k : W.rows - 1;
     st.t = st.k * DT;
     const gone = W.founderK >= 0 && st.k >= W.founderK;
@@ -427,6 +445,7 @@
       if (st.tiltS === undefined) st.tiltS = 0;
       st.tiltS += (tilt - st.tiltS) * DT / Pm.sustain;
       shock = W.cue.jolt[row]; shockZ = W.cue.joltZone[row]; st.beat = beat; st.rev = rev;
+      if (shock && st.conn && st.struck === undefined) st.struck = st.t;   // the bridge feels her strike
       if (W.cue.orders[row] !== st.ordersSeen) { st.ordersSeen = W.cue.orders[row]; st.orderT = st.t; }   // the telegraph rings, or the wheel goes over
     }
     // the beat is felt most aft and low, over the engines and the shafts, and soonest by a seaman [bets]; a shock by how
@@ -721,7 +740,9 @@
     const S = nz + (B.grew >= 0 && st.t - B.grew < 600 && nz > 1 ? 0.5 : 0) + (tilt > 5 ? 2 : tilt > 2 ? 1 : 0);
     B.S = S;
     const rowB = st.k < st.W.rows ? st.k : st.W.rows - 1, odd = !!st.W.cue && st.W.cue.orders[rowB] > 0 && !st.W.cue.warned[rowB] && nz === 0;   // the wheel or the engines ordered, with no ice called and no water known
-    if (S <= 0 && !odd && B.master < 0) return;
+    const ice = st.conn && !!st.W.cue && !!st.W.cue.warned[rowB];   // with the conn, the lookout's call of ice is something the bridge knows
+    const clr = ice && !!st.W.cue.clear[rowB];       // and that it is passed, or that she lies stopped by it
+    if (S <= 0 && !odd && B.master < 0 && !ice) return;
     let past = (nz > 0 && bow ? nz - Pm.safeBow : best - Pm.safeAny) + (tilt > 10 ? 1 : 0);   // how far past what she is built to bear, by the bridge's own count
     let vtag = '';
     if (st.designer && st.pop.designer >= 0) {
@@ -753,12 +774,25 @@
     // passing a mark, an order given, a sounding out or back), and answers with standing orders: how urgently to give
     // each order not yet given, until its view changes again. With no mind in the seat the law answers.
     const grow = B.grew >= 0 && st.t - B.grew < 600 && nz > 1 ? 1 : 0, band = tilt > 10 ? 3 : tilt > 5 ? 2 : tilt > 2 ? 1 : 0;
-    const vkey = nz + '.' + best + '.' + (bow ? 1 : 0) + '.' + grow + '.' + band + '.' + (B.hands >= 0 ? 1 : 0) + (B.call >= 0 ? 1 : 0) + (B.abandon >= 0 ? 1 : 0) + '.' + (B.sound < 0 ? 0 : B.soundBack < 0 ? 1 : 2) + (odd ? '.odd' : '') + (B.master >= 0 ? '.m' : '') + vtag;
+    const vkey = nz + '.' + best + '.' + (bow ? 1 : 0) + '.' + grow + '.' + band + '.' + (B.hands >= 0 ? 1 : 0) + (B.call >= 0 ? 1 : 0) + (B.abandon >= 0 ? 1 : 0) + '.' + (B.sound < 0 ? 0 : B.soundBack < 0 ? 1 : 2) + (odd ? '.odd' : '') + (B.master >= 0 ? '.m' : '') + vtag + (ice ? '.ice' : '') + (clr ? '.clr' : '') + (st.conn && st.struck !== undefined ? '.hit' : '');
     if (vkey !== B.vkey) {
       B.vkey = vkey; B.asks++;
       if (st.bridgeMind) {
-        B.pol = st.bridgeMind({ nz, run: best, bowOnly: bow && nz > 0, growing: grow === 1, tilt, S, past, hands: B.hands >= 0, call: B.call >= 0, abandon: B.abandon >= 0, sounding: B.sound < 0 ? 'none' : B.soundBack < 0 ? 'out' : 'back', unexplainedOrder: odd, masterOnBridge: B.master >= 0, designer: !st.designer ? 'none' : B.dz === 0 ? 'not sent for' : B.dz === 1 ? 'sent for' : 'on the bridge', verdict: vtag === '.vf' ? { floats: true } : vtag === '.vg' ? { floats: false, minutes: B.verdict.minutes } : null, view: bridgeView(st) }) || null;
+        const cq = st.W.cue, conn = st.conn && cq ? { iceCalled: ice, iceCalledAgo: ice ? cq.bells[rowB] : null, icePassed: clr, struck: st.struck !== undefined, engines: cq.tel[rowB] > 0 ? 'ahead' : cq.tel[rowB] < 0 ? 'astern' : 'stopped', wheel: cq.wheel[rowB], making: cq.kn[rowB] } : null;   // what the bridge's own telegraph and wheel stand at, and her speed
+        B.pol = st.bridgeMind({ conn, nz, run: best, bowOnly: bow && nz > 0, growing: grow === 1, tilt, S, past, hands: B.hands >= 0, call: B.call >= 0, abandon: B.abandon >= 0, sounding: B.sound < 0 ? 'none' : B.soundBack < 0 ? 'out' : 'back', unexplainedOrder: odd, masterOnBridge: B.master >= 0, designer: !st.designer ? 'none' : B.dz === 0 ? 'not sent for' : B.dz === 1 ? 'sent for' : 'on the bridge', verdict: vtag === '.vf' ? { floats: true } : vtag === '.vg' ? { floats: false, minutes: B.verdict.minutes } : null, view: bridgeView(st) }) || null;
         st.bridgeAnswers.push({ t: st.t, key: vkey, answer: B.pol });
+        // The conn: the seat's orders to the wheel and the engines ({ ship: [{ type: 'helm' | 'telegraph', value, arg }] }),
+        // each due Pm.connLag seconds on, or after its own { after }; one to the wheel or to the engines while another is
+        // still on its way is not given. They leave here as plain data; the port (the caller's, which holds the watch) gives each to the
+        // ship through the watch's own log, so that the ship answers and the night is still its seed and its log
+        if (B.pol && B.pol.ship && st.conn) for (const o of B.pol.ship) if (o && (o.type === 'helm' || o.type === 'telegraph')) {
+          const wh = o.when === 'touch' ? 'touch' : null, af = o.after === undefined ? (wh ? 0 : Pm.connLag) : Math.max(0, o.after);   // { when: 'touch' }: a standing order for the moment she strikes
+          if (st.orders.some(q => q.type === o.type && (wh ? q.when === wh && q.value === o.value && q.after === af : !q.when && q.at > st.t))) continue;
+          const ord = { t: st.t, k: st.k, at: wh ? null : st.t + af, when: wh, after: af, type: o.type, value: o.value, arg: o.arg };
+          st.orders.push(ord);
+          B.lastEv = ev(st, o.type === 'helm' ? 'the bridge: the wheel' : 'the bridge: to the engines', -1, B.lastEv, o.value);
+          if (st.port) st.port(ord);
+        }
         if (B.pol && st.boats) {
           const Pb = st.boats; let ch = false;
           if (B.pol.rule) for (const sd of ['S', 'P']) if (B.pol.rule[sd] && Pb.rule[sd] !== B.pol.rule[sd]) { Pb.rule[sd] = B.pol.rule[sd]; ch = true; }
@@ -877,7 +911,8 @@
     return { who: 'the officer in command, on the bridge of a large passenger steamer at night', reports: known, slope: (st.tilt || 0) > 1 ? 'the inclinometer shows ' + st.tilt.toFixed(0) + ' degrees from where she lay' : 'she lies as she did', menAtHand: at, given: [B.hands >= 0 ? 'all hands called' : null, B.call >= 0 ? 'passengers called to the boat deck' : null, B.abandon >= 0 ? 'abandon ship ordered' : null].filter(Boolean) };
   }
 
-  function run(st, tEnd) { const kEnd = Math.floor(tEnd / DT); while (st.k <= kEnd) step(st); return st; }
+  // a night recorded as it is lived ends one tick after her end is met, as a recorded night run to W.tEnd + DT does
+  function run(st, tEnd) { const kEnd = Math.floor(tEnd / DT); while (st.k <= kEnd && !(st.rec && st.W.founderK >= 0 && st.k > st.W.founderK + 1)) step(st); return st; }
 
   // ---------------------------------------------------------------- readouts
   function counts(st) {
@@ -900,5 +935,5 @@
   function fates(st) { const f = new Float64Array(st.N * 2); for (let i = 0; i < st.N; i++) { f[2 * i] = st.status[i] === 1 ? 1 : st.status[i] === 3 ? 3 : st.tUp[i] >= 0 ? 2 : 0; f[2 * i + 1] = st.status[i] === 1 ? st.tLost[i] : st.status[i] === 3 ? st.tBoat[i] : st.tUp[i] >= 0 ? st.tUp[i] : 0; } return f; }
   function differ(a, b, slack) { let n = 0; for (let i = 0; i < a.length / 2; i++) if (a[2 * i] !== b[2 * i] || Math.abs(a[2 * i + 1] - b[2 * i + 1]) > (slack || 300)) n++; return n; }
 
-  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
+  return { DT, FL, ROLE, ROLE_NAME, INT, seatKey, seatView, seatText, bridgeView, NS, S_CALL, S_ABAN, HELD, PLACE, say, alarmOf, learn, merge, P, NET, netRates, lawRates, bridgeRates, boardRate, quarter, u01, ground, record, recorder, population, create, step, run, counts, fingerprint, fates, differ, depthAt };
 });
