@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
-  "built": "2026-12-02T03:52:50.709Z",
-  "builtFromCommit": "de9ce51",
+  "built": "2026-12-02T05:22:10.939Z",
+  "builtFromCommit": "75b5b62",
   "sourcesCommitted": false,
-  "app": "app.e64d7c1ebe.js",
+  "app": "app.b5fa061f8f.js",
   "worker": "forecast-worker.6b262eaf6d.js",
-  "styles": "styles.eedbce016f.css",
+  "styles": "styles.6c73cfc119.css",
   "rooms": "rooms.94984e0466.json",
   "home": "https://bochen.xyz/titanic/"
 }

@@ -11,9 +11,10 @@
  *   pick(cands, ctx, picker)     one line. picker(request) may be any mind (Jev: the candidates are a choice's options);
  *                                with none, a rule: the speaker's own register, short when hurried, then a keyed draw
  *   request(view, cands)         what a picking mind would be sent: the seat's view as the state, the lines as options
+ *   turn(kind, x, f)             a turn of the engine's own (an 'asks', an 'is answered') as an act about a claim
  *
  * ctx: { speaker: { crew, cls (0 first, 1 second, 2 third; crew: 3), man, child }, listener: the same,
- *        claim: { subject: 'water' | 'call' | 'abandon' | 'engines' | 'none', place, how, sure, rem }, hurry: 0..1 }
+ *        claim: { subject: 'water' | 'call' | 'abandon' | 'engines' | 'source' | 'order' | 'none', place, how, sure, rem }, hurry: 0..1 }
  * Every line is [appearance]: the claim underneath is the truth of what was said.
  */
 (function (root, factory) {
@@ -29,7 +30,7 @@
     if (sp.crew && !li.crew) return li.man ? (li.cls === 2 ? ['', 'mate', 'sir'] : ['sir', '', 'sir']) : (li.cls === 2 ? ['', 'missus', "ma'am"] : ["ma'am", 'madam', '']);
     if (!sp.crew && li.crew) return ['steward', '', 'my man'];
     if (sp.crew && li.crew) return ['', 'mate', 'sir'];
-    return sp.cls === 2 ? ['', 'mate', 'friend'] : ['', 'my dear fellow', ''];
+    return sp.cls === 2 ? ['', 'mate', 'friend'] : !li.man ? ['', 'madam', ''] : sp.man ? ['', 'my dear fellow', ''] : ['', 'sir', ''];
   }
   // frames: [text, rem asserted, sure asserted, who may say it ('c' crew, 'p' passenger, 'a' any), plain speech]
   const F = {
@@ -43,6 +44,12 @@
       engines: [
         ['The engines have {how}.', 0, 0.9, 'a', 0], ['Do you feel it{,a}? The engines have {how}.', 0, 0.9, 'a', 0], ["She's {how2}{,a}. You can feel it in the deck.", 0, 0.9, 'a', 1], ['Something has changed below. The beat is different.', 0, 0.6, 'a', 0], ['I felt the engines change{,a}. I do not know why.', 0, 0.7, 'a', 0],
       ],
+      // where an order was had from, said by one asked (crowd.js, P.asking). rem 1: from the bridge's own men; 2: from one who had it from them, or farther
+      source: [
+        ['From the captain.', 1, 0.9, 'a', 0], ["From an officer{,a}. It is the captain's order.", 1, 0.9, 'a', 0], ['One of the officers gave it out{,a}.', 1, 0.85, 'a', 0], ['Officer said so himself{,a}.', 1, 0.85, 'a', 1],
+        ['From the captain. The stewards are going round with it.', 2, 0.85, 'a', 0], ["My steward told me{,a}: captain's orders.", 2, 0.85, 'a', 0], ['The stewards are knocking at every door{,a}. It is orders.', 2, 0.8, 'a', 0], ["Steward's been round{,a}. It's orders, right enough.", 2, 0.8, 'a', 1], ['A steward told me so{,a}, not five minutes ago.', 2, 0.8, 'a', 0],
+        ['I had it from a gentleman who had it from his steward.', 2, 0.6, 'a', 0], ['Everyone is saying so{,a}.', 2, 0.4, 'a', 0], ['It is what I heard{,a}. I could not tell you who gave it.', 2, 0.3, 'a', 0], ["Don't know{,a}. It's what they're all saying.", 2, 0.3, 'a', 1], ['I cannot say{,a}. People are going up.', 2, 0.2, 'a', 0],
+      ],
     },
     ask: {
       engines: [
@@ -50,12 +57,32 @@
         ['Are we stopping here{,a}?', 0, 0.5, 'p', 0], ["What's up{,a}? She don't sound right.", 0, 0.6, 'p', 1], ['{A,} can you tell me what has happened?', 0, 0.3, 'p', 0], ['Has something gone wrong below{,a}?', 0, 0.5, 'p', 0], ['Do you know why the engines have {how}{,a}?', 0, 0.9, 'p', 0],
         ['Ought we to be worried{,a}?', 0, 0.3, 'p', 0], ['Forgive me{,a}, but is this usual?', 0, 0.3, 'p', 0],
       ],
+      // to a passenger who has just given an order: where had he it? (Mrs Ryerson's question, US Senate Inquiry, Day 16)
+      source: [
+        ['Where did you get those orders{,a}?', 2, 0.1, 'a', 0], ['Who told you so{,a}?', 2, 0.1, 'a', 0], ['By whose order{,a}?', 2, 0.1, 'a', 0], ['Is that an order{,a}, or only talk?', 2, 0.1, 'a', 0], ['Who says so{,a}?', 2, 0.1, 'a', 1], ['Did a steward tell you that{,a}?', 2, 0.1, 'a', 0],
+        ['Have you that from the officers{,a}?', 2, 0.1, 'a', 0], ["Who's give that order, then?", 2, 0.1, 'a', 1], ['Are you sure of it{,a}? Who gave the order?', 2, 0.1, 'a', 0], ['On whose word{,a}?', 2, 0.1, 'a', 0], ['Is that from the captain{,a}?', 2, 0.1, 'a', 0], ['Where did you hear that{,a}?', 2, 0.1, 'a', 0],
+      ],
+      // to a crewman, by someone uneasy who does not know why: what is the matter?
+      matter: [
+        ['What has happened{,a}?', 2, 0.1, 'a', 0], ['Is anything wrong{,a}?', 2, 0.1, 'a', 0], ['What is the matter{,a}?', 2, 0.1, 'a', 0], ["What's up{,a}?", 2, 0.1, 'a', 1], ['{A,} is anything the matter?', 2, 0.1, 'a', 0], ['Is there any danger{,a}?', 2, 0.1, 'a', 0],
+        ['Has she struck something{,a}?', 2, 0.2, 'a', 0], ['What was that{,a}? Something woke me.', 2, 0.1, 'p', 0], ['Is it anything serious{,a}?', 2, 0.1, 'a', 0], ["What's it all about{,a}?", 2, 0.1, 'a', 1], ['Do you know what has happened{,a}?', 2, 0.1, 'a', 0], ['{A,} why is everyone about?', 2, 0.1, 'p', 0],
+      ],
+      // to a crewman, by someone who holds an order on hearsay: is there such an order?
+      order: [
+        ['Is it true we are to go up on deck{,a}?', 2, 0.1, 'p', 0], ['They say we are to put on lifebelts{,a}. Is that an order?', 2, 0.1, 'p', 0], ['Have you had any orders{,a}?', 2, 0.1, 'p', 0], ['Is there an order to go up{,a}?', 2, 0.1, 'p', 0], ["Is it right what they're saying{,a}, about the lifebelts?", 2, 0.1, 'p', 1], ['{A,} are we to go on deck?', 2, 0.1, 'p', 0],
+        ["Someone says it is the captain's order to go up{,a}. Is it so?", 2, 0.1, 'p', 0], ['Ought we to dress and go up{,a}?', 2, 0.1, 'p', 0], ['Have any orders come down{,a}?', 2, 0.1, 'p', 0], ['Are we wanted up top{,a}?', 2, 0.1, 'p', 1], ['{A,} is there any order for the passengers?', 2, 0.1, 'p', 0], ['Must we go up{,a}? I was told so just now.', 2, 0.1, 'p', 0],
+      ],
       none: [
         ['Is it serious{,a}?', 2, 0.1, 'a', 0], ['What has happened{,a}?', 2, 0.1, 'a', 0], ['Is there any danger{,a}?', 2, 0.1, 'a', 0], ["What's it all about{,a}?", 2, 0.1, 'a', 1], ['{A,} what are we to do?', 2, 0.1, 'a', 0], ['Do you know anything{,a}?', 2, 0.1, 'a', 0],
         ['Has she struck something{,a}?', 2, 0.2, 'a', 0], ['Is it true what they are saying{,a}?', 2, 0.2, 'a', 0], ['Must we really go up{,a}? It is bitterly cold.', 2, 0.1, 'p', 0], ['How bad is it{,a}? Tell me plainly.', 2, 0.1, 'a', 0], ['Where are we to go{,a}?', 2, 0.1, 'a', 0], ["Is she all right{,a}? Only I've the children.", 2, 0.1, 'p', 1],
       ],
     },
     reassure: {
+      // a crewman asked whether there is an order, who holds none
+      order: [
+        ['I have had no such order{,a}.', 2, 0.1, 'c', 0], ['No orders have come down{,a}. I should have had them.', 2, 0.1, 'c', 0], ['Nobody has told me so{,a}, and I should know.', 2, 0.1, 'c', 0], ["First I've heard of it{,a}. You stay where it's warm.", 2, 0.1, 'c', 1], ['There is no order that I know of{,a}.', 2, 0.1, 'c', 0], ['If there were such an order I should be the one to bring it{,a}.', 2, 0.1, 'c', 0],
+        ['I will knock the moment there are any orders{,a}.', 2, 0.1, 'c', 0], ['Not that I have heard{,a}. I should go back to your room.', 2, 0.1, 'c', 0], ["There's no orders{,a}. Somebody's been talking.", 2, 0.1, 'c', 1], ['I know of no order{,a}. I will ask, and come to you.', 2, 0.1, 'c', 0], ['None has reached me{,a}. I should not disturb yourself.', 2, 0.1, 'c', 0], ['No order has been given out{,a}, I assure you.', 2, 0.1, 'c', 0],
+      ],
       none: [
         ['Nothing to worry about{,a}.', 2, 0.1, 'c', 0], ['I know of nothing wrong{,a}. I should go back to bed.', 2, 0.1, 'c', 0], ['No orders have come down{,a}; it will be nothing.', 2, 0.1, 'c', 0], ["Engineers' business, I expect{,a}. Nothing for the passengers.", 2, 0.1, 'c', 0],
         ["It's nothing{,a}. They'll have her right directly.", 2, 0.1, 'c', 1], ['I have heard nothing{,a}, and I should have heard.', 2, 0.1, 'c', 0], ['You may turn in again{,a}. If there were anything I would knock.', 2, 0.1, 'c', 0], ['Some small thing with the machinery{,a}. It often happens.', 2, 0.2, 'c', 0],
@@ -136,5 +163,19 @@
     });
     return best;
   }
-  return { candidates, guard, pick, request, ACTS: Object.keys(F) };
+  // A turn of the engine's (crowd/crowd.js, P.asking: the events 'asks', 'is answered', 'is told it is nothing', with
+  // their typed x) as an act about a claim, for a writer. Plain data in, plain data out: it reads nothing of the engine.
+  //   turn(kind, x, f)   f: { otherCrew: the one asked or answering is crew; engines: [how, how2] when the engines' beat
+  //                      has lately changed, else null; place(z): a compartment's name }
+  //   returns { act, claim, by: 'self' | 'other' } (who speaks: the person whose event it is, or the other), or null
+  function turn(kind, x, f) {
+    f = f || {}; x = x || {};
+    if (kind === 'asks') return { by: 'self', act: 'ask', claim: x.s >= 16 ? { subject: f.otherCrew ? 'order' : 'source' } : f.engines ? { subject: 'engines', how: f.engines[0], how2: f.engines[1], sure: 0.9, rem: 0 } : { subject: 'matter' } };
+    if (kind === 'is told it is nothing') return { by: 'other', act: 'reassure', claim: { subject: x.s >= 16 ? 'order' : 'none' } };
+    if (kind !== 'is answered') return null;
+    if (x.kind === 'order' && f.otherCrew) return { by: 'other', act: 'order', claim: { subject: x.s === 17 ? 'abandon' : 'call', sure: x.sure, rem: x.rem } };
+    if (x.s >= 16) return { by: 'other', act: 'tell', claim: { subject: 'source', sure: x.sure, rem: x.rem } };
+    return { by: 'other', act: 'tell', claim: { subject: 'water', place: f.place ? f.place(x.s) : 'her', sure: x.sure, rem: x.rem } };
+  }
+  return { candidates, guard, pick, request, turn, ACTS: Object.keys(F) };
 });

@@ -80,7 +80,7 @@
   const want = (zones, obs) => wanted(zones, obs).map(([z, ar]) => begin(z, ar));
   function pump(n) { for (const job of Array.from(jobs.values())) { if (n <= 0) break; n -= work(job, n); } return jobs.size; }
   const FIT1912 = {
-    callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000,
+    callOnWord: 1, boatsFirst: 4, reckon: 980, waitDesigner: 3000,   // reckon: 900 until v17, whose people (the record's own, where her cabins were) bring the bridge its first word about a minute sooner
     // who is awake and who is on deck (v16; the record: docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md).
     // Four mechanisms, each the record's, and no number searched for:
     //   nobody was woken by her list (tiltWake: above any slope she has before her last minutes);
@@ -90,12 +90,21 @@
     //   the boats are uncovered on the designer's word, and the passengers are called once boats are cleared: they are
     //   called up to boats, not to an empty deck (uncoverOnWord, callFirst: any number from 3 to 14 gives the same night)
     tiltWake: 8, tiltSee: 2.7, sustain: 600, crewQuiet: 1, uncoverOnWord: 1, callFirst: 4,
+    // asking is an act (v17): a passenger given an order by a passenger asks where he had it, and takes it as the crew's
+    // word if he can name them ("Where did you get those orders?" "From the captain": Mrs Ryerson, US Senate Inquiry, Day 16)
+    asking: 1,
+    // class as geography (v17): her barriers are kept (crowd/plan.js), and a steward rouses his section on the bridge's
+    // order or on water in his own section, and not on word of water elsewhere
+    gates: 1, roundsOnOrder: 1,
     // the people at the boats (v15; node tools/calibrate_crowd.js, its table in the commit): the law for stepping forward to a
     // boat, fitted to the record boat by boat (when each of the eighteen was lowered and how many were in her:
     // core/readers/people.js, BOATS[i].rec). In words: on the order alone hardly anyone steps forward (two in a hundred
     // in an hour); her slope persuades between 2.7 and 3.9 degrees, where the boats reader's own fit has it; having seen
     // the water and a boat already gone count for little. Searched again after v16's mechanisms (the same basin)
-    boardBase: -12.125, boardSlope: 3.5, boardFrom: 2.66875, boardFull: 3.85625, boardSeen: 0.03125, boardGone: 0.25,
+    boardBase: -10.125, boardSlope: 3.875, boardFrom: 3.16875, boardFull: 4.04375, boardSeen: 0.125, boardGone: 0.5625,
   };
-  return { AREAS, designer, sumsFor, need, want, pump, pending: () => jobs.size, done: () => sums.size, FIT1912 };
+  // the fitted night's people (crowd.js, population's options): berthed where her cabins were (crowd/plan.js), the room
+  // stewards with their sections (v17)
+  const POP1912 = { berths: 1 };
+  return { AREAS, designer, sumsFor, need, want, pump, pending: () => jobs.size, done: () => sums.size, FIT1912, POP1912 };
 });
