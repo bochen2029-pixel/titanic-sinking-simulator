@@ -26,6 +26,15 @@ A living file on the branch `release/0.4.0`. Whoever works the release updates i
 | 7 | The public tree: the six papers reworded, the tree and the zip scanned for names and this machine's paths, one commit on `C:\Titanic_Sim` main, the tag `v0.4.0`, the push, `gh release create` with the zip, its checksum and the guide. The scripts of 24 November: `C:\Titanic_Sim\_archive\2026-11-24_drive_0.3.0\publish_tools` | not begun; needs Bo's word |
 | 8 | The site's deploy (`npm run deploy`), if wanted the same day | not begun; needs Bo's word |
 
+## The public main moved once, by words only (2026-12-01, 23:30)
+
+On Bo's word ("update my github description"), `C:\Titanic_Sim` main and GitHub are at `05c271d`: one commit after
+`cacf21c`, the README alone, a section "In preparation for 0.4.0: the people aboard" before "What is modelled, and what
+is not". It says the people are not yet in the download or on the page, gives no figure of the fitted night, and names
+no file that the public tree lacks. The short description in the repository's About box was left as it is (it is true of
+0.3.0). **At step 7 that section goes:** this branch's README has the real one ("The people aboard (an experiment)"), so
+when the public tree is laid on `05c271d` the README is this branch's, whole.
+
 ## The guide's part of step 4 is being written elsewhere
 
 Since 2026-12-01, 23:10: a subagent writes User Guide 1.16 in `C:\temp\titanic-guide`, the branch `guide/0.4.0`, a third
