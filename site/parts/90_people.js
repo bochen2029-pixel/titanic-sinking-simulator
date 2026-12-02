@@ -72,10 +72,16 @@
   // ---------------------------------------------------------------- where a point stands [appearance]
   function spot(i, a, out, j) {
     const G = P.G, zn = P.ship.zones[G.zone[a]], f = G.fl[a], u = X.u01(SEED, i, 40, a), v = X.u01(SEED, i, 41, a);
-    const x = zn.xa + 1 + u * Math.max(0.5, zn.len - 2);
-    let z = f === 0 ? zn.floor : C.deckZ(X.FL[f], x); if (!(z > -50 && z < 80)) z = 8.763 + (f - 1) * 2.8;
-    const hb = C.halfBreadth(x, z + 1, P.ship.hull), y = (G.side[a] === 0 ? 1 : -1) * (0.5 + v * Math.max(0.3, hb - 1.6));
-    out[j] = x; out[j + 1] = z + (P.st.awake[i] ? 1.6 : 0.5); out[j + 2] = -y;   // three's local frame: (x, z, -y)
+    let x = zn.xa + 1 + u * Math.max(0.5, zn.len - 2);
+    const zAt = (xx) => { const q = f === 0 ? zn.floor : C.deckZ(X.FL[f], xx); return q > -50 && q < 80 ? q : 8.763 + (f - 1) * 2.8; };
+    // at her fine ends a deck's compartment reaches past her plating low down: the point is walked towards amidships
+    // (the compartment's end nearer it) until she is wide enough there to stand in
+    const inner = Math.abs(zn.xa) < Math.abs(zn.xf) ? zn.xa + 0.5 : zn.xf - 0.5, x0 = x;
+    for (let s = 1; s <= 10 && C.halfBreadth(x, zAt(x) + (P.st.awake[i] ? 1.6 : 0.5), P.ship.hull) < 0.7; s++) x = x0 + (inner - x0) * s / 10;
+    const z = zAt(x);
+    // inside her shell at the height the point is drawn at (her ends are fine: a point never stands outside her plating)
+    const zz = z + (P.st.awake[i] ? 1.6 : 0.5), hb = C.halfBreadth(x, zz, P.ship.hull), y = (G.side[a] === 0 ? 1 : -1) * Math.min(0.5 + v * Math.max(0.3, hb - 1.6), Math.max(0.05, hb - 0.1));
+    out[j] = x; out[j + 1] = zz; out[j + 2] = -y;   // three's local frame: (x, z, -y)
   }
   function build() {
     const N = 2201, geo = new T3.BufferGeometry();
@@ -130,7 +136,7 @@
   A.crowd = {
     show, get shown() { return shown; },
     state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, fitted: P.fit, lag: lag(), waiting: P.waiting, bridge: { hands: P.st.bridge.hands, call: P.st.bridge.call, abandon: P.st.bridge.abandon }, uncover: P.st.boats ? P.st.boats.uncoverT : -1, sums: D ? [D.done(), D.pending()] : null, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
-    at: (i) => (P && pos ? { node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
+    at: (i) => (P && pos ? { gliding: Math.abs(pos[3 * i] - tgt[3 * i]) + Math.abs(pos[3 * i + 1] - tgt[3 * i + 1]) + Math.abs(pos[3 * i + 2] - tgt[3 * i + 2]) > 0.05, node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
   };
   if (S.sim) { if (A.renderer) build(); make(S.sim, null); }
 })();

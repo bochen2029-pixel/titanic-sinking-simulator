@@ -12853,7 +12853,10 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     sightR: 494,             // m: the range at which half of all lookouts, as he was that night, have seen the ice, closing at sightV [the model's own 1912 sighting in the watch's measure of range: night.rangeBells 494.3]
     sightV: 11.575,          // m/s: 22.5 knots
     sightN: 4,               // the chance per second of seeing it rises as (1 / range) to this power [bet]: a tenth see it by 925 m, nine tenths by 330 m
+    crewQuiet: 0,            // 1: the crew keep it from the passengers. A crewman who knows of water tells his own (and reports it), but until he holds the bridge's order he tells no passenger, and a passenger who asks him is told it is nothing (0: anyone alarmed tells anyone, as before)
     callOnWord: 0,           // 1: while the designer is sent for and has not spoken, the bridge holds the call to the passengers as it holds the boats, and gives it on his word that she is going (0: the law's own rate, as before)
+    uncoverOnWord: 0,        // 1: the boats are uncovered on the designer's word that she is going, before the passengers are called (0: on the call, as before)
+    callFirst: 0,            // the call to the passengers is not given before this many boats are uncovered and cleared: they are called up to boats, not to an empty deck (0: as before)
     boatsFirst: 0,           // the order to the boats is not given before this many boats are swung out: there must be boats to go to (0: as before)
     connLag: 20,             // s: from the bridge's seat answering to its order reaching the wheel or the telegraph, where the answer names no time of its own
     sustain: 180,            // s: on a watch a slope counts with people as it lasts (a heel that comes and goes convinces nobody)
@@ -13085,7 +13088,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
       rec: opts.live || null, conn: !!opts.conn, port: opts.port || null, orders: [],
       designer: opts.designer || null, bridgeMind: opts.bridgeMind || null, bridgeAnswers: [], inspected: new Uint8Array(N), tFelt: new Float64Array(N).fill(-1e9), told: new Float64Array(N).fill(-1e9), ordersSeen: 0, orderT: -1e9,
       version: 0, blocked: new Uint8Array(G.n), fields: new Map(), dcount: new Map(), edgeUse: new Map(),
-      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
+      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), tellP: new Int32Array(G.n), bestP: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
     };
     // whose dice: by default everyone draws from the night's seed; a study may give the passengers, the stewards, the
     // other crew and the bridge seeds of their own, to see whose chances the night's outcome hangs on
@@ -13267,15 +13270,17 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     // arrivals
     for (let i = 0; i < N; i++) if (st.moving[i] && st.arr[i] <= st.t && !st.status[i]) { st.node[i] = st.next[i]; st.moving[i] = 0; }
     // what each slab holds, as this tick began
-    g.cnt.fill(0); g.awake.fill(0); g.tellers.fill(0); g.best.fill(-1); g.up.fill(0); g.knock.fill(-1); g.asleep.fill(0); g.calm.fill(0);
+    g.cnt.fill(0); g.awake.fill(0); g.tellers.fill(0); g.best.fill(-1); g.tellP.fill(0); g.bestP.fill(-1); g.up.fill(0); g.knock.fill(-1); g.asleep.fill(0); g.calm.fill(0);
     for (let i = 0; i < N; i++) {
       if (st.status[i]) continue; const a = st.node[i];
       g.cnt[a]++;
       if (!st.awake[i]) { g.asleep[a]++; continue; }
       g.awake[a]++;
-      if (pop.role[i] >= ROLE.STEW && st.A[i] < 1.5) g.calm[a] = 1;   // a crewman here who knows of nothing wrong
+      if (pop.role[i] >= ROLE.STEW && (st.A[i] < 1.5 || (Pm.crewQuiet && !carries(st, i)))) g.calm[a] = 1;   // a crewman here who knows of nothing wrong (or, the crew keeping it to themselves, will say so)
       if (st.intent[i] === INT.UP) g.up[a]++;
-      { const ci = carries(st, i) ? 1 : 0; if (st.A[i] >= 2 || ci) { g.tellers[a]++; const b = g.best[a]; if (b < 0 || st.A[i] + 2 * ci > st.A[b] + 2 * (carries(st, b) ? 1 : 0)) g.best[a] = i; } }
+      { const ci = carries(st, i) ? 1 : 0; if (st.A[i] >= 2 || ci) { g.tellers[a]++; const b = g.best[a]; if (b < 0 || st.A[i] + 2 * ci > st.A[b] + 2 * (carries(st, b) ? 1 : 0)) g.best[a] = i;
+        // those a passenger hears: with the crew keeping it to themselves, not a crewman without the bridge's order
+        if (!(Pm.crewQuiet && pop.role[i] >= ROLE.STEW && !ci)) { g.tellP[a]++; const bp = g.bestP[a]; if (bp < 0 || st.A[i] + 2 * ci > st.A[bp] + 2 * (carries(st, bp) ? 1 : 0)) g.bestP[a] = i; } } }
       if ((st.intent[i] === INT.ROUNDS || st.intent[i] === INT.MESSAGE) && !st.moving[i] && st.dwell[i] > st.t && g.knock[a] < 0) g.knock[a] = i;
     }
     const x5 = [0, 0, 0, 0, 0], rates = [0, 0, 0];
@@ -13316,7 +13321,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
         if (st.A[i] >= 1 && st.A[i] < 2.5 && r <= ROLE.P3 && g.calm[a] && clock(st, i, 8, Pm.reassure)) { st.A[i] *= 0.5; st.told[i] = st.t; st.lastEv[i] = ev(st, 'is told it is nothing', i, st.lastEv[i]); }
       }
       // ---- what others give them
-      const T = g.tellers[a] - (st.A[i] >= 2 || carries(st, i) ? 1 : 0), b = g.best[a];
+      const quiet = Pm.crewQuiet && r <= ROLE.P3, T = (quiet ? g.tellP[a] : g.tellers[a]) - (st.A[i] >= 2 || carries(st, i) ? 1 : 0), b = quiet ? g.bestP[a] : g.best[a];
       if (T > 0 && b >= 0 && b !== i && clock(st, i, 5, Pm.talk * (T > 3 ? 3 : T))) {
         const crewTold = pop.role[b] >= ROLE.STEW, kap = Pm.flatTrust ? Pm.kCrew : pop.party[b] === pop.party[i] ? Pm.kParty : crewTold ? Pm.kCrew : Pm.kStranger;
         const had = carries(st, i);
@@ -13497,7 +13502,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   function board(st, i, bi) { if (i === undefined) { st.boatErr++; return; } st.queued[i] = 0; st.boatOf[i] = bi; st.status[i] = 3; st.tBoat[i] = st.t; ev(st, 'into a boat', i, st.lastEv[i] >= 0 ? st.lastEv[i] : st.bridge.lastEv, bi); }
   function boatsStep(st, row) {
     const Pb = st.boats, PB = st.PB, W = st.W, o = st.bobs, NB = W.NB;
-    if (Pb.uncoverT < 0 && st.bridge.call >= 0) { Pb.uncoverT = st.t; Pb.uncoverBy = 'officers'; ev(st, 'the boats are uncovered', -1, st.bridge.lastEv); }
+    if (Pb.uncoverT < 0 && (st.bridge.call >= 0 || (st.P.uncoverOnWord && st.bridge.verdict && !st.bridge.verdict.floats))) { Pb.uncoverT = st.t; Pb.uncoverBy = 'officers'; ev(st, 'the boats are uncovered', -1, st.bridge.lastEv); }
     if (Pb.callT < 0 && st.bridge.abandon >= 0) Pb.callT = st.t;
     o.t = st.t; o.trim = W.trim[row]; o.list = W.list[row]; o.light = W.light[row] > 0;
     for (let b = 0; b < NB; b++) o.drop[b] = W.drop[row * NB + b];
@@ -13605,7 +13610,8 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
     const fire = (j, rate) => { B.H[j] += rate * DT; const E = -C.log(u01(st.sd[id], id, j, B.cnt[j])); if (B.H[j] < E) return false; B.H[j] = 0; B.cnt[j]++; return true; };
     if (B.hands < 0 && fire(0, rt.hands)) { B.hands = st.t; ev(st, 'the bridge: all hands', -1, B.lastEv, S); turnOut(st); }
     if (Pm.callOnWord && vtag === '.vg' && !own('call') && rt.call < Pm.onHisWord) rt.call = Pm.onHisWord;
-    if (B.call < 0 && !(Pm.callOnWord && vtag === '.vw') && fire(1, rt.call)) {
+    const cleared = !Pm.callFirst || !st.boats || st.boats.boats.filter(x => x.state !== 'covered').length >= Pm.callFirst;
+    if (B.call < 0 && cleared && !(Pm.callOnWord && vtag === '.vw') && fire(1, rt.call)) {
       let asleep = 0; for (let i = 0; i < st.N; i++) if (!st.status[i] && !st.awake[i]) asleep++;
       if (decide(st, 'bridge:call', id, ['call', 'hold'], [Pm.callP, 1 - Pm.callP], { reach: asleep, S, nz, tilt }) === 0) { B.call = st.t; if (B.hands < 0) { B.hands = st.t; turnOut(st); } B.lastEv = ev(st, 'the bridge: call the passengers', -1, B.lastEv, S); send(st); }
     }
@@ -13821,12 +13827,21 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   function pump(n) { for (const job of Array.from(jobs.values())) { if (n <= 0) break; n -= work(job, n); } return jobs.size; }
   const FIT1912 = {
     callOnWord: 1, boatsFirst: 4, reckon: 900, waitDesigner: 3000,
+    // who is awake and who is on deck (v16; the record: docs/research/RESEARCH_who_was_awake_and_on_deck_v1_2026-12-01.md).
+    // Four mechanisms, each the record's, and no number searched for:
+    //   nobody was woken by her list (tiltWake: above any slope she has before her last minutes);
+    //   a slope tells a person something from 2.7 degrees, where the fit at the boats below puts it (tiltSee), and only
+    //   as it lasts: a list that comes and goes inside ten minutes is not felt as her sinking (sustain);
+    //   the crew keep it from the passengers until they hold the bridge's order (crewQuiet);
+    //   the boats are uncovered on the designer's word, and the passengers are called once boats are cleared: they are
+    //   called up to boats, not to an empty deck (uncoverOnWord, callFirst: any number from 3 to 14 gives the same night)
+    tiltWake: 8, tiltSee: 2.7, sustain: 600, crewQuiet: 1, uncoverOnWord: 1, callFirst: 4,
     // the people at the boats (v15; node tools/calibrate_crowd.js, its table in the commit): the law for stepping forward to a
     // boat, fitted to the record boat by boat (when each of the eighteen was lowered and how many were in her:
     // core/readers/people.js, BOATS[i].rec). In words: on the order alone hardly anyone steps forward (two in a hundred
-    // in an hour); her slope persuades between 2.7 and 3.7 degrees, where the boats reader's own fit has it; having seen
-    // the water and a boat already gone count for little
-    boardBase: -12, boardSlope: 3.5, boardFrom: 2.7, boardFull: 3.73125, boardSeen: 0.3125, boardGone: 0.125,
+    // in an hour); her slope persuades between 2.7 and 3.9 degrees, where the boats reader's own fit has it; having seen
+    // the water and a boat already gone count for little. Searched again after v16's mechanisms (the same basin)
+    boardBase: -12.125, boardSlope: 3.5, boardFrom: 2.66875, boardFull: 3.85625, boardSeen: 0.03125, boardGone: 0.25,
   };
   return { AREAS, designer, sumsFor, need, want, pump, pending: () => jobs.size, done: () => sums.size, FIT1912 };
 });
@@ -28926,10 +28941,16 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   // ---------------------------------------------------------------- where a point stands [appearance]
   function spot(i, a, out, j) {
     const G = P.G, zn = P.ship.zones[G.zone[a]], f = G.fl[a], u = X.u01(SEED, i, 40, a), v = X.u01(SEED, i, 41, a);
-    const x = zn.xa + 1 + u * Math.max(0.5, zn.len - 2);
-    let z = f === 0 ? zn.floor : C.deckZ(X.FL[f], x); if (!(z > -50 && z < 80)) z = 8.763 + (f - 1) * 2.8;
-    const hb = C.halfBreadth(x, z + 1, P.ship.hull), y = (G.side[a] === 0 ? 1 : -1) * (0.5 + v * Math.max(0.3, hb - 1.6));
-    out[j] = x; out[j + 1] = z + (P.st.awake[i] ? 1.6 : 0.5); out[j + 2] = -y;   // three's local frame: (x, z, -y)
+    let x = zn.xa + 1 + u * Math.max(0.5, zn.len - 2);
+    const zAt = (xx) => { const q = f === 0 ? zn.floor : C.deckZ(X.FL[f], xx); return q > -50 && q < 80 ? q : 8.763 + (f - 1) * 2.8; };
+    // at her fine ends a deck's compartment reaches past her plating low down: the point is walked towards amidships
+    // (the compartment's end nearer it) until she is wide enough there to stand in
+    const inner = Math.abs(zn.xa) < Math.abs(zn.xf) ? zn.xa + 0.5 : zn.xf - 0.5, x0 = x;
+    for (let s = 1; s <= 10 && C.halfBreadth(x, zAt(x) + (P.st.awake[i] ? 1.6 : 0.5), P.ship.hull) < 0.7; s++) x = x0 + (inner - x0) * s / 10;
+    const z = zAt(x);
+    // inside her shell at the height the point is drawn at (her ends are fine: a point never stands outside her plating)
+    const zz = z + (P.st.awake[i] ? 1.6 : 0.5), hb = C.halfBreadth(x, zz, P.ship.hull), y = (G.side[a] === 0 ? 1 : -1) * Math.min(0.5 + v * Math.max(0.3, hb - 1.6), Math.max(0.05, hb - 0.1));
+    out[j] = x; out[j + 1] = zz; out[j + 2] = -y;   // three's local frame: (x, z, -y)
   }
   function build() {
     const N = 2201, geo = new T3.BufferGeometry();
@@ -28984,7 +29005,7 @@ window.TitanicGallery = {"what":"the counterfactual gallery: what-ifs on the 191
   A.crowd = {
     show, get shown() { return shown; },
     state: () => { if (!P) return null; let lit = 0; if (col) for (let i = 0; i < key.length; i++) if (col[3 * i] + col[3 * i + 1] + col[3 * i + 2] > 0) lit++; return { k: P.st.k, t: P.st.t, fingerprint: X.fingerprint(P.st), counts: X.counts(P.st), events: P.st.events.length, ended: P.ended, late: P.late, boats: !!P.st.boats, fitted: P.fit, lag: lag(), waiting: P.waiting, bridge: { hands: P.st.bridge.hands, call: P.st.bridge.call, abandon: P.st.bridge.abandon }, uncover: P.st.boats ? P.st.boats.uncoverT : -1, sums: D ? [D.done(), D.pending()] : null, drawn: !!pts && pts.visible, lit, rows: P.rec.k }; },
-    at: (i) => (P && pos ? { node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
+    at: (i) => (P && pos ? { gliding: Math.abs(pos[3 * i] - tgt[3 * i]) + Math.abs(pos[3 * i + 1] - tgt[3 * i + 1]) + Math.abs(pos[3 * i + 2] - tgt[3 * i + 2]) > 0.05, node: P.st.node[i], awake: P.st.awake[i], A: P.st.A[i], status: P.st.status[i], x: pos[3 * i], y: -pos[3 * i + 2], z: pos[3 * i + 1], zone: P.G.zone[P.st.node[i]], floor: X.FL[P.G.fl[P.st.node[i]]] } : null),
   };
   if (S.sim) { if (A.renderer) build(); make(S.sim, null); }
 })();

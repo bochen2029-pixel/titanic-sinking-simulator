@@ -104,7 +104,10 @@
     sightR: 494,             // m: the range at which half of all lookouts, as he was that night, have seen the ice, closing at sightV [the model's own 1912 sighting in the watch's measure of range: night.rangeBells 494.3]
     sightV: 11.575,          // m/s: 22.5 knots
     sightN: 4,               // the chance per second of seeing it rises as (1 / range) to this power [bet]: a tenth see it by 925 m, nine tenths by 330 m
+    crewQuiet: 0,            // 1: the crew keep it from the passengers. A crewman who knows of water tells his own (and reports it), but until he holds the bridge's order he tells no passenger, and a passenger who asks him is told it is nothing (0: anyone alarmed tells anyone, as before)
     callOnWord: 0,           // 1: while the designer is sent for and has not spoken, the bridge holds the call to the passengers as it holds the boats, and gives it on his word that she is going (0: the law's own rate, as before)
+    uncoverOnWord: 0,        // 1: the boats are uncovered on the designer's word that she is going, before the passengers are called (0: on the call, as before)
+    callFirst: 0,            // the call to the passengers is not given before this many boats are uncovered and cleared: they are called up to boats, not to an empty deck (0: as before)
     boatsFirst: 0,           // the order to the boats is not given before this many boats are swung out: there must be boats to go to (0: as before)
     connLag: 20,             // s: from the bridge's seat answering to its order reaching the wheel or the telegraph, where the answer names no time of its own
     sustain: 180,            // s: on a watch a slope counts with people as it lasts (a heel that comes and goes convinces nobody)
@@ -336,7 +339,7 @@
       rec: opts.live || null, conn: !!opts.conn, port: opts.port || null, orders: [],
       designer: opts.designer || null, bridgeMind: opts.bridgeMind || null, bridgeAnswers: [], inspected: new Uint8Array(N), tFelt: new Float64Array(N).fill(-1e9), told: new Float64Array(N).fill(-1e9), ordersSeen: 0, orderT: -1e9,
       version: 0, blocked: new Uint8Array(G.n), fields: new Map(), dcount: new Map(), edgeUse: new Map(),
-      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
+      agg: { cnt: new Int32Array(G.n), awake: new Int32Array(G.n), tellers: new Int32Array(G.n), best: new Int32Array(G.n), tellP: new Int32Array(G.n), bestP: new Int32Array(G.n), up: new Int32Array(G.n), knock: new Int32Array(G.n), asleep: new Int32Array(G.n), calm: new Uint8Array(G.n) },
     };
     // whose dice: by default everyone draws from the night's seed; a study may give the passengers, the stewards, the
     // other crew and the bridge seeds of their own, to see whose chances the night's outcome hangs on
@@ -518,15 +521,17 @@
     // arrivals
     for (let i = 0; i < N; i++) if (st.moving[i] && st.arr[i] <= st.t && !st.status[i]) { st.node[i] = st.next[i]; st.moving[i] = 0; }
     // what each slab holds, as this tick began
-    g.cnt.fill(0); g.awake.fill(0); g.tellers.fill(0); g.best.fill(-1); g.up.fill(0); g.knock.fill(-1); g.asleep.fill(0); g.calm.fill(0);
+    g.cnt.fill(0); g.awake.fill(0); g.tellers.fill(0); g.best.fill(-1); g.tellP.fill(0); g.bestP.fill(-1); g.up.fill(0); g.knock.fill(-1); g.asleep.fill(0); g.calm.fill(0);
     for (let i = 0; i < N; i++) {
       if (st.status[i]) continue; const a = st.node[i];
       g.cnt[a]++;
       if (!st.awake[i]) { g.asleep[a]++; continue; }
       g.awake[a]++;
-      if (pop.role[i] >= ROLE.STEW && st.A[i] < 1.5) g.calm[a] = 1;   // a crewman here who knows of nothing wrong
+      if (pop.role[i] >= ROLE.STEW && (st.A[i] < 1.5 || (Pm.crewQuiet && !carries(st, i)))) g.calm[a] = 1;   // a crewman here who knows of nothing wrong (or, the crew keeping it to themselves, will say so)
       if (st.intent[i] === INT.UP) g.up[a]++;
-      { const ci = carries(st, i) ? 1 : 0; if (st.A[i] >= 2 || ci) { g.tellers[a]++; const b = g.best[a]; if (b < 0 || st.A[i] + 2 * ci > st.A[b] + 2 * (carries(st, b) ? 1 : 0)) g.best[a] = i; } }
+      { const ci = carries(st, i) ? 1 : 0; if (st.A[i] >= 2 || ci) { g.tellers[a]++; const b = g.best[a]; if (b < 0 || st.A[i] + 2 * ci > st.A[b] + 2 * (carries(st, b) ? 1 : 0)) g.best[a] = i;
+        // those a passenger hears: with the crew keeping it to themselves, not a crewman without the bridge's order
+        if (!(Pm.crewQuiet && pop.role[i] >= ROLE.STEW && !ci)) { g.tellP[a]++; const bp = g.bestP[a]; if (bp < 0 || st.A[i] + 2 * ci > st.A[bp] + 2 * (carries(st, bp) ? 1 : 0)) g.bestP[a] = i; } } }
       if ((st.intent[i] === INT.ROUNDS || st.intent[i] === INT.MESSAGE) && !st.moving[i] && st.dwell[i] > st.t && g.knock[a] < 0) g.knock[a] = i;
     }
     const x5 = [0, 0, 0, 0, 0], rates = [0, 0, 0];
@@ -567,7 +572,7 @@
         if (st.A[i] >= 1 && st.A[i] < 2.5 && r <= ROLE.P3 && g.calm[a] && clock(st, i, 8, Pm.reassure)) { st.A[i] *= 0.5; st.told[i] = st.t; st.lastEv[i] = ev(st, 'is told it is nothing', i, st.lastEv[i]); }
       }
       // ---- what others give them
-      const T = g.tellers[a] - (st.A[i] >= 2 || carries(st, i) ? 1 : 0), b = g.best[a];
+      const quiet = Pm.crewQuiet && r <= ROLE.P3, T = (quiet ? g.tellP[a] : g.tellers[a]) - (st.A[i] >= 2 || carries(st, i) ? 1 : 0), b = quiet ? g.bestP[a] : g.best[a];
       if (T > 0 && b >= 0 && b !== i && clock(st, i, 5, Pm.talk * (T > 3 ? 3 : T))) {
         const crewTold = pop.role[b] >= ROLE.STEW, kap = Pm.flatTrust ? Pm.kCrew : pop.party[b] === pop.party[i] ? Pm.kParty : crewTold ? Pm.kCrew : Pm.kStranger;
         const had = carries(st, i);
@@ -748,7 +753,7 @@
   function board(st, i, bi) { if (i === undefined) { st.boatErr++; return; } st.queued[i] = 0; st.boatOf[i] = bi; st.status[i] = 3; st.tBoat[i] = st.t; ev(st, 'into a boat', i, st.lastEv[i] >= 0 ? st.lastEv[i] : st.bridge.lastEv, bi); }
   function boatsStep(st, row) {
     const Pb = st.boats, PB = st.PB, W = st.W, o = st.bobs, NB = W.NB;
-    if (Pb.uncoverT < 0 && st.bridge.call >= 0) { Pb.uncoverT = st.t; Pb.uncoverBy = 'officers'; ev(st, 'the boats are uncovered', -1, st.bridge.lastEv); }
+    if (Pb.uncoverT < 0 && (st.bridge.call >= 0 || (st.P.uncoverOnWord && st.bridge.verdict && !st.bridge.verdict.floats))) { Pb.uncoverT = st.t; Pb.uncoverBy = 'officers'; ev(st, 'the boats are uncovered', -1, st.bridge.lastEv); }
     if (Pb.callT < 0 && st.bridge.abandon >= 0) Pb.callT = st.t;
     o.t = st.t; o.trim = W.trim[row]; o.list = W.list[row]; o.light = W.light[row] > 0;
     for (let b = 0; b < NB; b++) o.drop[b] = W.drop[row * NB + b];
@@ -856,7 +861,8 @@
     const fire = (j, rate) => { B.H[j] += rate * DT; const E = -C.log(u01(st.sd[id], id, j, B.cnt[j])); if (B.H[j] < E) return false; B.H[j] = 0; B.cnt[j]++; return true; };
     if (B.hands < 0 && fire(0, rt.hands)) { B.hands = st.t; ev(st, 'the bridge: all hands', -1, B.lastEv, S); turnOut(st); }
     if (Pm.callOnWord && vtag === '.vg' && !own('call') && rt.call < Pm.onHisWord) rt.call = Pm.onHisWord;
-    if (B.call < 0 && !(Pm.callOnWord && vtag === '.vw') && fire(1, rt.call)) {
+    const cleared = !Pm.callFirst || !st.boats || st.boats.boats.filter(x => x.state !== 'covered').length >= Pm.callFirst;
+    if (B.call < 0 && cleared && !(Pm.callOnWord && vtag === '.vw') && fire(1, rt.call)) {
       let asleep = 0; for (let i = 0; i < st.N; i++) if (!st.status[i] && !st.awake[i]) asleep++;
       if (decide(st, 'bridge:call', id, ['call', 'hold'], [Pm.callP, 1 - Pm.callP], { reach: asleep, S, nz, tilt }) === 0) { B.call = st.t; if (B.hands < 0) { B.hands = st.t; turnOut(st); } B.lastEv = ev(st, 'the bridge: call the passengers', -1, B.lastEv, S); send(st); }
     }

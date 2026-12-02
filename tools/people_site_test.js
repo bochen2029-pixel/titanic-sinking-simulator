@@ -41,14 +41,14 @@ function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok)
     await waitPage('TitanicApp.state.night.mode === "auto" && TitanicApp.state.sim.night.k < 20', 10000, 'the 1912 orders');
     await b.ev('TitanicApp.crowd.show(true); TitanicApp.state.speed = 900');
     await holdWhen('sim.night.tTouch >= 0 && sim.t >= sim.night.tTouch + 2400', '40 minutes after the touch');
-    await settle(); await b.vframes(4, { render: true });
+    await settle(); await b.vframes(400, { render: false }); await b.vframes(4, { render: true });   // the people caught up, and the points come to rest where they stand
     const mid = await b.ev(STATE);
     const inside = await b.ev(`(() => { const A = TitanicApp, C = TitanicCore, sim = A.state.sim, s = A.crowd.state(); let lit = 0, bad = 0, moving = 0; const decks = {};
       for (let i = 0; i < 2201; i++) { const p = A.crowd.at(i); if (p.status !== 0) continue; lit++; const zn = sim.ship.zones[p.zone]; decks[p.floor] = (decks[p.floor] || 0) + 1;
-        if (!(p.x >= zn.xa - 0.5 && p.x <= zn.xf + 0.5)) { moving++; continue; }                       // on its way between two places (the glide)
+        if (p.gliding || !(p.x >= zn.xa - 0.5 && p.x <= zn.xf + 0.5)) { moving++; continue; }         // still on its way between two places (the glide, [appearance])
         const hb = C.halfBreadth(p.x, p.z, sim.ship.hull); if (!(Math.abs(p.y) <= hb + 0.05)) bad++; }
       return { lit, bad, moving, decks, aboard: s.counts.aboard, drawn: s.drawn, litPts: s.lit }; })()`);
-    row('40 min after the touch, every lit point is a person still aboard and stands inside her hull', `${inside.litPts} lit of ${inside.aboard} aboard; outside her shell ${inside.bad}; between two places ${inside.moving}; drawn ${inside.drawn}; by deck ${JSON.stringify(inside.decks)}`, 'lit = aboard; none outside; drawn', inside.drawn && inside.litPts === inside.aboard && inside.lit === inside.aboard && inside.bad === 0 && inside.moving < 200);
+    row('40 min after the touch, every lit point is a person still aboard and stands inside her hull', `${inside.litPts} lit of ${inside.aboard} aboard; outside her shell ${inside.bad}; between two places ${inside.moving}; drawn ${inside.drawn}; by deck ${JSON.stringify(inside.decks)}`, 'lit = aboard; none outside; drawn', inside.drawn && inside.litPts === inside.aboard && inside.lit === inside.aboard && inside.bad === 0 && inside.moving < 50);
     row('  ... and they are the people of the same watch run headless, at that tick', `${mid.fingerprint} at tick ${mid.k} (${mid.counts.asleep} asleep, ${mid.counts.up} on the boat deck, ${mid.counts.boats} in boats)`, fpAt(mid.k), mid.fingerprint === fpAt(mid.k));
     await b.shot(path.join(__dirname, '..', 'out', 'gate', 'people_site', 'far_40min.png'));
     await holdWhen('TitanicApp.gone(sim)', 'the watch\'s end (the break\'s onset)');

@@ -266,7 +266,14 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
     seeds.map((s, j) => `seed ${s}: uncover ${m(fit[j].uncover).toFixed(1)}, to the boats ${m(fit[j].B.abandon).toFixed(1)}, the last boat lowered ${m(fit[j].lastLow).toFixed(1)}, ${fit[j].lowered} lowered`).join('; ') + `; the record: ${R.uncover}, ${R.boats}, about ${R.last}, 18 lowered and two floated off; before, seed 1912: ${m(was.uncover).toFixed(1)}, ${m(was.B.abandon).toFixed(1)}, ${m(was.lastLow).toFixed(1)}`);
   must('  ... and the people at the boats keep the record\'s loads: the first six boats go part-empty, and about as many leave her as did', fit.every(r => Math.abs(r.c.boats - total) < 80 && six(r) < 0.55 * cap6) && six(was) > 0.7 * cap6,
     seeds.map((s, j) => `seed ${s}: ${six(fit[j])} of ${cap6} places in the first six, ${fit[j].c.boats} in boats in all`).join('; ') + `; the record: ${six0} of ${cap6}, ${total}; before, seed 1912: ${six(was)}, ${was.c.boats}`);
-  note('what the time scale leaves wrong (who is awake and who is on deck is not fitted)', seeds.map((s, j) => `seed ${s}: the first boat lowered ${m(fit[j].firstLow).toFixed(1)} min (the record: 60 to 65), ${fit[j].up[0]} on the boat deck 20 min after the touch and ${fit[j].up[1]} at 40 ("a few passengers, not many"), ${fit[j].asleep[0]} asleep at 20`).join('; '));
+  // who is awake and who is on deck: the record has words and a few times, not counts (the research note); the bounds
+  // are those words made wide. "A few passengers, not many" on the boat deck at 40 min: under a quarter of them. People
+  // who woke went back to bed. First class was roused at 35 to 50 min.
+  const v = fit.map(r => r.visits), nPax = 1316;
+  must('  ... and who is awake and who is on deck keeps the record\'s words: few passengers on the boat deck at 40 min, sleepers back in their berths, some who went up gone below again, the passengers roused at 35 to 50 min',
+    fit.every((r, j) => r.paxUp[1] < nPax / 4 && r.asleep[0] >= 50 && r.asleep[1] >= 200 && v[j].below >= 30 && v[j].again >= 30 && v[j].turnedIn >= 200 && v[j].order[1] >= 35 && v[j].order[1] <= 50) && was.paxUp[1] > nPax / 2 && was.visits.turnedIn < 20,
+    seeds.map((s, j) => `seed ${s}: ${fit[j].paxUp[1]} passengers on the boat deck at 40 min, ${fit[j].asleep[0]} asleep at 20 and ${fit[j].asleep[1]} at 40, ${v[j].below} went below again and ${v[j].again} came up again, ${v[j].turnedIn} turned in again, the order reached half the passengers by ${v[j].order[1].toFixed(0)} min`).join('; ') + `; before, seed 1912: ${was.paxUp[1]} on the boat deck at 40 min, ${was.asleep[1]} asleep, ${was.visits.below} below again, ${was.visits.turnedIn} turned in again`);
+  note('what is still off', seeds.map((s, j) => `seed ${s}: the first boat lowered ${m(fit[j].firstLow).toFixed(1)} min (the record: 60 to 65)`).join('; ') + '; every sleeper is still woken once in the first ten minutes (the record: a majority at most); the passengers are roused within about five minutes of one another (the record: over a quarter of an hour, by class)');
 }
 // 9e. words by a writer and a picker: the line may not say more than the claim holds
 {
