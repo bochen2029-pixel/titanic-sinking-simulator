@@ -78,6 +78,7 @@ function row(what, value, ref, ok) { rows.push([what, value, ref, ok]); if (!ok)
     row('no error in the page', (errs || []).length + ' errors' + ((errs || []).length ? ': ' + String(errs[0]).slice(0, 160) : ''), '0', !(errs || []).length);
   } catch (e) { fails++; console.log('FAIL the suite stopped: ' + (e && e.stack || e)); }
   await b.close();
+  console.log((fails ? 'FAIL' : 'PASS') + ': people_site: ' + rows.filter(r => r[3]).length + ' rows hold' + (fails ? ', ' + fails + ' do not' : ''));   // the gate's verdict line (tools/gate.js)
   console.log(fails ? `\nPEOPLE SITE TEST: FAIL (${fails})` : '\nPEOPLE SITE TEST: PASS');
   process.exit(fails ? 1 : 0);
 })();

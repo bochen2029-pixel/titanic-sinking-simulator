@@ -287,5 +287,6 @@ const wNone = S.world('none', { tEnd: 3600 }), wStern = S.world('stern'), wBow =
 }
 
 console.log(rows.join('\n'));
+console.log((fail ? 'FAIL' : 'PASS') + ': crowd: ' + rows.filter(r => r.startsWith('PASS')).length + ' rows hold' + (fail ? ', ' + fail + ' do not' : ''));   // the gate's verdict line (tools/gate.js)
 console.log(fail ? `\nCROWD TESTS: FAIL (${fail})` : '\nCROWD TESTS: PASS');
 process.exit(fail ? 1 : 0);

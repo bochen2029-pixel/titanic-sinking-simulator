@@ -80,6 +80,7 @@ const SUITES = [
   { name: 'places', run: ['tools/places_tests.js'], quick: true, files: ['places_1912.txt'] },
   { name: 'conserve', run: ['tools/conserve_tests.js'], quick: true },
   { name: 'pocket', run: ['tools/pocket_tests.js'] },     // W6: the bunker of the fire
+  { name: 'crowd', run: ['tools/crowd_tests.js'] },       // the people aboard (the crowd lane): crowd/crowd.js and crowd/designer.js, headless
   // the epoch's stage A3: the observation ledger against the 1912 preset, every row a CHECK (nothing is scored from it)
   { name: 'ledger', run: ['tools/ledger_tests.js'], quick: true, files: ['ledger_1912.txt'] },
   // named apart from its table: the gate logs each suite to out/gate/<name>.txt, which would overwrite the tool's own
@@ -168,6 +169,9 @@ const SUITES = [
 // G27: the damage brush on a watch, on the page's virtual clock, paired since join 21 (D83: beside another; --pair-check
 // held its paired output to its lone one)
 { name: 'brush', run: ['tools/brush_site_test.js'], browser: true, virtual: true },
+// the people aboard in the page (site/parts/90_people.js), on the page's virtual clock; alone and in turn until --pair-check
+// has held its paired output to its lone one (D83)
+{ name: 'people_site', run: ['tools/people_site_test.js'], browser: true },
 // ask the bridge, stage A: the crew's own words in the page with the fake transport, on the page's virtual clock. Marked
 // virtual (D83: beside another) only once --pair-check holds its paired output to its lone one
 { name: 'minds_site', run: ['tools/minds_site_test.js'], browser: true },
