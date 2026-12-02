@@ -18,13 +18,19 @@ A living file on the branch `release/0.4.0`. Whoever works the release updates i
 | # | Step | State |
 |---|---|---|
 | 1 | One tree of three: the public main's three commits after 0.3.0, the working tree (join 25), the crowd lane | **Done**, `7baa324` (2026-12-01). The lane as of `75b5b62`; merge `wt/crowd` again before step 5 |
-| 2 | Close what would embarrass a release: the clock's "11:60 pm" (`clockAt` in `tools/build_guide.js` and `site/app.js`); "Still aboard" short by the 120 in boats at the davits (`site/parts/50_boats.js`); the 4,408 comment in `site/parts/55_girder.js`; the app's self-test at 225 % scaling; the People view said to be experimental, with its boats its own | **Done** (2026-12-01), but for two things. The app's self-test row is changed and not run: this machine has no runtime for it until step 3. The People button's own title still says "a first scaffold, nothing fitted": `site/parts/90_people.js` is being worked in the lane, so its words are put right here after the next `git merge wt/crowd` (the Evidence tab already says it) |
-| 3 | This machine's packages as pinned (`node_modules` is October's, through a junction to `C:\Titanic_Sim`; the gate's row `package` fails for it), and the Electron runtime for `tools/package_app.js` | not begun |
+| 2 | Close what would embarrass a release: the clock's "11:60 pm" (`clockAt` in `tools/build_guide.js` and `site/app.js`); "Still aboard" short by the 120 in boats at the davits (`site/parts/50_boats.js`); the 4,408 comment in `site/parts/55_girder.js`; the app's self-test at 225 % scaling; the People view said to be experimental, with its boats its own | **Done** (2026-12-01), but for one thing. The People button's own title still says "a first scaffold, nothing fitted": `site/parts/90_people.js` is being worked in the lane, so its words are put right here after the next `git merge wt/crowd` (the Evidence tab already says it). The app's self-test row was run at step 3 and holds: this machine's display is the 225 % one (the window 1538 x 824 for 1536 x 821) |
+| 3 | This machine's packages as pinned, and the Electron runtime for `tools/package_app.js` | **Done** (2026-12-01). This worktree has a `node_modules` of its own with the app's eight runtime packages and nothing else (`npm ci --omit=dev --ignore-scripts`, 7 s; the junction to `C:\Titanic_Sim\node_modules` is gone from here, and that folder was not touched). No suite needs the development packages: the browser suites use `tools/cdp.js`, which needs none; only `tools/make_assets.js`, `shot.js` and `site_test.js` ask for playwright. The Electron runtime is not downloaded again: `release\Titanic-win-x64` here is a copy of the 0.3.0 one in `C:\Titanic_Sim\release` (Electron 45.2.3, its exe's sha256 as stamped), and the packager uses it again. `node tools/gate.js --only package`: PASS. `node tools/app_test.js`: all 38 rows |
 | 4 | The public words: CHANGELOG 0.4.0; the README's section on the people aboard; SOURCES.md for the research note's sources; a User Guide chapter for the People button, pictures retaken; the version to 0.4.0 | not begun |
 | 5 | `node tools/gate.js --release`, whole | not begun (the quick gate: 25 of 25 at step 1) |
 | 6 | `node tools/build_site.js`; `node tools/package_app.js --zip`; the app's self-test from the zip | not begun |
 | 7 | The public tree: the six papers reworded, the tree and the zip scanned for names and this machine's paths, one commit on `C:\Titanic_Sim` main, the tag `v0.4.0`, the push, `gh release create` with the zip, its checksum and the guide. The scripts of 24 November: `C:\Titanic_Sim\_archive\2026-11-24_drive_0.3.0\publish_tools` | not begun; needs Bo's word |
 | 8 | The site's deploy (`npm run deploy`), if wanted the same day | not begun; needs Bo's word |
+
+## If a step of 24 November's is not clear from its scripts
+
+The session that made the 0.3.0 release ran in Claude Code on this machine, about 24 November 2026. Bo's index of those
+sessions is `C:\everywhen`; `C:\everything` (`es.exe`, `search.py`) and `C:\facet` find any file on the disk. Search there for
+that session's own words before guessing how a step was done.
 
 ## Open, for Bo
 
