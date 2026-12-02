@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
-  "built": "2026-12-02T03:52:50.709Z",
-  "builtFromCommit": "de9ce51",
+  "built": "2026-12-02T04:28:43.364Z",
+  "builtFromCommit": "75b5b62",
   "sourcesCommitted": false,
   "app": "app.e64d7c1ebe.js",
   "worker": "forecast-worker.6b262eaf6d.js",

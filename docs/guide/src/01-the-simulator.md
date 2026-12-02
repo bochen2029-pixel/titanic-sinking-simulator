@@ -33,9 +33,9 @@ the same model runs without it, in Node, for the tests (chapter @@ch.reference@@
 ## What it models
 
 - **Flooding.** Sixteen watertight compartments, each split port and starboard and above and below E deck: 64 spaces,
-  joined on the 1912 damage by 286 water paths (the holes in her shell, the watertight doors, the openings in the decks
-  and the tops of the bulkheads), and by 199 more that hold until the sea breaks them: her windows, sidelights, outer
-  doors and domes.
+  joined on the 1912 damage by 485 water paths: 286 (the holes in her shell, the watertight doors, the openings in the
+  decks and the tops of the bulkheads), and 199 more that hold until the sea breaks them: her windows, sidelights,
+  outer doors and domes.
 - **How she floats.** Her rise and fall, her trim and her list, as one rigid body, starting from her drafts on the night.
 - **How she handles.** Her turning and her stopping, fitted to the trial record of the three sister ships.
 - **The iceberg.** A body of ice she can miss, graze, dent or run her stem into. The contact makes the damage. No hole
